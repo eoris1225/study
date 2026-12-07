@@ -29,4 +29,23 @@ for w in W['words']:
     lexn[w['w']] = w['n']
     for f in w['forms']:
         if f != w['w'] and f not in lex: lex[f] = w['w']
+# 예문 단어 뜻 (data/eng/gloss.txt): 기출 단어 목록에 없는 말도 예문에서 누르면 뜻이 나오게
+MEANT = lambda l: l in M or l in EASY
+for ln in open('data/eng/gloss.txt', encoding='utf-8'):
+    if ln.startswith('#') or not ln.strip(): continue
+    p = ln.rstrip('\n').split('\t')
+    l, m, forms = p[0], p[1], (p[2].split() if len(p) > 2 else [])
+    if not MEANT(l): EASY[l] = m; lexn.setdefault(l, 0)
+    for f in forms:                                             # 원형을 못 찾던 변화형 (made → make, felt → feel)
+        if not MEANT(f) and (f not in lex or not MEANT(lex[f])): lex[f] = l
+# 붙임표 낱말의 복수·변화형(out-groups, fine-tunes)은 기출 단어 목록에 따로 들어 있어서 원형으로 이어 줌
+for k in list(lexn):
+    if '-' not in k or k in lex or MEANT(k): continue
+    c = [k[:-1]] if k.endswith('s') else []
+    c += [k[:-2]] if k.endswith('es') else []
+    c += [k[:-1], k[:-2]] if k.endswith('ed') else []
+    c += [k[:-3], k[:-3] + 'e'] if k.endswith('ing') else []
+    for x in c:
+        if MEANT(x): lex[k] = x; break
+for f in ('evening',): lex.pop(f, None)                          # 잘못 묶인 것 (evening ≠ even)
 open('js/eng/lex.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py */\nwindow.LEX = ' + json.dumps(lex, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.LEXN = ' + json.dumps(lexn, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.EASY = ' + json.dumps(EASY, ensure_ascii=False, separators=(',', ':')) + ';\n')
