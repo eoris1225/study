@@ -1,0 +1,422 @@
+# 수능 기출 숙어·어구.  패턴 <TAB> 보여 줄 모양 <TAB> 뜻 [<TAB> 쉬움]
+# tools/eng_sent.py가 spaCy로 기출 지문을 분석해 세고, 예문을 뽑고, 예문 속 위치를 찾는다.
+# 패턴 (같은 숙어의 다른 모양은 | 로 이어 적음):
+#   단어      소문자. 그 글자 그대로이거나 원형이 같으면 맞음 (leads → lead). based처럼 적으면 그 모양만.
+#   단어:dep  spaCy 의존 관계까지 맞아야 함 (that:mark = 접속사 that). 단어:VBN, 단어:VERB처럼 대문자는 품사.
+#   A         사이에 1~6 단어 (쉼표·마침표 없이). A3 = 1~3 단어. A, = 쉼표 있어도 됨(1~10).
+#   V         뒤에 동사원형이 옴 (밑줄에는 안 넣음).  -ing  뒤에 -ing가 옴.
+#   >x/y      바로 뒤 단어가 x나 y.  >P = 문장 부호나 문장 끝.  >!x/y = x, y가 아님.
+#   <P        바로 앞이 문장 부호나 문장 처음.   ~be  바로 앞이 be·get이 아님.   CMP  비교급(more, -er)
+# 첫 단어가 동사·형용사면 뒤 단어가 그 동사·형용사에 실제로 붙어 있어야 맞음 (명사 result in은 안 맞음).
+# 쉬움: 4등급이면 아는 것. 공부 목록에는 안 넣고, 예문에서 누르면 뜻만 보임.
+in order to	in order to	~하기 위해	쉬움
+so as to	so as to	~하기 위해
+as well as	A as well as B	B뿐만 아니라 A도 (뒤의 B가 아는 정보, 앞의 A가 강조)
+rather than	rather than	~보다는, ~ 대신에
+such as	such as	~와 같은	쉬움
+according to	according to	~에 따르면, ~에 따라
+in terms of	in terms of	~의 관점에서, ~ 면에서
+as a result of	as a result of	~의 결과로
+as a result	as a result	결과적으로
+as a consequence of	as a consequence of	~의 결과로
+as a consequence	as a consequence	결과적으로
+in addition to	in addition to	~ 외에도
+in addition	in addition	게다가
+in fact	in fact	사실은, 실제로	쉬움
+as a matter of fact	as a matter of fact	사실은
+in other word	in other words	다시 말해
+<P that be >,	that is,	즉, 다시 말해
+on the other hand	on the other hand	반면에
+on the one hand	on the one hand	한편으로는
+at the same time	at the same time	동시에, 그와 동시에 (한편)	쉬움
+for example	for example	예를 들어	쉬움
+for instance	for instance	예를 들어	쉬움
+in turn	in turn	그 결과 (다시), 차례로
+in some case	in some cases	어떤 경우에는
+in many case	in many cases	많은 경우에
+in this case	in this case	이 경우에
+in that case	in that case	그 경우에
+in the case of	in the case of	~의 경우에
+in case of	in case of	~의 경우에
+in case	in case	~할 경우에 대비해
+in contrast to	in contrast to	~와 대조적으로
+in contrast	in contrast	대조적으로
+by contrast	by contrast	대조적으로
+even though	even though	비록 ~일지라도	쉬움
+even if	even if	비록 ~일지라도, ~라 하더라도
+even so	even so	그렇다 하더라도
+as if	as if	마치 ~인 것처럼
+as though	as though	마치 ~인 것처럼
+so that:mark	so that	~하도록, 그래서
+so A3 that:mark	so ~ that	너무 ~해서 …하다
+such A4 that:mark	such ~ that	너무 ~해서 …하다
+such that:mark	such that	~할 정도로, ~하도록
+not only AA but also | not only AA but	not only A but (also) B	A뿐만 아니라 B도	쉬움
+not A but	not A but B	A가 아니라 B
+not so much A as	not so much A as B	A라기보다는 B
+both:preconj A and	both A and B	A와 B 둘 다	쉬움
+either:preconj A or	either A or B	A나 B 둘 중 하나	쉬움
+neither:preconj A nor	neither A nor B	A도 B도 아닌
+whether or not	whether or not	~이든 아니든
+whether A or	whether A or B	A이든 B이든
+the CMP A8 , the CMP	the 비교급 ~, the 비교급 …	~할수록 더 …하다
+no matter >what/how/who/where/when/which/whether	no matter what (how)	아무리 ~해도, 무엇이 ~하든
+a variety of	a variety of	다양한
+a number of	a number of	많은 (the number of는 '~의 수')
+a series of	a series of	일련의
+a range of | a wide range of	a (wide) range of	다양한
+a great deal of	a great deal of	많은 (양)
+a sense of	a sense of	~감 (a sense of belonging 소속감)
+a lack of	a lack of	~의 부족
+a kind of | a sort of	a kind of	일종의
+likely to	be likely to	~할 것 같다, ~하기 쉽다
+unlikely to	be unlikely to	~할 것 같지 않다
+able to	be able to	~할 수 있다	쉬움
+unable to	be unable to	~할 수 없다
+about to V	be about to	막 ~하려 하다
+supposed to	be supposed to	~하기로 되어 있다, ~해야 한다
+meant to V	be meant to	~하기로 되어 있다, ~하려고 만든 것이다
+designed to V	be designed to	~하도록 만들어지다
+expected to V	be expected to	~할 것으로 예상되다, ~하도록 기대되다
+required to V	be required to	~해야 한다 (요구되다)
+allowed to V	be allowed to	~하는 것이 허용되다
+forced to V	be forced to	어쩔 수 없이 ~하다
+said to V	be said to	~라고 한다
+thought to V	be thought to	~라고 여겨지다
+believed to V	be believed to	~라고 믿어지다
+considered to V	be considered to	~라고 여겨지다
+seen as:prep	be seen as	~로 여겨지다
+viewed as:prep	be viewed as	~로 여겨지다
+regarded as:prep	be regarded as	~로 여겨지다
+considered as:prep	be considered as	~로 여겨지다
+thought of as:prep	be thought of as	~로 여겨지다
+be use to V | use:VBN to V	be used to + 동사원형	~하는 데 사용되다
+~be use:VBD:-dobj to V	used to + 동사원형	(예전에) ~하곤 했다
+be use to -ing | get use to -ing	be used to -ing	~에 익숙하다
+accustomed to	be accustomed to	~에 익숙하다
+aware of	be aware of	~을 알고 있다
+unaware of	be unaware of	~을 모르다
+related to	be related to	~와 관련 있다
+associated with	be associated with	~와 관련되다, ~을 연상시키다
+linked to	be linked to	~와 연결되다, 연관되다
+tied to	be tied to	~와 연결되다, 묶여 있다
+connected to	be connected to	~와 연결되다
+based on	be based on	~에 근거하다
+base A on	base A on B	A를 B에 근거하다
+rooted in	be rooted in	~에 뿌리를 두다
+embedded in	be embedded in	~에 깊이 박혀 있다, 내재되어 있다
+responsible for	be responsible for	~에 책임이 있다, ~의 원인이다
+capable of	be capable of	~할 수 있다
+willing to	be willing to	기꺼이 ~하다
+reluctant to	be reluctant to	~하기를 꺼리다
+concerned with	be concerned with	~와 관련 있다, ~에 관심이 있다
+concerned about	be concerned about	~을 걱정하다
+involved in	be involved in	~에 관여하다, ~에 포함되다
+familiar with	be familiar with	~에 익숙하다, ~을 잘 알다
+known as	be known as	~로 알려지다, ~라고 불리다
+known for	be known for	~로 유명하다
+exposed to	be exposed to	~에 노출되다
+engage in | engaged in	engage in	~에 참여하다, ~을 하다
+committed to	be committed to	~에 전념하다, ~에 헌신하다
+dedicated to	be dedicated to	~에 전념하다, ~에 바쳐지다
+devoted to	be devoted to	~에 헌신하다, ~에 바쳐지다
+faced with	be faced with	~에 직면하다
+confronted with	be confronted with	~에 직면하다
+equipped with	be equipped with	~을 갖추다
+subject:ADJ to	be subject to	~을 받기 쉽다, ~의 대상이다
+prone to	be prone to	~하기 쉽다 (나쁜 경향)
+vulnerable to	be vulnerable to	~에 취약하다
+sensitive to	be sensitive to	~에 민감하다
+open:ADJ to	be open to	~에 열려 있다, ~을 기꺼이 받아들이다
+essential to | essential for	be essential to	~에 필수적이다
+crucial to | crucial for	be crucial to	~에 매우 중요하다
+critical to | critical for	be critical to	~에 매우 중요하다
+critical of	be critical of	~에 비판적이다
+skeptical of | skeptical about	be skeptical of	~을 의심하다
+similar to	be similar to	~와 비슷하다	쉬움
+different from	be different from	~와 다르다	쉬움
+independent of	be independent of	~와 무관하다, ~에 의존하지 않다
+dependent on | dependent upon	be dependent on	~에 의존하다
+free from | free of	be free from	~이 없다, ~에서 벗어나다
+consistent with	be consistent with	~와 일치하다
+composed of | made up of	be composed of	~로 구성되다
+inclined to	be inclined to	~하는 경향이 있다
+eager to	be eager to	~하기를 열망하다
+bound to V	be bound to	반드시 ~하다
+applied to	be applied to	~에 적용되다
+attributed to	be attributed to	~의 덕분(탓)으로 여겨지다
+due to	due to	~ 때문에 (be due to: ~ 때문이다)
+depend on | depend upon	depend on	~에 의존하다, ~에 달려 있다
+rely on | rely upon	rely on	~에 의존하다
+count on	count on	~을 믿다, 기대다
+draw on | draw upon	draw on	~을 활용하다, ~에 의지하다
+build on | build upon	build on	~을 기반으로 삼다
+dwell on	dwell on	~을 곱씹다
+reflect on | reflect upon	reflect on	~을 곰곰이 생각하다
+insist on	insist on	~을 고집하다, 주장하다
+focus on	focus on	~에 집중하다
+concentrate on	concentrate on	~에 집중하다
+act on	act on	~에 따라 행동하다, ~에 작용하다
+work on	work on	~을 작업하다, ~에 공을 들이다, ~에 작용하다
+lead to	lead to	~로 이어지다, ~을 초래하다
+result in	result in	~을 초래하다 (원인 → 결과)
+result from	result from	~에서 비롯되다 (결과 ← 원인)
+contribute to	contribute to	~에 기여하다, ~의 원인이 되다
+account for	account for	설명하다, (비율을) 차지하다
+allow for	allow for	~을 고려하다, ~을 가능하게 하다
+deal with	deal with	다루다, 처리하다
+come up with	come up with	생각해 내다
+end up	end up	결국 ~하게 되다
+turn out >to/that/P	turn out	~로 판명되다, 결국 ~이 되다
+point out	point out	지적하다
+figure out	figure out	알아내다, 이해하다
+find out	find out	알아내다	쉬움
+carry out	carry out	수행하다
+carry on	carry on	계속하다
+set up	set up	세우다, 준비하다
+set out	set out	착수하다, 출발하다
+give up	give up	포기하다	쉬움
+give in to | give in	give in	굴복하다
+give way to	give way to	~로 대체되다, ~에 굴복하다
+take place	take place	일어나다, 개최되다
+take part in	take part in	~에 참여하다
+participate in	participate in	~에 참여하다
+take advantage of	take advantage of	~을 이용하다
+take A into account | take into account	take A into account	A를 고려하다
+take A into consideration | take into consideration	take A into consideration	A를 고려하다
+take A for granted | take for granted	take A for granted	A를 당연하게 여기다
+take the place of	take the place of	~을 대신하다
+take on	take on	떠맡다, (특성·모습을) 띠다
+take over	take over	넘겨받다, 장악하다
+take up	take up	(시간·공간을) 차지하다, 시작하다
+pay attention to | pay A3 attention to	pay attention to	~에 주의를 기울이다
+draw attention to | draw A3 attention to	draw attention to	~으로 관심을 끌다
+shed light on	shed light on	~을 밝히다, 설명하다
+make sense of	make sense of	~을 이해하다
+make sense	make sense	이해가 되다, 말이 되다
+make use of	make use of	~을 이용하다
+make up for	make up for	보상하다, 만회하다
+make up	make up	구성하다, 지어내다
+make sure	make sure	확실히 하다, 꼭 ~하다
+make a difference	make a difference	차이를 만들다, 중요하다
+make the most of	make the most of	최대한 활용하다
+make room for	make room for	~을 위한 자리를 마련하다
+make way for	make way for	~에 길을 내주다, ~으로 대체되다
+keep A3 in mind | keep in mind	keep in mind	명심하다
+bear A3 in mind | bear in mind	bear in mind	명심하다
+keep track of	keep track of	~을 계속 파악하다, 기록하다
+lose track of	lose track of	~을 놓치다
+lose sight of	lose sight of	~을 잊다, 못 보게 되다
+keep up with	keep up with	~을 따라가다
+catch up with	catch up with	따라잡다
+put up with	put up with	참다
+run out of	run out of	~이 다 떨어지다
+cut down on	cut down on	줄이다
+do away with	do away with	없애다
+get along with	get along with	~와 잘 지내다
+go along with	go along with	~에 동조하다
+look forward to	look forward to	~을 고대하다
+have nothing to do with	have nothing to do with	~와 관계가 없다
+have to do with | have A2 to do with	have to do with	~와 관련이 있다
+play A3 role in | play A3 role	play a role in	~에서 역할을 하다
+play A3 part in | play A3 part	play a part in	~에서 역할을 하다
+have A3 effect on	have an effect on	~에 영향을 미치다
+have A3 impact on	have an impact on	~에 영향을 미치다
+have A3 influence on	have an influence on	~에 영향을 미치다
+place A3 emphasis on | place emphasis on	place emphasis on	~을 강조하다
+put A3 emphasis on | put emphasis on	put emphasis on	~을 강조하다
+come into play	come into play	작용하기 시작하다
+come into being	come into being	생겨나다
+come into existence	come into existence	생겨나다
+come into contact with	come into contact with	~와 접촉하다
+put A3 into practice | put into practice	put A into practice	A를 실행에 옮기다
+come to V	come to + 동사원형	~하게 되다
+tend to	tend to	~하는 경향이 있다
+fail to	fail to	~하지 못하다
+manage to	manage to	간신히 ~해내다
+aim to V	aim to	~하는 것을 목표로 하다
+aimed at	be aimed at	~을 겨냥하다, ~을 목표로 하다
+prevent A from	prevent A from -ing	A가 ~하지 못하게 하다
+keep A from -ing	keep A from -ing	A가 ~하지 못하게 하다
+stop A from -ing	stop A from -ing	A가 ~하지 못하게 하다
+regard A as:prep	regard A as B	A를 B로 여기다
+think of A as:prep	think of A as B	A를 B로 생각하다
+see A as:prep	see A as B	A를 B로 보다
+view A as:prep	view A as B	A를 B로 보다
+treat A as:prep	treat A as B	A를 B로 대하다
+refer to A as:prep	refer to A as B	A를 B라고 부르다
+refer to	refer to	~을 가리키다, 언급하다, 참고하다
+respond to	respond to	~에 반응하다
+belong to	belong to	~에 속하다
+consist of	consist of	~로 구성되다
+lie:VBZ in | lie:VBP in	lie in	~에 있다 (원인·답이 ~에 있다)
+consist in	consist in	~에 있다
+differ in	differ in	~ 면에서 다르다
+vary in	vary in	~ 면에서 다양하다
+compare A with | compare A to	compare A with B	A를 B와 비교하다
+compared with | compared to	compared to	~와 비교하면
+distinguish A from | distinguish between	distinguish A from B	A를 B와 구별하다
+set A3 apart from | set A3 apart	set A apart from B	A를 B와 구별되게 하다
+provide A with	provide A with B	A에게 B를 제공하다
+turn A into	turn A into B	A를 B로 바꾸다
+transform A into	transform A into B	A를 B로 바꾸다
+turn into	turn into	~로 변하다
+turn to	turn to	~ 쪽으로 (몸을) 돌리다, ~에 의지하다
+allow A to V	allow A to + 동사원형	A가 ~하게 하다
+enable A to V	enable A to + 동사원형	A가 ~할 수 있게 하다
+encourage A to V	encourage A to + 동사원형	A가 ~하도록 격려하다
+force A to V	force A to + 동사원형	A가 ~하도록 강요하다
+attribute A to	attribute A to B	A를 B의 덕분(탓)으로 여기다
+apply A to	apply A to B	A를 B에 적용하다
+adapt to	adapt to	~에 적응하다
+cope with	cope with	대처하다
+get rid of	get rid of	~을 없애다
+give rise to	give rise to	~을 일으키다
+put off	put off	미루다
+come across	come across	우연히 마주치다, (~라는) 인상을 주다
+come about	come about	일어나다, 생기다
+go through	go through	겪다, 거치다
+pass on	pass on	전달하다, 물려주다
+pick up	pick up	집어 들다, (지식·습관을) 익히다
+bring up	bring up	기르다, (이야기를) 꺼내다
+rule out	rule out	배제하다
+sort out	sort out	정리하다, 해결하다
+stand out	stand out	눈에 띄다
+work out	work out	해결하다, 잘 되다, 운동하다
+turn down	turn down	거절하다, 줄이다
+show up	show up	나타나다
+back up	back up	뒷받침하다
+hold back	hold back	억제하다, 망설이다
+fall apart	fall apart	무너지다, 산산조각 나다
+pay off	pay off	성과를 내다, (빚을) 갚다
+in the end >!of	in the end	결국
+at least	at least	적어도	쉬움
+at first	at first	처음에는	쉬움
+at once	at once	즉시, 동시에
+at times	at times	때때로
+from time to time	from time to time	가끔
+in general	in general	일반적으로
+in particular	in particular	특히
+in common	in common	공통으로
+on average	on average	평균적으로
+on the whole	on the whole	대체로
+as a whole	as a whole	전체로서
+in short	in short	요컨대
+in sum	in sum	요컨대
+to sum up	to sum up	요약하면
+after all	after all	결국, 어쨌든
+above all	above all	무엇보다도
+on purpose	on purpose	고의로
+by chance	by chance	우연히
+by nature	by nature	본래, 천성적으로
+by definition	by definition	정의상, 당연히
+in principle	in principle	원칙적으로
+in practice	in practice	실제로는
+in theory	in theory	이론상으로는
+in itself | in themselves | in and of itself	in itself	그 자체로
+for its own sake | for their own sake	for its own sake	그 자체를 위해
+in return	in return	보답으로, 대신에
+in advance	in advance	미리
+by far	by far	단연코, 훨씬
+far:RB from	far from	결코 ~이 아닌, ~에서 멀리
+anything but	anything but	결코 ~이 아닌
+nothing but	nothing but	오직 ~일 뿐, (do nothing but V) ~할 수밖에 없다
+let alone	let alone	~은 말할 것도 없고 (부정문 뒤)
+as such	as such	그러한 것으로서, 따라서
+so to speak	so to speak	말하자면
+in the long run	in the long run	장기적으로, 결국에는
+over time	over time	시간이 지나면서
+no longer	no longer	더 이상 ~ 않다
+not necessarily	not necessarily	반드시 ~인 것은 아니다
+more often than not	more often than not	대개
+no more than	no more than	겨우 (~에 불과한)
+at all	at all	(부정문) 전혀, (의문·조건) 조금이라도
+at the expense of	at the expense of	~을 희생하여
+at the cost of	at the cost of	~을 희생하여
+at the heart of	at the heart of	~의 핵심에
+in response to	in response to	~에 반응하여, ~에 대응하여
+in spite of	in spite of	~에도 불구하고
+because of	because of	~ 때문에	쉬움
+thanks to	thanks to	~ 덕분에	쉬움
+instead of	instead of	~ 대신에	쉬움
+in place of	in place of	~ 대신에
+regardless of	regardless of	~에 상관없이
+in favor of | in favour of	in favor of	~을 지지하여, ~에 유리하게
+on behalf of	on behalf of	~을 대신하여, ~을 위해
+in charge of	in charge of	~을 맡은
+in the face of	in the face of	~에 직면하여, ~에도 불구하고
+in light of | in the light of	in light of	~에 비추어
+in the wake of	in the wake of	~의 결과로, ~에 뒤이어
+in the midst of	in the midst of	~의 한가운데에
+in the presence of	in the presence of	~가 있는 곳에서
+in the absence of	in the absence of	~이 없을 때
+in the course of	in the course of	~하는 동안
+in accordance with	in accordance with	~에 따라
+in line with	in line with	~와 일치하여, ~에 맞춰
+in relation to	in relation to	~와 관련하여
+on the part of	on the part of	~ 쪽에서의
+by way of	by way of	~을 거쳐, ~으로서
+for the purpose of	for the purpose of	~하기 위해
+with regard to	with regard to	~에 관해
+with respect to	with respect to	~에 관해
+as to	as to	~에 관해
+when it come to	when it comes to	~에 관해서라면
+as long as	as long as	~하는 한
+so long as	so long as	~하는 한
+as soon as	as soon as	~하자마자	쉬움
+as far as	as far as	~하는 한, ~까지
+provided that:mark | providing that:mark	provided that	~라면
+only if	only if	~할 경우에만
+in that:mark	in that	~라는 점에서
+in the sense that	in the sense that	~라는 점에서
+in a sense	in a sense	어떤 의미에서
+to the extent that	to the extent that	~하는 정도까지, ~라는 점에서
+now that:mark	now that	~이니까, ~이므로
+given that:mark	given that	~을 고려하면
+on the contrary	on the contrary	반대로
+not to mention	not to mention	~은 말할 것도 없이
+so far >P	so far	지금까지
+along with	along with	~와 함께
+apart from	apart from	~ 외에, ~을 제외하고
+other than	other than	~ 외에
+in a way >P	in a way	어떤 면에서는
+in the first place	in the first place	애초에, 우선
+on the basis of	on the basis of	~에 근거하여
+in the process of	in the process of	~하는 과정에서
+in the form of	in the form of	~의 형태로
+as opposed to	as opposed to	~와 대조적으로, ~이 아니라
+as a means of	as a means of	~의 수단으로
+by means of	by means of	~에 의하여, ~을 써서
+for the sake of	for the sake of	~을 위해
+to some extent	to some extent	어느 정도
+to a large extent | to a great extent	to a large extent	상당 부분
+by no means	by no means	결코 ~이 아닌
+it be not until A, that:mark	it is not until A that B	A하고 나서야 비로소 B하다
+there be no need	there is no need to	~할 필요가 없다
+it take A4 to V	it takes (시간) to	~하는 데 (시간)이 걸리다
+worth -ing	be worth -ing	~할 가치가 있다
+can not help -ing	cannot help -ing	~하지 않을 수 없다
+spend A4 -ing	spend (시간·돈) -ing	~하는 데 (시간·돈)을 쓰다
+have difficulty -ing	have difficulty -ing	~하는 데 어려움을 겪다
+have trouble -ing	have trouble -ing	~하는 데 어려움을 겪다
+have a hard time -ing	have a hard time -ing	~하는 데 어려움을 겪다
+look for	look for	찾다	쉬움
+look into	look into	조사하다, 들여다보다
+look up to	look up to	존경하다
+lay out	lay out	펼치다, 설계하다, 제시하다
+break down	break down	고장 나다, 분해하다, 무너지다
+bring about	bring about	일으키다, 초래하다
+call for	call for	요구하다
+stand for	stand for	나타내다, 상징하다
+stem from	stem from	~에서 비롯되다
+derive from	derive from	~에서 유래하다 (be derived from)
+benefit from	benefit from	~에서 이익을 얻다
+suffer from	suffer from	~로 고통받다
+differ from	differ from	~와 다르다
+range from A to	range from A to B	(범위가) A에서 B에 이르다
+shift from A to	shift from A to B	A에서 B로 바뀌다
+move from A to	move from A to B	A에서 B로 옮겨 가다
+deprive A of	deprive A of B	A에게서 B를 빼앗다
+rob A of	rob A of B	A에게서 B를 빼앗다
+remind A of	remind A of B	A에게 B를 상기시키다
+inform A of	inform A of B	A에게 B를 알리다
