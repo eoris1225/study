@@ -75,6 +75,44 @@ async function session() { $('#home').hidden = false; combo = 0; HAM.feel('joy',
   main.innerHTML = `<div class="card home fade"><h2>🎉 오늘 학습 끝!</h2><div class="grid"><div><b>${Object.keys(res).length}</b><span>단어</span></div><div><b>${good}</b><span>한 번에 정답</span></div><div><b>🔥${SV.streak}</b><span>연속 일수</span></div></div>
     <p class="tip">틀린 단어는 내일 다시 나와. 맞힌 단어는 2일 → 4일 → 7일 → 15일 → 30일 간격으로 돌아와.</p><button class="big" data-h>홈으로</button></div>`; main.querySelector('[data-h]').onclick = () => home(); }
 
+/* ── 🧩 구문 트레이너: 기출 문장으로 ① 진짜 동사 찾기 → ② 끊어 읽기 → ③ 덩어리 해석 ── */
+const GM = window.GUMUN || [];
+function gmPrep(g) { const tok = g.s.split(' '), norm = t => t.replace(/[^\w’']/g, '').toLowerCase(); const vi = new Set(); let p = 0;
+  for (const v of g.v) { const i = tok.findIndex((t, k) => k >= p && norm(t) === v.toLowerCase()); if (i >= 0) { vi.add(i); p = i + 1; } }
+  const cut = new Set(); let n = 0; g.c.slice(0, -1).forEach(([c]) => { n += c.split(' ').length; cut.add(n); }); return { tok, vi, cut }; }
+function gmHead(i, stage) { return `<div class="bar"><i style="width:${(i + stage / 4) / GM.length * 100}%"></i></div><div class="meta"><span>🧩 ${i + 1}/${GM.length} · ${['진짜 동사 찾기', '끊어 읽기', '덩어리 해석', '정리'][stage]}</span><span>📄 ${GM[i].src}</span></div>`; }
+async function gumun(start) { $('#home').hidden = false; combo = 0; SV.gm = SV.gm || {}; let i = start ?? Math.max(0, GM.findIndex((_, k) => !SV.gm[k])); if (i < 0) i = 0;
+  for (; i < GM.length; i++) { const g = GM[i], { tok, vi, cut } = gmPrep(g);
+    /* ① 진짜 동사 */
+    await new Promise(res => { main.innerHTML = `<div class="card fade">${gmHead(i, 0)}<p class="q">문장 전체의 <b style="color:var(--gold)">진짜 동사(서술어)</b>를 탭해 봐.</p><div class="sen">${tok.map((t, k) => `<button class="tk" data-k="${k}">${esc(t)}</button>`).join(' ')}</div><div class="after"></div></div>`;
+      let tries = 0; main.querySelector('.sen').onclick = e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled) return; const k = +b.dataset.k, ok = vi.has(k);
+        if (!ok && ++tries < 2) { b.classList.add('no'); b.disabled = true; hit(false, b); return; }
+        hit(ok, b); main.querySelectorAll('.tk').forEach(x => { x.disabled = true; if (vi.has(+x.dataset.k)) x.classList.add('vb'); });
+        main.querySelector('.after').innerHTML = `<div class="mean fade">${ok ? '⭕ 맞아!' : '이게 진짜 동사야 →'} <b>${[...vi].map(k => tok[k]).join(' ')}</b><br><span class="tip">${g.tip.split('.')[0]}.</span></div><button class="nx" data-nx>끊어 읽기 ▶</button>`; main.querySelector('[data-nx]').onclick = res; }; });
+    /* ② 끊어 읽기 */
+    await new Promise(res => { const on = new Set(); main.innerHTML = `<div class="card fade">${gmHead(i, 1)}<p class="q">의미 덩어리마다 <b style="color:var(--gold)">사이(｜)</b>를 탭해서 슬래시를 그어 봐. <small style="font:13px 'Noto Sans KR';color:var(--sub)">(정답 ${cut.size}개)</small></p>
+        <div class="sen cutter">${tok.map((t, k) => `<span class="w${vi.has(k) ? ' vb' : ''}">${esc(t)}</span>${k < tok.length - 1 ? `<button class="gap" data-g="${k + 1}">｜</button>` : ''}`).join('')}</div><button class="nx" data-chk>확인 ✓</button></div>`;
+      main.querySelector('.cutter').onclick = e => { const b = e.target.closest('[data-g]'); if (!b || b.disabled) return; const g2 = +b.dataset.g; on.has(g2) ? on.delete(g2) : on.add(g2); b.classList.toggle('on'); beep(on.has(g2) ? 520 : 380, .04); };
+      main.querySelector('[data-chk]').onclick = ev => { let good = 0; main.querySelectorAll('.gap').forEach(b => { const g2 = +b.dataset.g; b.disabled = true; if (cut.has(g2) && on.has(g2)) { b.className = 'gap ok'; good++; } else if (cut.has(g2)) b.className = 'gap miss'; else if (on.has(g2)) b.className = 'gap bad'; });
+        const extra = [...on].filter(x => !cut.has(x)).length, ok = good === cut.size && !extra; hit(ok || good >= cut.size - 1 && extra <= 1, ev.target);
+        ev.target.outerHTML = `<div class="mean fade">${ok ? '💯 완벽하게 끊었어!' : `${cut.size}개 중 <b>${good}</b>개 맞음${extra ? ` · 불필요한 슬래시 ${extra}개` : ''}`}<br><span class="tip">초록 = 맞음 · 노란 점선 = 놓친 곳 · 빨강 = 끊으면 안 되는 곳</span></div><button class="nx" data-nx>덩어리 해석 ▶</button>`; main.querySelector('[data-nx]').onclick = res; }; });
+    /* ③ 덩어리 해석: 앞에서부터 순서대로 */
+    await new Promise(async res => { main.innerHTML = `<div class="card fade">${gmHead(i, 2)}<p class="q">앞에서부터 덩어리 순서대로 뜻을 골라 봐 (직독직해).</p><div class="chunks">${g.c.map(([c], k) => `<div class="ck" data-c="${k}"><span>${esc(c)}</span><i>?</i></div>`).join('')}</div><div class="opts" data-o></div><div class="after"></div></div>`;
+      for (let k = 0; k < g.c.length; k++) { const row = main.querySelector(`[data-c="${k}"]`); row.classList.add('now'); row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const pool = shuffle([k, ...shuffle(g.c.map((_, j) => j).filter(j => j !== k)).slice(0, 3)]);
+        await new Promise(r2 => { const o = main.querySelector('[data-o]'); o.innerHTML = pool.map(j => `<button data-j="${j}">${esc(g.c[j][1])}</button>`).join(''); let tr = 0;
+          o.onclick = e => { const b = e.target.closest('[data-j]'); if (!b || b.disabled) return; const ok = +b.dataset.j === k; if (!ok && ++tr < 2) { b.classList.add('no'); b.disabled = true; hit(false, b); return; }
+            hit(ok, b); row.classList.remove('now'); row.classList.add(ok ? 'ok' : 'no'); row.querySelector('i').textContent = g.c[k][1]; r2(); }; }); }
+      main.querySelector('[data-o]').innerHTML = ''; main.querySelector('.after').innerHTML = `<button class="nx" data-nx>정리 ▶</button>`; main.querySelector('[data-nx]').onclick = res; });
+    /* ④ 정리 */
+    SV.gm[i] = 1; save();
+    const a = await new Promise(res => { main.innerHTML = `<div class="card fade">${gmHead(i, 3)}<div class="ex">${g.c.map(([c]) => esc(c)).join(' <b style="color:var(--gold)">/</b> ')}<span class="src">📄 ${g.src}</span></div>
+        <div class="mean"><b>해석</b> ${esc(g.ko)}</div><div class="mean" style="background:#1f3a48;border-color:#5ac8ff55"><b>🔑 ${esc(g.tag)}</b><br>${esc(g.tip)}</div>
+        <div class="row"><button data-a="home">☰ 그만</button><button data-a="next" style="background:linear-gradient(#5affd0,#2ac8a0);color:#08241c;font:18px Jua">다음 문장 ▶</button></div></div>`;
+      main.querySelector('.row').onclick = e => { const b = e.target.closest('[data-a]'); if (b) res(b.dataset.a); }; });
+    if (a === 'home') return home(); }
+  confetti(70); HAM.feel('joy', 2500); bubble('구문 24문장 클리어!'); home('🧩 구문 24문장 전부 끝! 처음부터 다시 돌려도 좋아.'); }
+
 /* ── 단어장 ── */
 function list() { $('#home').hidden = false; const lv = w => { const s = st(w); return s ? ['#555', '#ff6a7a', '#ffb070', '#ffd23f', '#c8f070', '#5affd0', '#5ac8ff', '#c8a0ff'][s.b] : '#333'; };
   main.innerHTML = `<div class="card list fade"><input placeholder="단어나 뜻 검색" data-q><div data-l></div></div>`;
@@ -90,12 +128,13 @@ function home(msg) { $('#home').hidden = true; const d = today(); if (SV.newDay 
   main.innerHTML = `<div class="card home fade">${msg ? `<p class="q">${msg}</p>` : ''}<h2>오늘의 기출 단어</h2>
     <div class="grid"><div><b>${dueN}</b><span>복습할 단어</span></div><div><b>${Math.min(left, fresh().length)}</b><span>새 단어</span></div><div><b>${learned}<small style="font-size:14px">/${W.length}</small></b><span>본 단어 (완전 암기 ${master})</span></div></div>
     <button class="big" data-go>▶ 오늘 학습 시작</button>
+    <div class="row"><button data-gm>🧩 구문 트레이너 (기출 ${GM.length}문장 · ${Object.keys(SV.gm || {}).length}개 완료)</button></div>
     <div class="row"><button data-list>📖 단어장 (기출 빈도순)</button></div>
     <p class="tip" style="margin-top:14px">하루 새 단어</p><div class="row">${[10, 20, 30, 40].map(n => `<button data-n="${n}" class="${SV.newPerDay === n ? 'on' : ''}">${n}개</button>`).join('')}</div>
     <div class="row"><button data-say class="${SV.say ? 'on' : ''}">🔊 단어 나오면 영어 발음 ${SV.say ? '켜짐' : '꺼짐'}</button></div>
     <p class="tip">평가원 수능·6월·9월 모의평가 19회분(2019~2027학년도) 독해 지문 ${G.passages}개에서 뽑은 단어를 <b>나온 지문 수</b> 순서로 공부해. 예문은 전부 실제 기출 문장이고 출처가 붙어 있어.<br>복습 → 새 단어(뜻 → 거꾸로 → 기출 빈칸) 순서. 틀린 단어는 몇 장 뒤에 다시 나와.</p>
     <div class="row"><button onclick="location.href='index.html'">🏠 홈</button></div></div>`;
-  main.querySelector('[data-go]').onclick = session; main.querySelector('[data-list]').onclick = list;
+  main.querySelector('[data-go]').onclick = session; main.querySelector('[data-gm]').onclick = () => gumun(); main.querySelector('[data-list]').onclick = list;
   main.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { SV.newPerDay = +b.dataset.n; save(); home(); });
   main.querySelector('[data-say]').onclick = () => { SV.say = !SV.say; save(); home(); }; stat(); }
 $('#home').onclick = () => home();
