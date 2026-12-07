@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>기출 단어 · 수능 영어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Jua&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{--bg:#141a2e;--panel:#1d2440;--line:#ffffff1f;--ink:#eef0ff;--sub:#aab2d0;--acc:#5affd0;--gold:#ffd23f;--bad:#ff6a7a;--blue:#7ad8ff}
+html,body{margin:0;min-height:100%;background:radial-gradient(1200px 700px at 70% -10%,#2a2f5a,var(--bg));color:var(--ink);font-family:'Noto Sans KR',sans-serif}
+button{font-family:inherit;cursor:pointer}
+#app{max-width:720px;margin:0 auto;padding:12px 14px 170px}
+#top{display:flex;align-items:center;gap:10px;margin-bottom:10px}#top h1{font:24px Jua;margin:0;color:var(--acc);flex:1}#top h1 small{font:12px 'Noto Sans KR';color:var(--sub);margin-left:6px}
+#top .st{font:15px Jua;color:var(--gold);white-space:nowrap}#top button{padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#262c48;color:#fff;font:14px Jua}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px #0008}
+.bar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-bottom:6px}.meta b{color:var(--gold)}
+.word{font:44px/1.1 'Noto Sans KR';font-weight:900;letter-spacing:.5px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.word small{font:15px Jua;color:var(--blue);padding:2px 9px;border:1px solid #7ad8ff66;border-radius:999px}
+.spk{border:0;background:#2a3358;color:#fff;border-radius:50%;width:40px;height:40px;font-size:18px}
+.freq{margin:6px 0 2px;font-size:13.5px;color:var(--sub)}.freq b{color:var(--gold)}
+.ex{margin:12px 0 4px;padding:12px 14px;border-left:3px solid var(--acc);background:#ffffff08;border-radius:0 12px 12px 0;font-size:17px;line-height:1.7}.ex mark{background:#ffd23f33;color:#ffe680;border-radius:4px;padding:0 3px;font-weight:700}.ex .src{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.ex .blank{display:inline-block;min-width:90px;border-bottom:2.5px solid var(--gold);text-align:center;color:var(--gold);font-weight:700}
+.q{font:18px Jua;margin:14px 0 8px;color:#dfe4ff}
+.opts{display:grid;gap:8px}.opts button{text-align:left;padding:13px 15px;border-radius:14px;border:1.5px solid #4a5a98;background:#262e52;color:#fff;font-size:16.5px;line-height:1.4;transition:transform .08s}.opts button:active{transform:scale(.98)}
+.opts button.ok{background:#1f5a48;border-color:var(--acc)}.opts button.no{background:#5a1f2a;border-color:var(--bad);animation:sh .3s}.opts button.en{font:20px 'Noto Sans KR';font-weight:700}
+.idk{margin-top:8px;background:none;border:1px dashed #ffffff40;color:var(--sub);border-radius:12px;padding:9px;width:100%}
+.mean{margin-top:12px;padding:14px;border-radius:14px;background:#2a2550;border:1px solid #c8a0ff55;font-size:19px;line-height:1.55}.mean b{color:var(--gold)}
+.more{font-size:15px}.more .ex{font-size:15.5px}
+.nx{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(#5affd0,#2ac8a0);color:#08241c;font:20px Jua}
+.home h2{font:20px Jua;margin:0 0 10px}.big{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(#5affd0,#2ac8a0);color:#08241c;font:22px Jua;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.grid div{background:#ffffff0a;border-radius:14px;padding:10px;text-align:center}.grid b{display:block;font:26px Jua;color:var(--gold)}.grid span{font-size:12.5px;color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#262c48;color:#fff;font-size:14.5px}.row button.on{border-color:var(--acc);background:#1f4a3a}
+.tip{font-size:12.5px;color:var(--sub);line-height:1.6}
+.list input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#262c48;color:#fff;font-size:16px;margin-bottom:8px}
+.li{display:flex;gap:10px;align-items:baseline;padding:9px 4px;border-bottom:1px solid #ffffff10;cursor:pointer}.li b{font-size:17px;min-width:120px}.li span{flex:1;color:#cfd6f0;font-size:14.5px}.li i{font-style:normal;font-size:12px;color:var(--sub);white-space:nowrap}
+.lv{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:#555}
+#ham{position:fixed;right:6px;bottom:4px;width:130px;height:150px;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s}#ham.on{opacity:1}
+#hb{position:fixed;right:96px;bottom:128px;z-index:6;padding:7px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#2a2440;font:16px Jua;pointer-events:none;box-shadow:0 4px 14px #0007;white-space:nowrap}
+.pop{position:fixed;z-index:60;transform:translate(-50%,0);font:22px Jua;color:var(--gold);text-shadow:0 2px 6px #000;pointer-events:none;animation:up .9s ease-out forwards}@keyframes up{to{transform:translate(-50%,-60px);opacity:0}}
+i.cf{position:fixed;z-index:59;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fade{animation:fi .25s ease-out}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:520px){.word{font-size:36px}.ex{font-size:16px}#ham{width:96px;height:112px}#hb{right:70px;bottom:96px}}
+</style></head><body>
+<div id="app"><div id="top"><h1>기출 단어<small>수능·모평 19회분</small></h1><span class="st" id="st"></span><button id="home" hidden>☰</button></div><div id="main"></div></div>
+<canvas id="ham"></canvas><div id="hb" hidden></div>
+<script src="js/eng/gichul.js?v=1"></script>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script type="module" src="js/eng/voca.js?v=2"></script>
+</body></html>

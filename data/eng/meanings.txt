@@ -1,0 +1,401 @@
+# 기출 단어 뜻 (단어 · 품사 · 뜻). 수능 지문에서 쓰이는 뜻 위주. "-" 는 쉬운 단어라 제외.
+require	동	요구하다, 필요로 하다
+develop	동	발달시키다, 개발하다, (병·습관이) 생기다
+consider	동	고려하다, ~로 여기다
+suggest	동	제안하다, 암시하다·시사하다
+activity	명	활동
+involve	동	포함하다, 수반하다, 관련시키다
+environment	명	환경
+thus	부	따라서, 그러므로
+begin	-
+tend	동	(~하는) 경향이 있다, 돌보다
+shape	동	형성하다, 모양 짓다 (명: 모양)
+produce	동	생산하다, 만들어 내다
+ability	명	능력
+challenge	명	도전, 과제, 이의 제기 (동: 이의를 제기하다)
+knowledge	명	지식
+animal	-
+therefore	부	그러므로
+context	명	맥락, 상황, 문맥
+appear	동	나타나다, ~처럼 보이다
+object	명	물체, 대상, 목적 (동: 반대하다)
+concern	명	걱정, 관심사 (동: 관련되다, 걱정시키다)
+exist	동	존재하다
+product	명	제품, 산물, 결과물
+nature	명	자연, 본성, 특성
+skill	명	기술, 능력
+limit	명	한계, 제한 (동: 제한하다)
+function	명	기능 (동: 작동하다, 기능하다)
+serve	동	(역할을) 하다, 제공하다, 봉사하다
+approach	명	접근법, 다가감 (동: 다가가다, 접근하다)
+tool	명	도구
+toward	전	~쪽으로, ~에 대한
+influence	명	영향 (동: 영향을 미치다)
+decide	-
+condition	명	조건, 상태, 환경
+reach	동	도달하다, 이르다, 손을 뻗다
+opportunity	명	기회
+particularly	부	특히
+reply	-
+scientific	형	과학의, 과학적인
+cultural	형	문화의, 문화적인
+concept	명	개념
+receive	동	받다
+reality	명	현실, 실제
+choose	-
+participant	명	참가자
+observe	동	관찰하다, 알아채다, (규칙을) 지키다
+encourage	동	격려하다, 장려하다, 촉진하다
+medium	명	매체, 수단, 매개 (복수 media)
+typically	부	일반적으로, 전형적으로
+smile	-
+measure	동	측정하다 (명: 조치, 척도)
+behavior	명	행동, 행위
+species	명	(생물의) 종
+theory	명	이론
+explain	동	설명하다
+plant	명	식물, 공장 (동: 심다)
+effort	명	노력
+www	-
+aspect	명	측면, 양상
+respond	동	반응하다, 응답하다
+pattern	명	양식, 패턴, 경향
+perspective	명	관점, 시각, 원근법
+unique	형	독특한, 유일한
+improve	동	개선하다, 향상시키다
+remain	동	여전히 ~이다, 남아 있다
+famous	-
+attempt	명	시도 (동: 시도하다)
+purpose	명	목적
+grow	-
+direct	형	직접적인 (동: 지시하다, 향하게 하다)
+clearly	-
+degree	명	정도, 학위, (온도·각도의) 도
+subject	명	주제, 과목, 실험 대상자 (형: ~하기 쉬운, ~의 대상인)
+significant	형	중요한, 상당한, 의미 있는
+graph	-
+scientist	-
+engage	동	참여하다·관여하다, (주의를) 끌다
+resource	명	자원, 재원
+recognize	동	알아보다, 인식하다, 인정하다
+manage	동	관리하다, 간신히 해내다
+reduce	동	줄이다, 감소시키다
+gain	동	얻다, 늘리다 (명: 이득, 증가)
+complex	형	복잡한 (명: 복합 건물, 콤플렉스)
+sit	-
+color	-
+lack	명	부족, 결핍 (동: ~이 없다, 부족하다)
+material	명	재료, 물질, 자료 (형: 물질적인)
+generally	부	일반적으로, 대개
+evolve	동	진화하다, 발전하다
+perception	명	인식, 지각
+mechanism	명	방법·구조, 메커니즘
+enable	동	가능하게 하다
+define	동	정의하다, 규정하다
+explore	동	탐구하다, 탐험하다
+principle	명	원리, 원칙
+associate	동	연관 짓다, 연상하다 (be associated with ~와 관련되다)
+contrast	명	대조, 차이 (in contrast 대조적으로)
+occur	동	일어나다, 발생하다, (생각이) 떠오르다
+survive	동	살아남다, 생존하다
+seek	동	찾다, 추구하다, 구하다
+conflict	명	갈등, 충돌
+maintain	동	유지하다, 주장하다
+perform	동	수행하다, 공연하다
+schedule	명	일정, 예정표
+environmental	형	환경의
+audience	명	청중, 관객
+surprise	-
+indeed	부	실제로, 정말로
+organization	명	조직, 단체, 구성
+imagine	동	상상하다
+successful	형	성공적인
+manager	-
+spend	-
+beyond	전	~을 넘어서, ~ 이상으로
+clothe	-
+perceive	동	인지하다, 지각하다, ~로 여기다
+consequence	명	결과, 중요성
+relate	동	관련시키다, 관계가 있다
+innovation	명	혁신
+reader	-
+designer	-
+percentage	명	비율, 백분율
+manner	명	방식, 태도, (복수) 예절
+expert	명	전문가
+achieve	동	성취하다, 이루다
+instance	명	사례, 경우 (for instance 예를 들어)
+customer	명	고객
+emotional	형	감정의, 정서적인
+advantage	명	이점, 유리함
+prevent	동	막다, 예방하다 (prevent A from -ing)
+artist	-
+draw	동	그리다, 끌어내다·끌다, (결론을) 이끌어 내다
+basis	명	기초, 근거, 기준
+benefit	명	이익, 혜택 (동: 이롭다, 이익을 얻다)
+feature	명	특징, 특색 (동: 특징으로 하다)
+carry	동	나르다, 지니다, (어떤 의미를) 담다
+notice	동	알아차리다 (명: 공지, 주목)
+easily	-
+rule	명	규칙, 지배 (동: 지배하다)
+movement	명	움직임, (사회) 운동
+additional	형	추가의
+ecosystem	명	생태계
+distinguish	동	구별하다
+notion	명	개념, 생각
+insight	명	통찰(력)
+depend	동	의존하다, ~에 달려 있다 (on)
+vary	동	다르다, 다양하다, 변하다
+relax	동	긴장을 풀다, 완화하다
+expand	동	확장하다, 확대되다
+experiment	명	실험
+participate	동	참여하다 (in)
+establish	동	설립하다, 확립하다
+argue	동	주장하다, 논쟁하다
+belief	명	믿음, 신념
+extent	명	정도, 범위 (to some extent 어느 정도)
+necessarily	부	반드시 (not necessarily 반드시 ~인 것은 아닌)
+paint	-
+expression	명	표현, 표정
+creation	명	창조, 창작물
+consumer	명	소비자
+frequently	부	자주, 빈번히
+identify	동	확인하다, 식별하다, 동일시하다 (with)
+describe	동	묘사하다, 서술하다
+detail	명	세부 사항
+familiar	형	익숙한, 친숙한
+fill	-
+task	명	과업, 일, 과제
+factor	명	요인, 요소
+teach	-
+suddenly	-
+historical	형	역사의, 역사적인
+guide	동	안내하다, 이끌다 (명: 안내(자), 지침)
+memory	명	기억(력), 추억
+rise	명	증가, 상승 (동: 오르다, 일어나다)
+push	-
+realize	동	깨닫다, 실현하다
+structure	명	구조, 구조물
+lie	동	놓여 있다, 있다 (lie in ~에 있다), 거짓말하다
+avoid	동	피하다
+effective	형	효과적인
+train	-
+search	-
+agree	-
+favorite	-
+tendency	명	경향, 성향
+variation	명	변화, 변형, 차이
+phenomenon	명	현상 (복수 phenomena)
+emotion	명	감정
+rely	동	의존하다, 신뢰하다 (on)
+fundamental	형	근본적인, 기본적인
+outcome	명	결과
+arrive	-
+everyday	형	일상의
+musical	-
+decade	명	10년
+promote	동	촉진하다, 장려하다, 홍보하다, 승진시키다
+assume	동	가정하다, 추정하다, (책임을) 맡다
+competitive	형	경쟁의, 경쟁력 있는
+shift	명	변화, 이동, 교대 (동: 바꾸다, 옮기다)
+category	명	범주
+desire	명	욕구, 욕망 (동: 바라다)
+struggle	동	애쓰다, 분투하다 (명: 투쟁)
+signal	명	신호
+advance	명	발전, 진보 (동: 나아가다, 발전시키다; in advance 미리)
+relatively	부	상대적으로, 비교적
+writer	-
+user	-
+forest	-
+path	명	길, 경로
+variety	명	다양성 (a variety of 다양한)
+method	명	방법
+enter	-
+demand	명	요구, 수요 (동: 요구하다)
+worry	-
+teacher	-
+dream	-
+image	명	이미지, 영상, 심상
+physical	형	신체의, 물리적인, 물질의
+computer	-
+minute	-
+sell	-
+accord	동	일치하다 (according to ~에 따르면; 명: 합의)
+emerge	동	나타나다, 부상하다
+employ	동	고용하다, (방법을) 쓰다
+interaction	명	상호 작용, 교류
+invite	-
+extend	동	확장하다, 연장하다, 미치다
+objective	형	객관적인 (명: 목표)
+introduce	동	소개하다, 도입하다
+connect	동	연결하다
+increasingly	부	점점 더
+evolution	명	진화, 발전
+reveal	동	드러내다, 밝히다
+compare	동	비교하다, 비유하다 (to)
+element	명	요소, 성분
+tie	동	묶다, 연결하다 (명: 유대, 관계)
+conduct	동	(조사·실험을) 하다, 지휘하다 (명: 행동)
+represent	동	나타내다, 대표하다, 표현하다
+fail	동	실패하다, ~하지 못하다 (fail to)
+wave	명	파도, 물결, (손을) 흔듦
+literature	명	문학, 문헌
+display	동	보여 주다, 전시하다 (명: 전시, 표시)
+express	동	표현하다
+ensure	동	보장하다, 확실하게 하다
+useful	-
+tree	-
+application	명	적용, 응용, 지원(서), 앱
+location	명	위치, 장소
+truly	부	진정으로, 정말로
+economy	명	경제
+shop	-
+damage	명	손상, 피해 (동: 손상시키다)
+necessary	형	필요한
+competition	명	경쟁, 대회
+finish	-
+brain	-
+collection	명	수집(품), 모음
+complicate	동	복잡하게 하다 (complicated 복잡한)
+invent	동	발명하다
+circumstance	명	상황, 환경
+psychologist	명	심리학자
+creativity	명	창의성
+transform	동	변형시키다, 완전히 바꾸다
+rational	형	합리적인, 이성적인
+shout	-
+divide	동	나누다
+inform	동	알리다, 정보를 주다
+com	-
+gather	동	모으다, 모이다
+domain	명	영역, 분야
+difficulty	명	어려움
+reward	명	보상 (동: 보상하다)
+contribute	동	기여하다, 원인이 되다 (to)
+contribution	명	기여, 공헌
+regard	동	~로 여기다 (regard A as B; 명: 관심, 존중)
+collect	동	모으다, 수집하다
+reflect	동	반영하다, 반사하다, 숙고하다
+discover	동	발견하다
+deeply	부	깊이
+select	동	선택하다
+moral	형	도덕의, 도덕적인
+repeat	동	반복하다
+contain	동	포함하다, 억제하다
+visual	형	시각의
+employee	명	직원
+broad	형	넓은, 광범위한
+importance	명	중요성
+typical	형	전형적인, 일반적인
+careful	형	주의 깊은, 신중한
+essential	형	필수적인, 본질적인
+theme	명	주제
+mistake	명	실수 (동: 오해하다)
+device	명	장치, 기기
+email	-
+communication	명	의사소통
+climate	명	기후, 분위기
+alternative	명	대안 (형: 대안의, 대체의)
+capacity	명	능력, 용량, 수용력
+purchase	동	구매하다 (명: 구매)
+strategy	명	전략
+fix	동	고치다, 고정하다
+conversation	명	대화
+balance	명	균형 (동: 균형을 잡다)
+apply	동	적용하다, 지원하다 (for), 바르다
+fashion	명	유행, 방식 (in a ~ fashion ~한 방식으로)
+distance	명	거리
+nation	명	국가, 국민
+eventually	부	결국, 마침내
+basic	형	기본적인
+highly	부	매우, 크게
+address	동	(문제를) 다루다·처리하다, 연설하다 (명: 주소)
+wear	-
+claim	동	주장하다, 요구하다 (명: 주장)
+fear	명	두려움
+author	명	저자, 작가
+wide	형	넓은, 다양한
+excite	-
+oneself	-
+attribute	동	(원인을) ~의 탓으로 돌리다 (attribute A to B; 명: 속성)
+norm	명	규범, 표준
+sigh	동	한숨 쉬다
+critic	명	비평가, 비판하는 사람
+construct	동	건설하다, 구성하다
+differ	동	다르다 (from)
+cognitive	형	인지의, 인식의
+meaningful	형	의미 있는
+lecture	명	강의
+decrease	동	감소하다 (명: 감소)
+artistic	형	예술적인
+emphasis	명	강조
+communicate	동	의사소통하다, 전달하다
+demonstrate	동	입증하다, 보여 주다, 시위하다
+generate	동	만들어 내다, 발생시키다
+diverse	형	다양한
+unlikely	형	~할 것 같지 않은
+participation	명	참여
+representation	명	표현, 묘사, 대표
+survival	명	생존
+hence	부	그러므로, 이런 이유로
+visible	형	눈에 보이는, 뚜렷한
+solve	동	해결하다
+capture	동	포착하다, 사로잡다, 붙잡다
+successfully	부	성공적으로
+suffer	동	고통받다, 겪다 (from)
+relative	형	상대적인 (명: 친척)
+external	형	외부의
+hide	동	숨기다, 숨다
+error	명	오류
+suppose	동	가정하다, 생각하다 (be supposed to ~하기로 되어 있다)
+item	명	물품, 항목
+unlike	전	~와 달리
+transportation	명	교통, 수송
+creative	형	창의적인
+cycle	명	순환, 주기
+opposite	형	반대의 (명: 반대)
+slowly	-
+thousand	-
+identity	명	정체성, 신원
+discussion	명	토론, 논의
+closer	-
+responsibility	명	책임
+connection	명	연결, 관계
+host	동	주최하다 (명: 주최자, 숙주, 다수)
+nor	접	~도 또한 아니다 (neither A nor B)
+correct	형	올바른 (동: 바로잡다)
+adult	-
+option	명	선택지
+supply	명	공급 (동: 공급하다)
+separate	형	분리된, 별개의 (동: 분리하다)
+digital	형	디지털의
+accept	동	받아들이다
+mass	명	덩어리, 대량, 질량 (형: 대중의, 대량의)
+catch	동	잡다, 알아듣다
+trip	-
+rich	-
+active	형	활동적인, 적극적인
+global	형	세계적인, 전체적인
+judge	동	판단하다 (명: 판사, 심사위원)
+sale	-
+throughout	전	~ 동안 내내, ~ 곳곳에
+weaken	동	약화시키다
+listener	-
+organism	명	유기체, 생물
+nod	동	고개를 끄덕이다
+cue	명	신호, 단서
+surround	동	둘러싸다
+twentieth	-
+convey	동	전달하다, 나르다
+constitute	동	구성하다, ~이 되다
+necessity	명	필요(성), 필수품
+exceed	동	초과하다, 넘다
+characteristic	명	특징 (형: 특유의)
+organize	동	조직하다, 정리하다
+adapt	동	적응하다, 각색하다 (to)
+expectation	명	기대, 예상
+evaluate	동	평가하다
+invention	명	발명(품)
+detect	동	감지하다, 발견하다
+technological	형	기술의, 기술적인
+ethical	형	윤리적인
