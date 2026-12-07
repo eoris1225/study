@@ -1066,7 +1066,7 @@ convince	동	확신시키다, 설득하다
 profitable	형	이익이 되는
 convention	명	관습, 관례, 대회
 festival	명	축제	쉬움
-coat	명	외투, 막, 털 (동: 덮다, 칠하다)
+coat	명	(덮는) 막, 층, 털, 외투 (동: 덮다, 칠하다)
 supermarket	명	슈퍼마켓	쉬움
 expose	동	노출시키다, 폭로하다 (to)
 thinker	명	사상가
@@ -1707,7 +1707,7 @@ past	명	과거	쉬움
 else	부	그 밖의	쉬움
 control	명	통제, 조절 (동: 통제하다)
 per	전	~당, ~마다	쉬움
-whole	형	전체의 (명: 전체)	쉬움
+whole	형	전체의, 완전한 (whole new: 완전히 새로운) (명: 전체)	쉬움
 stop	동	멈추다	쉬움
 top	명	꼭대기	쉬움
 lot	명	많음 (a lot of)	쉬움

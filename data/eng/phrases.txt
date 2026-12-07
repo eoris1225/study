@@ -33,6 +33,7 @@ for example	for example	예를 들어	쉬움
 for instance	for instance	예를 들어	쉬움
 in turn	in turn	그 결과 (다시), 차례로
 in some case	in some cases	어떤 경우에는
+whole new	whole new	완전히 새로운 (whole은 '전체의'가 아니라 new를 세게 함)	쉬움
 in many case	in many cases	많은 경우에
 in this case	in this case	이 경우에
 in that case	in that case	그 경우에

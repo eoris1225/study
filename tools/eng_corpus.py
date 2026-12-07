@@ -20,6 +20,11 @@ def questions(text):
     return buf
 
 
+# pdftotext가 문항 번호를 놓쳐 두 지문이 한 번호로 합쳐진 곳. 어느 쪽이 몇 번인지 원문 없이 못 가려서 두 번호를 같이 적는다
+# (2027 수능: 24번 표시를 못 읽어 식물 지문과 데이터 지문이 둘 다 23번으로 들어갔음, 2026-12-07 사용자가 찾음)
+RELABEL = {'2027학년도 수능 23번': '2027학년도 수능 23·24번'}
+
+
 def passages(src):
     """[(지문 이름, [문장…])] — 지문 이름 예: '2024학년도 수능 23번'"""
     out = []
@@ -30,7 +35,8 @@ def passages(src):
             txt = ' '.join(lines); txt = re.sub(r'(\w)-\s+(\w)', r'\1\2', txt); txt = re.sub(r'\s+', ' ', txt)
             txt = re.sub(r'\s+', ' ', re.sub(r'[①②③④⑤]', '', txt))
             sents = [x.strip() for x in re.split(r'(?<=[.!?”"])\s+(?=[A-Z“"(])', txt) if 25 < len(x.strip()) < 260]
-            if sents: out.append((f"{label} {q}번", sents))
+            pid = f"{label} {q}번"
+            if sents: out.append((RELABEL.get(pid, pid), sents))
     return out
 
 
