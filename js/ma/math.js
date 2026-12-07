@@ -8,7 +8,7 @@
   var $ = function (s, el) { return (el || document).querySelector(s); }, main = $('#main');
   var B = window.MBANK, UNITS = B.units, BANK = B.bank, BY = {};
   var LV = ['', '○', '○○', '○○○', '●●●', '★★★'], LVN = ['', '교과서 예제', '연습문제', '비킬러 상', '준킬러', '킬러'];
-  var NUM = ['', '①', '②', '③', '④', '⑤'], GOAL = { 2: 90, 3: 150, 4: 240 };   /* 목표 시간(초): 100분 30문항 기준 */
+  var NUM = ['', '①', '②', '③', '④', '⑤'], CN = function (k) { return '<span class="cn">' + NUM[+k] + '</span>'; }, GOAL = { 2: 90, 3: 150, 4: 240 };   /* 목표 시간(초): 100분 30문항 기준 */
   var SUBJ = [['대수', 'ABC'], ['미적분Ⅰ', 'DEF'], ['확률과 통계', 'GHI']];
   var CREDIT = '문제와 해설: 2028 이동훈 기출문제집 (평가원 편)';
 
@@ -398,7 +398,7 @@
       (xleft(key) <= 0 ? '<p class="verdict no">' + X.min + '분이 끝났어. 지금까지 쓴 답으로 채점해.</p>' : '') +
       '<div class="lead"><p class="what">' + X.q.length + '문항 중 <b>' + got + '</b>문항 답함' + (chk ? '<br><span class="small">다시 볼 문제 ' + chk + '개</span>' : '') + '</p><button class="btn primary" data-xsubmit>제출하고 채점</button></div>' +
       '<div class="omr">' + X.q.map(function (q) { var a = st.ans[q.n];
-        return '<a href="#x/' + key + '/' + q.n + '" class="' + (st.chk[q.n] ? 'chk' : '') + '"><b>' + q.n + '</b>' + (a == null ? '<span class="help">안 씀</span>' : '<span>' + (q.mc ? NUM[+a] : esc(a)) + '</span>') + (st.chk[q.n] ? '<span class="help">다시</span>' : '') + '</a>'; }).join('') + '</div>' +
+        return '<a href="#x/' + key + '/' + q.n + '" class="' + (st.chk[q.n] ? 'chk' : '') + '"><b>' + q.n + '</b>' + (a == null ? '<span class="help">안 씀</span>' : '<span>' + (q.mc ? CN(a) : esc(a)) + '</span>') + (st.chk[q.n] ? '<span class="help">다시</span>' : '') + '</a>'; }).join('') + '</div>' +
       '<p class="help">번호를 누르면 그 문제로. 굵은 테두리와 \'다시\'는 다시 볼 문제.</p>';
     xstart(key, 0);
     main.onclick = function (e) { if (e.target.closest('[data-xsubmit]')) xSubmit(key); };
@@ -432,7 +432,7 @@
       '<table class="sheet runs" style="margin-top:16px"><thead><tr><th>번호</th><th class="hide-s">단원</th><th>내 답</th><th>정답</th><th class="num">결과</th><th class="num hide-s">시간</th></tr></thead><tbody>' +
       X.q.map(function (q) { var a = r.ans[q.n], ok = xright(q, a);
         return '<tr class="go" data-href="#x/' + key + '/r/' + q.n + '"><td class="nm"><a href="#x/' + key + '/r/' + q.n + '">' + q.n + '번</a> <span class="help">' + q.pts + '점</span></td><td class="hide-s">' + esc(q.u ? UNITS[q.u][1] : '') + '</td>' +
-          '<td>' + (a == null ? '<span class="help">안 씀</span>' : q.mc ? NUM[+a] : esc(a)) + (r.chk[q.n] ? ' <span class="help">다시</span>' : '') + '</td><td>' + (q.mc ? NUM[+q.a] : q.a) + '</td>' +
+          '<td>' + (a == null ? '<span class="help">안 씀</span>' : q.mc ? CN(a) : esc(a)) + (r.chk[q.n] ? ' <span class="help">다시</span>' : '') + '</td><td>' + (q.mc ? CN(q.a) : q.a) + '</td>' +
           '<td class="num res' + (ok ? '' : ' no') + '">' + (ok ? '○' : '／') + '</td><td class="num hide-s">' + mmss(r.qt && r.qt[q.n] || 0) + '</td></tr>'; }).join('') +
       '</tbody></table><p class="help" style="margin-top:8px">번호를 누르면 그 문제와 해설. 이동훈 기출에 같은 문제가 있는 것은 수학 복습에도 들어가.</p>';
     rowLinks();

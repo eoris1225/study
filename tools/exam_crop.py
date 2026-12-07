@@ -68,7 +68,7 @@ for i, o in enumerate(nums):
     x0, x1 = COLS[o['c']]
     for w in pages[o['p']]:      # 마지막 쪽의 '※ 확인 사항' 상자는 빼기
         if w[4] == '사항' and o['y'] < w[1] < y1 and x0 <= w[0] < x1 and any(v[4] == '확인' and abs(v[1] - w[1]) < 3 for v in pages[o['p']]): y1 = w[1] - 14
-    part = page_img(o['p']).crop((int(x0 * s), int((o['y'] - 8) * s), int(x1 * s), int(y1 * s)))
+    part = page_img(o['p']).crop((int(x0 * s), int(max(TOP, o['y'] - 18) * s), int(x1 * s), int(y1 * s)))   # 위 지수·분수가 잘리지 않게 넉넉히 (머리 괘선 아래부터)
     bb = ImageOps.invert(part).point(lambda v: 255 if v > 40 else 0).getbbox()
     part = part.crop((0, max(0, bb[1] - 6), part.width, min(part.height, bb[3] + 12)))
     dest = os.path.join(out_dir, '%02d.png' % o['n'])
