@@ -57,7 +57,11 @@ for f in sorted(glob.glob(os.path.join(src, '*.txt'))):
 words = []
 for d in data.values():
     n = len(d['src']); yrs = sorted({k.split('학년도')[0] for k in d['src']})
-    ex = sorted(d['src'].items(), key=lambda kv: (-int(kv[0][:4]), len(kv[1])))[:3]
+    def bad(kv):  # 깔끔한 논설문 문장 우선 (안내문·도표·괄호·숫자 감점)
+        k, x = kv; q = int(re.search(r'(\d+)번', k).group(1))
+        return (('∙' in x) * 5 + ('www' in x or '@' in x) * 5 + ('—' in x) * 2 + bool(re.search(r'\d', x)) + ('(' in x) + (25 <= q <= 28) * 4
+                + (len(x) < 45 or len(x) > 210) * 2 + (q >= 43) * 1)
+    ex = sorted(d['src'].items(), key=lambda kv: (bad(kv), -int(kv[0][:4]), len(kv[1])))[:3]
     words.append({'w': d['w'], 'n': n, 'yrs': len(yrs), 'z': d['z'], 'forms': sorted(d['forms']), 'ex': [[k, v] for k, v in ex]})
 words.sort(key=lambda x: (-x['n'], x['z']))
 json.dump({'passages': passages, 'words': words}, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
