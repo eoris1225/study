@@ -55,7 +55,7 @@
 
   /* 캔버스 크기: 종이 크기 × 화면 배율 (너무 크면 줄임) */
   function fit(force) {
-    var p = cur.paper, W = p.offsetWidth, H = p.offsetHeight, s = cur.opt.scale ? cur.opt.scale() : 1;
+    var p = cur.paper, W = p.clientWidth, H = p.clientHeight, s = cur.opt.scale ? cur.opt.scale() : 1;   /* 테두리 안쪽 */
     if (!force && W === cur.W && H === cur.H && s === cur.s) return;
     var k = Math.min(devicePixelRatio || 1, 3, 16000 / Math.max(1, H), Math.sqrt(16e6 / Math.max(1, W * H)));   /* 캔버스는 1600만 화소 안 (태블릿 메모리) */
     cur.W = W; cur.H = H; cur.k = k; cur.s = s;
@@ -94,7 +94,7 @@
   }
 
   /* 입력 */
-  function pt(e) { var r = cur.paper.getBoundingClientRect(), s = cur.s || 1; return [Math.round((e.clientX - r.left) / s * 10) / 10, Math.round((e.clientY - r.top) / s * 10) / 10]; }
+  function pt(e) { var p = cur.paper, r = p.getBoundingClientRect(), s = cur.s || 1; return [Math.round((e.clientX - r.left - p.clientLeft) / s * 10) / 10, Math.round((e.clientY - r.top - p.clientTop) / s * 10) / 10]; }
   function isPalm(e) { return e.pointerType === 'touch' && (penDown || Date.now() - penUpT < 300 || (e.width >= 100 && e.height >= 100)); }
   function eraseBtn(e) { return e.button === 5 || (e.buttons & 32) || (e.pointerType === 'pen' && (e.button === 2 || (e.buttons & 2))); }
   function hscroller() { var el = cur.paper.parentElement; while (el && el !== document.body) { if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return el; el = el.parentElement; } return null; }

@@ -209,7 +209,7 @@
     img.style.width = iw + 'px'; img.style.height = ih + 'px';
     $('#paper').style.width = Math.max(cw, iw + 2) + 'px';
     var need = pen ? pen.bottom() * K - ih + 160 : 0;
-    workH = Math.max(workH, Math.round(Math.max(cw >= 700 ? 320 : 240, need)));
+    workH = Math.max(workH, Math.round(Math.max(cw >= 700 ? 200 : 240, need)));   /* 탭은 그림 오른쪽도 빈칸이라 아래는 조금만. 쓰다 보면 늘어남 */
     $('#work').style.height = workH + 'px';
     if (pen) pen.fit();
   }

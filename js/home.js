@@ -10,7 +10,7 @@
   /* 과목: 내용이 있는 것만 연결, 없는 것은 숨기지 않고 '준비 중'과 다음 계획 */
   var SUBS = [
     { id: 'en', name: '영어', href: 'voca.html', lines: ['기출 단어 ' + (C.en.words || 0) + '개', '구문 ' + (C.en.gumun || 0) + '문장'] },
-    { id: 'ma', name: '수학', lines: ['대수, 미적분Ⅰ, 확률과 통계'], plan: '다음에 만들 차례. 평가원 기출 공통 문항으로 단원별 개념, 예제, 섞어 풀기', extra: '<a href="calc_1h.html">미적분Ⅰ 자습 프린트</a> (내신용으로 만든 것)' },
+    { id: 'ma', name: '수학', href: 'math.html', lines: ['이동훈 기출 (평가원 편) 1,159문제', '대수, 미적분Ⅰ, 확률과 통계 교재 순서대로'] },
     { id: 'ko', name: '국어', lines: ['독서, 문학, 화법과 언어, 독서와 작문'], plan: '준비 중' },
     { id: 'hi', name: '한국사', lines: ['절대평가'], plan: '준비 중. 연표와 사건 순서 맞추기로 만들 예정' },
     { id: 'so', name: '통합사회', lines: [], plan: '준비 중' },
@@ -24,16 +24,20 @@
       '<td>' + (live ? '<a class="go-link" href="' + s.href + '">' + s.name + '</a>' : s.name) + '</td>' +
       '<td>' + s.lines.map(function (l) { return '<span class="what-line">' + l + '</span>'; }).join('') +
         (s.plan ? '<span class="plan">' + s.plan + '</span>' : '') + (s.extra ? '<span class="plan">' + s.extra + '</span>' : '') + '</td>' +
-      '<td class="num">' + (live ? (dueBy[s.id] || 0) + '장' : '') + '</td>' +
+      '<td class="num">' + (live ? (dueBy[s.id] || 0) + (s.id === 'ma' ? '문제' : '장') : '') + '</td>' +
       '<td class="num">' + (live ? cnt.seen : '') + '</td></tr>';
   }).join('');
   document.querySelectorAll('tr.go').forEach(function (tr) { tr.onclick = function (e) { if (!e.target.closest('a')) location.href = tr.dataset.href; }; });
 
   /* 오늘: 판단 하나 */
-  var due = dueAll.length, done = SRS.doneToday(), streak = SRS.streak(), html;
+  var done = SRS.doneToday(), streak = SRS.streak(), html;
+  /* 복습은 과목마다 그 과목 화면으로. 많은 쪽이 주 단추 */
+  var REV = { en: ['영어', 'voca.html#review', '장'], ma: ['수학', 'math.html#review', '문제'] };
+  var revs = Object.keys(REV).filter(function (k) { return dueBy[k]; }).sort(function (a, b) { return dueBy[b] - dueBy[a]; });
+  var due = revs.reduce(function (n, k) { return n + dueBy[k]; }, 0);
   if (due > 0) {
-    html = '<div class="todo-main"><p class="what">복습할 카드 <b>' + due + '</b>장</p>' +
-      '<a class="btn primary" href="voca.html#review">복습 ' + due + '장 시작</a></div>';
+    html = '<div class="todo-main"><p class="what">복습할 것 <b>' + due + '</b>개' + (revs.length > 1 ? '<br><span class="small">' + revs.map(function (k) { return REV[k][0] + ' ' + dueBy[k] + REV[k][2]; }).join(', ') + '</span>' : '') + '</p>' +
+      '<div class="row">' + revs.map(function (k, i) { return '<a class="btn' + (i ? '' : ' primary') + '" href="' + REV[k][1] + '">' + REV[k][0] + ' 복습 ' + dueBy[k] + REV[k][2] + (i ? '' : ' 시작') + '</a>'; }).join('') + '</div></div>';
   } else if (SRS.count().seen === 0) {
     html = '<div class="todo-main"><p class="what">처음이면 영어 기출 단어부터.<br><span class="small">지문 단어의 95% 이상을 알아야 해석이 된다 (docs/LEARNING.md 10번)</span></p>' +
       '<a class="btn primary" href="voca.html#new">기출 단어 시작</a></div>';
