@@ -919,3 +919,449 @@ permit	동	허용하다 (명: 허가증)
 imagination	명	상상(력)
 usage	명	사용(법), 어법
 maker	-
+# ── 예문에 자주 나오는 단어 (4열에 '쉬움'이면 공부 목록에는 안 넣고, 예문에서 눌렀을 때 뜻만 보여 줌)
+flat	형	평평한, 단조로운, 바람 빠진 (명: 아파트)
+secret	명	비밀, 비결 (형: 비밀의)
+citizen	명	시민
+garden	명	정원	쉬움
+square	명	광장, 정사각형, 제곱 (형: 정사각형의)
+tone	명	어조, 음색, 색조, 분위기
+letter	명	편지, 글자 (복수 letters: 문학)	쉬움
+seat	명	좌석, 자리 (동: 앉히다)	쉬움
+strongly	부	강하게, 강력히
+frequency	명	빈도, 주파수
+distribution	명	분배, 분포, 유통
+classic	형	고전적인, 전형적인 (명: 고전)
+intellectual	형	지적인 (명: 지식인)
+absolute	형	절대적인, 완전한
+definition	명	정의, 선명도
+scene	명	장면, 현장, 무대
+winter	명	겨울	쉬움
+handle	동	다루다, 처리하다 (명: 손잡이)
+wind	명	바람 (동[와인드]: 감다, 구불구불하다)
+dance	명	춤 (동: 춤추다)	쉬움
+philosophy	명	철학
+contest	명	대회, 경쟁 (동: 이의를 제기하다)
+speech	명	연설, 말, 언어 능력
+ceremony	명	의식, 식
+label	명	표, 상표, 꼬리표 (동: 이름을 붙이다)
+volume	명	양, 부피, 음량, (책의) 권
+relation	명	관계
+target	명	목표, 대상, 표적 (동: 겨냥하다)
+rapid	형	빠른, 급속한
+quick	형	빠른	쉬움
+battle	명	전투, 싸움
+delay	명	지연 (동: 미루다, 지연시키다)
+anna	-
+window	명	창문, (기회의) 시기	쉬움
+cooperation	명	협력
+recognition	명	인식, 인정, 알아봄
+confidence	명	자신감, 신뢰
+prior	형	이전의, 우선하는 (prior to ~ 전에)
+remove	동	제거하다, 없애다
+tourism	명	관광(업)
+elsewhere	부	다른 곳에서
+edit	동	편집하다
+craft	명	공예, 기술 (동: 공들여 만들다)
+failure	명	실패
+talented	형	재능 있는
+presentation	명	발표, 제시, 표현
+dangerous	형	위험한	쉬움
+cast	동	던지다, (그림자·빛을) 드리우다, 배역을 맡기다 (명: 출연진)
+depth	명	깊이
+ownership	명	소유(권)
+cat	명	고양이	쉬움
+literary	형	문학의
+flower	명	꽃	쉬움
+tradition	명	전통
+clock	명	시계	쉬움
+wildlife	명	야생 동물
+sample	명	표본, 견본
+equipment	명	장비
+volunteer	명	자원봉사자 (동: 자원하다)
+confirm	동	확인하다, 확증하다
+seriously	부	진지하게, 심각하게
+false	형	거짓의, 틀린
+heavily	부	심하게, 무겁게, 많이
+architecture	명	건축(학), 구조
+treat	동	대하다, 치료하다, 다루다 (명: 대접, 특별한 것)
+route	명	경로, 길
+output	명	산출(량), 출력
+ocean	명	바다, 대양	쉬움
+genetic	형	유전의
+expense	명	비용, 경비 (at the expense of ~을 희생하여)
+commit	동	저지르다, 전념하다·약속하다 (to)
+beauty	명	아름다움, 미인
+pair	명	한 쌍 (동: 짝짓다)
+courage	명	용기
+actor	명	배우, 행위자
+mate	명	짝, 친구 (동: 짝짓기하다)
+web	명	거미줄, 망, 웹
+universe	명	우주
+appearance	명	외모, 겉모습, 출현
+channel	명	경로, 수단, 채널 (동: (힘·돈을) 쏟다)
+smart	형	똑똑한, 영리한
+aid	명	도움, 원조 (동: 돕다)
+literally	부	문자 그대로, 정말로
+existence	명	존재
+chain	명	사슬, 연쇄, 체인점
+remote	형	먼, 외딴, 원격의
+previously	부	이전에
+narrative	명	이야기, 서사 (형: 이야기의)
+instrument	명	악기, 도구, 기구
+otherwise	부	그렇지 않으면, 다른 방법으로, 그 외에는
+bone	명	뼈	쉬움
+fish	명	물고기 (동: 낚시하다)	쉬움
+sky	명	하늘	쉬움
+cell	명	세포, (작은) 방, 전지
+gate	명	문, 출입구	쉬움
+agreement	명	합의, 동의, 일치
+beach	명	해변	쉬움
+core	명	핵심, 중심 (형: 핵심적인)
+lifetime	명	일생, 평생
+inner	형	내부의, 내면의
+doctor	명	의사, 박사	쉬움
+copy	명	사본, (책) 한 부 (동: 복사하다, 모방하다)
+occasionally	부	가끔
+arrival	명	도착, 출현
+destination	명	목적지
+zone	명	구역, 지대
+twenty	-
+comment	명	논평, 의견 (동: 논평하다)
+farm	명	농장	쉬움
+stuck	형	갇힌, 꼼짝 못 하는 (stick의 과거분사)
+flood	명	홍수, 쇄도 (동: 범람하다, 쇄도하다)
+compete	동	경쟁하다
+award	명	상 (동: 수여하다)
+dollar	명	달러	쉬움
+slightly	부	약간
+combination	명	결합, 조합
+sharp	형	날카로운, 급격한, 선명한
+subsequently	부	그 후에, 이어서
+discount	명	할인 (동: 할인하다, 무시하다)
+hunt	동	사냥하다, 찾다 (명: 사냥)
+block	동	막다, 차단하다 (명: 블록, 덩어리)
+snow	명	눈	쉬움
+fell	동	(나무를) 베어 넘기다 / fall의 과거
+button	명	단추, 버튼	쉬움
+belong	동	속하다 (to)
+busy	형	바쁜, 번화한	쉬움
+requirement	명	요구 사항, 필요조건
+ordinary	형	평범한, 보통의
+constantly	부	끊임없이
+destroy	동	파괴하다
+conventional	형	관습적인, 전통적인
+exercise	명	운동, 연습, (권력의) 행사 (동: 운동하다, 행사하다)
+powerful	형	강력한
+strange	형	이상한, 낯선
+stone	명	돌	쉬움
+enemy	명	적	쉬움
+nuance	명	뉘앙스, 미묘한 차이
+reserve	동	예약하다, 남겨 두다 (명: 비축, 보호 구역)
+hotel	명	호텔	쉬움
+guest	명	손님	쉬움
+guidance	명	안내, 지도
+attentive	형	주의 깊은, 세심한
+convince	동	확신시키다, 설득하다
+profitable	형	이익이 되는
+convention	명	관습, 관례, 대회
+festival	명	축제	쉬움
+coat	명	외투, 막, 털 (동: 덮다, 칠하다)
+supermarket	명	슈퍼마켓	쉬움
+expose	동	노출시키다, 폭로하다 (to)
+thinker	명	사상가
+rough	형	거친, 대략의, 힘든
+problematic	형	문제가 있는
+offspring	명	자손, 새끼
+frame	명	틀, 액자, 구조 (동: 틀을 짜다, 표현하다)
+aspiration	명	열망, 포부
+tourist	명	관광객	쉬움
+resist	동	저항하다, 참다
+competitor	명	경쟁자
+resemble	동	닮다
+cheap	형	값싼	쉬움
+exaggerate	동	과장하다
+poetry	명	시 (전체)
+inherently	부	본질적으로, 원래
+collector	명	수집가
+representative	명	대표자 (형: 대표하는, 전형적인)
+animate	동	생기를 불어넣다, 동영상으로 만들다
+shorten	동	줄이다, 짧게 하다
+shadow	명	그림자, 그늘
+accomplish	동	성취하다, 해내다
+angry	형	화난	쉬움
+vehicle	명	차량, 수단·매개체
+adopt	동	채택하다, 입양하다
+behaviour	명	행동 (영국식 behavior)
+differently	부	다르게
+harsh	형	가혹한, 혹독한
+theater	명	극장, 연극
+visualize	동	시각화하다, 마음속에 그리다
+acceptance	명	수용, 받아들임
+prevail	동	우세하다, 널리 퍼지다
+instructor	명	강사, 교사
+obviously	부	분명히
+precise	형	정확한, 정밀한
+speaker	명	화자, 연설자, 스피커	쉬움
+comfort	명	편안함, 위안 (동: 위로하다)
+tissue	명	(생물) 조직, 화장지
+employer	명	고용주
+automatic	형	자동의, 무의식적인
+cry	동	울다, 외치다	쉬움
+sector	명	부문, 분야
+attachment	명	애착, 부착(물), 첨부 파일
+spectator	명	관중
+endlessly	부	끝없이
+mineral	명	광물, 미네랄
+mechanical	형	기계의, 기계적인
+feedback	명	피드백, 반응
+duration	명	지속 (기간)
+premium	명	할증금, 보험료 (형: 고급의)
+effectiveness	명	효과(성)
+variable	명	변수 (형: 변하기 쉬운)
+dominate	동	지배하다, 우세하다
+flourish	동	번성하다, 잘 자라다
+planner	명	계획자, 기획자
+profession	명	직업, 전문직
+diary	명	일기	쉬움
+leap	동	뛰다, 도약하다 (명: 도약)
+escape	동	탈출하다, 피하다 (명: 탈출)
+lobby	명	로비 (동: 로비하다)	쉬움
+presence	명	존재, 있음, 출석
+crop	명	작물, 수확량
+archive	명	기록 보관소, 기록 (동: 보관하다)
+setting	명	환경, 배경, 설정
+exclusion	명	배제
+partner	명	동반자, 협력자
+ideally	부	이상적으로
+geography	명	지리(학), 지형
+commodity	명	상품, 원자재
+accommodation	명	숙박 시설, 수용, 조정
+dramatic	형	극적인
+overseas	형	해외의 (부: 해외로)
+pinpoint	동	정확히 찾아내다
+alert	형	경계하는, 기민한 (명: 경보)
+impose	동	부과하다, 강요하다 (on)
+territory	명	영토, 영역
+anticipation	명	예상, 기대
+nervous	형	긴장한, 신경의
+bug	명	벌레, (프로그램) 오류
+destructive	형	파괴적인
+nonlinear	형	비선형의
+dependence	명	의존
+supporter	명	지지자
+justify	동	정당화하다
+conservation	명	보존, 보호
+closely	부	면밀히, 가까이
+lawyer	명	변호사
+reliable	형	믿을 만한
+row	명	줄, 열 (동: 노를 젓다)
+accident	명	사고, 우연	쉬움
+memorable	형	기억할 만한
+agriculture	명	농업
+fund	명	기금, 자금 (동: 자금을 대다)
+infrastructure	명	기반 시설
+attractive	형	매력적인
+relevance	명	관련성, 적절성
+jam	명	잼, 혼잡 (traffic jam 교통 체증)
+emergency	명	비상(사태), 응급
+bound	형	~할 것 같은 (be bound to), 묶인, ~행의
+nonetheless	부	그럼에도 불구하고
+cognition	명	인지
+layer	명	층, 겹
+imitate	동	모방하다
+premise	명	전제, (복수) 부지·건물
+straightforward	형	간단한, 솔직한
+sociologist	명	사회학자
+airport	명	공항	쉬움
+van	명	승합차	쉬움
+negotiation	명	협상
+contrary	형	반대의 (on the contrary 반대로)
+framework	명	틀, 체계
+sketch	명	스케치, 개요 (동: 대략 그리다)
+incorporate	동	포함하다, 통합하다
+tropical	형	열대의
+psychological	형	심리적인
+accordingly	부	그에 따라, 그러므로
+cook	동	요리하다 (명: 요리사)	쉬움
+blind	형	눈먼, 맹목적인
+derive	동	얻다, 끌어내다 (from), 유래하다
+perceptual	형	지각의
+television	명	텔레비전	쉬움
+exchange	명	교환 (동: 교환하다)
+robot	명	로봇	쉬움
+entity	명	실체, 존재
+tightly	부	단단히, 꽉
+appreciation	명	감상, 이해, 감사
+arena	명	경기장, 무대·분야
+factory	명	공장	쉬움
+brief	형	짧은, 간단한 (동: 간단히 알리다)
+improvement	명	개선, 향상
+smooth	형	매끄러운, 순조로운
+capability	명	능력
+orientation	명	방향, 지향, 성향
+detection	명	탐지, 발견
+conform	동	따르다, 순응하다 (to)
+rain	명	비	쉬움
+metaphor	명	은유
+wealthy	형	부유한
+accustom	동	익숙하게 하다 (be accustomed to ~에 익숙하다)
+ring	명	반지, 고리, 울림 (동: 울리다)
+scholarly	형	학문적인
+male	형	남성의, 수컷의
+shelter	명	주거지, 피난처
+neglect	동	소홀히 하다, 방치하다 (명: 방치)
+logical	형	논리적인
+museum	명	박물관	쉬움
+origin	명	기원, 출신
+distinctive	형	독특한, 구별되는
+musician	명	음악가	쉬움
+biology	명	생물학
+beginner	명	초보자	쉬움
+automate	동	자동화하다
+vulnerable	형	취약한, 상처받기 쉬운
+deny	동	부인하다, 거부하다
+parallel	형	평행한, 유사한 (명: 유사점)
+politely	부	공손하게
+engine	명	엔진, 동력
+composer	명	작곡가
+similarly	부	비슷하게, 마찬가지로
+everywhere	부	어디에나
+iteration	명	반복, (반복되는) 판
+burn	동	타다, 태우다 (명: 화상)
+thirty	-
+distinction	명	구별, 차이, 탁월함
+compute	동	계산하다
+whereas	접	~인 반면에
+pool	명	웅덩이, 수영장, (인력·자원의) 집합 (동: 모으다)
+household	명	가정, 가구
+delicious	형	맛있는	쉬움
+meal	명	식사	쉬움
+grasp	동	꽉 잡다, 이해하다 (명: 이해)
+intelligent	형	지적인, 똑똑한
+violate	동	위반하다, 침해하다
+regardless	부	상관없이 (regardless of ~에 상관없이)
+passage	명	통로, 구절·지문, (시간의) 흐름
+consumption	명	소비
+lifestyle	명	생활 방식
+ancient	형	고대의
+semester	명	학기
+capitalism	명	자본주의
+magnitude	명	규모, 크기, 중요도
+confront	동	직면하다, 맞서다
+topography	명	지형(학)
+delivery	명	배달, 전달, 출산
+foundation	명	기초, 토대, 재단
+dimension	명	차원, 측면, 치수
+rid	동	없애다 (get rid of ~을 없애다)
+efficiently	부	효율적으로
+survey	명	(설문) 조사 (동: 조사하다, 둘러보다)
+extra	형	추가의, 여분의
+consciously	부	의식적으로
+sake	명	이익, 목적 (for the sake of ~을 위해)
+bike	명	자전거	쉬움
+mobility	명	이동성
+drama	명	극, 드라마
+sensory	형	감각의
+weakness	명	약점, 약함
+debate	명	토론, 논쟁 (동: 토론하다)
+simplify	동	단순화하다
+religious	형	종교의, 독실한
+flight	명	비행, 항공편, 도피
+shake	동	흔들다, 떨다
+theatrical	형	연극의, 과장된
+tablet	명	알약, 태블릿, 서판	쉬움
+personalize	동	개인화하다, 맞추다
+chat	동	잡담하다 (명: 수다)	쉬움
+restore	동	회복하다, 복원하다
+biological	형	생물학의, 생물학적인
+sustainable	형	지속 가능한
+broadcast	동	방송하다 (명: 방송)
+structural	형	구조의, 구조적인
+apps	-
+sean	-
+joy	명	기쁨	쉬움
+comfortable	형	편안한	쉬움
+manufacture	동	제조하다 (명: 제조)
+camp	명	캠프, 야영지	쉬움
+admire	동	감탄하다, 존경하다
+carbon	명	탄소
+widen	동	넓히다
+measurement	명	측정, 치수
+grass	명	풀, 잔디	쉬움
+substance	명	물질, 실체, 요지
+village	명	마을	쉬움
+traditionally	부	전통적으로
+format	명	형식, 구성
+producer	명	생산자, 제작자
+generalization	명	일반화
+reliance	명	의존
+height	명	높이, 키, 절정
+differentiate	동	구별하다, 차별화하다
+hike	명	도보 여행, (가격의) 인상 (동: 하이킹하다)
+proud	형	자랑스러운, 자부심 있는	쉬움
+appropriately	부	적절하게
+rose	명	장미 / rise의 과거	쉬움
+sensible	형	분별 있는, 현명한
+poorly	부	형편없이, 서투르게
+absolutely	부	전적으로, 절대적으로
+enjoyment	명	즐거움
+domestic	형	국내의, 가정의, 길들여진
+loud	형	시끄러운, 큰 소리의	쉬움
+finger	명	손가락	쉬움
+fingertip	명	손가락 끝
+reproductive	형	생식의, 번식의
+anywhere	부	어디에서나, 어디에도
+touch	동	만지다, 감동시키다 (명: 촉감, 약간)
+experimental	형	실험의, 실험적인
+prosper	동	번영하다
+manual	형	손으로 하는, 육체의 (명: 설명서)
+silence	명	침묵, 고요
+irregular	형	불규칙한
+plate	명	접시, 판
+overlap	동	겹치다 (명: 중복)
+tension	명	긴장, 갈등
+afternoon	명	오후	쉬움
+assignment	명	과제, 배정
+appliance	명	(가정용) 기기
+mention	동	언급하다 (명: 언급)
+likewise	부	마찬가지로
+tempo	명	빠르기, 속도
+fascinate	동	매혹하다 (fascinating 매력적인)
+kid	명	아이 (동: 농담하다)	쉬움
+pound	명	파운드 (동: 두드리다)
+theorist	명	이론가
+index	명	지수, 색인, 지표
+spoke	동	speak의 과거 (명: 바큇살)
+regularity	명	규칙성
+motor	명	모터 (형: 운동의, motor skills 운동 기능)
+wipe	동	닦다, 지우다
+analogy	명	비유, 유추
+tire	동	지치게 하다, 싫증 나다 (명: 타이어)
+tip	명	조언, 끝, 팁
+excitedly	부	흥분하여
+indication	명	암시, 징후, 표시
+subjectivity	명	주관성
+sheep	명	양	쉬움
+guarantee	동	보장하다 (명: 보증)
+unfold	동	펼치다, (이야기·사건이) 전개되다
+colony	명	식민지, (생물의) 군집
+reform	명	개혁 (동: 개혁하다)
+integration	명	통합
+respectively	부	각각
+egg	명	알, 달걀	쉬움
+paradox	명	역설
+prediction	명	예측
+switch	동	바꾸다, 전환하다 (명: 스위치, 전환)
+none	대	아무도·하나도 ~않다
+mid	형	중간의
+educational	형	교육의, 교육적인
+consistently	부	일관되게, 꾸준히
+prey	명	먹이, 사냥감 (동: 잡아먹다)
+personally	부	개인적으로, 직접
+harm	명	해, 피해 (동: 해치다)
+consensus	명	합의, 의견 일치
+satisfy	동	만족시키다, 충족시키다
+eagerly	부	열심히, 간절히
+persist	동	지속되다, 고집하다
+automatically	부	자동으로, 무의식적으로

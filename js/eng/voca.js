@@ -12,7 +12,7 @@
   var wid = function (w) { return 'en:w:' + w.w; }, gid = function (i) { return 'en:g:' + i; };
   /* 내 단어장: 예문에서 모른다고 체크한 단어. { 원형: { t: 시각, s: 체크한 문장, src: 출처, f: [본 형태], m: 직접 적은 뜻 } } */
   if (!SV.mine) SV.mine = {};
-  var LEX = window.LEX || {}, LEXN = window.LEXN || {};
+  var LEX = window.LEX || {}, LEXN = window.LEXN || {}, EASY = window.EASY || {};
   function lemmaOf(surface) { var t = surface.toLowerCase().replace(/[’']s$/, ''); if (LEX[t]) return LEX[t]; if (LEXN[t] != null || IDX[t] != null) return t;
     var c = [], m;
     if (/ies$/.test(t)) c.push(t.slice(0, -3) + 'y'); if (/ied$/.test(t)) c.push(t.slice(0, -3) + 'y');
@@ -20,10 +20,10 @@
     if (/ed$/.test(t)) { c.push(t.slice(0, -2), t.slice(0, -1)); if ((m = t.match(/(.)\1ed$/))) c.push(t.slice(0, -3)); }
     if (/ing$/.test(t)) { c.push(t.slice(0, -3), t.slice(0, -3) + 'e'); if ((m = t.match(/(.)\1ing$/))) c.push(t.slice(0, -4)); }
     for (var i = 0; i < c.length; i++) if (LEXN[c[i]] != null || IDX[c[i]] != null) return c[i]; return t; }
-  function meaningOf(l) { return IDX[l] != null ? W[IDX[l]].m : SV.mine[l] && SV.mine[l].m || ''; }
+  function meaningOf(l) { return IDX[l] != null ? W[IDX[l]].m : SV.mine[l] && SV.mine[l].m || EASY[l] || ''; }
   /* 공부 카드로 쓸 단어 객체: 기출 단어 목록에 있으면 그것, 아니면 내가 뜻을 적은 단어 */
-  function wordObj(l) { if (IDX[l] != null) return W[IDX[l]]; var x = SV.mine[l]; if (!x || !x.m) return null;
-    return { w: l, p: '', m: x.m, n: LEXN[l] || 0, f: [l].concat(x.f || []), ex: x.s ? [[x.src || '내가 체크한 문장', x.s]] : [], mine: true }; }
+  function wordObj(l) { if (IDX[l] != null) return W[IDX[l]]; var x = SV.mine[l], mm = x && (x.m || EASY[l]); if (!mm) return null;
+    return { w: l, p: '', m: mm, n: LEXN[l] || 0, f: [l].concat(x.f || []), ex: x.s ? [[x.src || '내가 체크한 문장', x.s]] : [], mine: true }; }
 
   /* 예전 기록(voca_v1, 상자 방식) 옮기기 — 한 번만 */
   (function migrate() { if (SV.migrated) return; try { var o = JSON.parse(localStorage.getItem('voca_v1')); if (o && o.S) {

@@ -1,11 +1,12 @@
 """data/eng/gichul_words.json(기출 추출) + data/eng/meanings.txt(뜻) → js/eng/gichul.js"""
 import json, re
 W = json.load(open('data/eng/gichul_words.json', encoding='utf-8'))
-M = {}
+M, EASY = {}, {}
 for ln in open('data/eng/meanings.txt', encoding='utf-8'):
     if ln.startswith('#') or not ln.strip(): continue
     p = ln.rstrip('\n').split('\t')
-    if len(p) >= 3 and p[1] != '-': M[p[0]] = (p[1], p[2])
+    if len(p) >= 4 and p[3] == '쉬움': EASY[p[0]] = p[2]          # 공부 목록엔 안 넣고, 예문에서 눌렀을 때 뜻만
+    elif len(p) >= 3 and p[1] != '-': M[p[0]] = (p[1], p[2])
 out = []
 for w in W['words']:
     if w['w'] not in M: continue
@@ -25,4 +26,4 @@ for w in W['words']:
     lexn[w['w']] = w['n']
     for f in w['forms']:
         if f != w['w'] and f not in lex: lex[f] = w['w']
-open('js/eng/lex.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py */\nwindow.LEX = ' + json.dumps(lex, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.LEXN = ' + json.dumps(lexn, ensure_ascii=False, separators=(',', ':')) + ';\n')
+open('js/eng/lex.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py */\nwindow.LEX = ' + json.dumps(lex, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.LEXN = ' + json.dumps(lexn, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.EASY = ' + json.dumps(EASY, ensure_ascii=False, separators=(',', ':')) + ';\n')
