@@ -23,6 +23,7 @@
 | 14 | **문장 구조를 아는 게 단어 양만큼 독해를 좌우한다** | Shiotsu & Weir (2007, *Language Testing*): 구문 지식이 어휘 폭보다 독해 점수를 더 잘 예측. Jeon & Yamashita (2014, *Language Learning*) 메타분석: L2 독해와 상관이 가장 큰 것이 문법 지식과 어휘 지식. O'Shea & Sindelar (1983, *RRQ*): 글을 구 단위로 끊어 보여 주면 이해가 오름 | 예문마다 [구조 보기]: 주어, 진짜 동사(굵게), 꾸미는 말( ), 끊는 곳(/). 구문 연습은 사람이 끊은 덩어리로 직접 끊고 해석 |
 | 15 | **다의어·전치사는 핵심 그림 하나에서 뜻을 넓혀 가며 배운다** | Verspoor & Lowie (2003, *Language Learning*): 핵심 뜻과 이어서 배운 학생이 처음 보는 비유적 뜻을 더 잘 맞히고 2주 뒤에도 더 기억. Tyler, Mueller & Ho (2010, *AILA Review*): to·for·at을 공간 그림으로 설명받은 집단이 더 많이 늘었다. Boers & Demecheleer (1998, *ELT Journal*), Morimoto & Loewen (2007, *LTR*): 전치사·구동사의 공간 그림 설명이 효과. Boers 외 (2009, *LTR*): 그림을 곁들이면 기억에 남지만 그림이 글을 가리면 안 된다. Paivio 이중 부호화 | 영어 개념서 어휘편: 단어마다 핵심 한 줄과 직접 그린 도식 그림 하나 → 뜻 ❶❷❸마다 그 그림에서 어떻게 나왔는지(why) → 예문(기출 우선) → 뜻 고르기 도전 문장. 그림은 장식 없이 선과 점만 |
 | 16 | **문법은 규칙을 직접 가르치고 바로 써 보게 한다** | Norris & Ortega (2000, *Language Learning*) 메타분석: 명시적 문법 지도가 암시적 지도보다 효과 크고 오래감. Spada & Tomita (2010, *Language Learning*) 메타분석: 쉬운 규칙·어려운 규칙 모두 명시적 지도가 효과 | 영어 개념서 문법편: 단원마다 개념(대조 문장, 표, 덩어리 만들기 그림) → 잠깐 확인 → 예문에서 진짜 동사 찾기와 역할 고르기 → 실제 기출 도전 문장. 틀린 문항은 내일 섞어서 다시 (4번, 6번과 같은 복습 목록) |
+| 17 | **하루 몫을 정하고, 하루 빠져도 기록이 안 끊기게** | Bandura & Schunk (1981, *JPSP*): 먼 목표만 받은 아이들보다 날마다 가까운 목표를 받은 아이들이 뺄셈을 더 빨리 익히고 자신감과 흥미도 높았다. Sharif & Shu (2021, *OBHDP*): 빠져도 되는 날(비상 여유분)이 있는 목표가 한 번 실패한 뒤에도 더 이어 가게 한다. Silverman & Barasch (2023, *JCR*): 끊긴 연속 기록을 보면 그 행동을 덜 하게 된다 | 첫 화면 [오늘 몫]: 끝낼 달까지 남은 양 ÷ 남은 공부일 (7일에 하루 뺌), 끝낼 달은 직접 고름. 연속 기록은 7일에 하루 빠져도 이어짐 (`js/srs.js` chain) |
 
 ## 한 과목의 모양
 
@@ -41,6 +42,7 @@
 
 ## 참고 문헌
 
+- Bandura, A., & Schunk, D. H. (1981). Cultivating competence, self-efficacy, and intrinsic interest through proximal self-motivation. *Journal of Personality and Social Psychology*, 41(3).
 - Boers, F., & Demecheleer, M. (1998). A cognitive semantic approach to teaching prepositions. *ELT Journal*, 52(3).
 - Boers, F., & Lindstromberg, S. (2012). Experimental and intervention studies on formulaic sequences in a second language. *Annual Review of Applied Linguistics*, 32.
 - Boers, F., Piquer Píriz, A. M., Stengers, H., & Eyckmans, J. (2009). Does pictorial elucidation foster recollection of idioms? *Language Teaching Research*, 13(4).
@@ -69,7 +71,9 @@
 - Rohrer, D., Dedrick, R. F., & Stershic, S. (2015). Interleaved practice improves mathematics learning. *Journal of Educational Psychology*, 107(3).
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32.
 - Settles, B., & Meeder, B. (2016). A trainable spaced repetition model for language learning. *ACL*.
+- Sharif, M. A., & Shu, S. B. (2021). Nudging persistence after failure through emergency reserves. *Organizational Behavior and Human Decision Processes*, 163.
 - Shiotsu, T., & Weir, C. J. (2007). The relative significance of syntactic knowledge and vocabulary breadth in the prediction of reading comprehension test performance. *Language Testing*, 24(1).
+- Silverman, J., & Barasch, A. (2023). On or off track: How (broken) streaks affect consumer decisions. *Journal of Consumer Research*, 49(6).
 - Spada, N., & Tomita, Y. (2010). Interactions between type of instruction and type of language feature: A meta-analysis. *Language Learning*, 60(2).
 - Sundararajan, N., & Adesope, O. (2020). Keep it coherent: A meta-analysis of the seductive details effect. *Educational Psychology Review*, 32.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1).

@@ -5,8 +5,15 @@
 .todo-main { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; }
 .todo-main .what { font-size: var(--t2); font-weight: 600; line-height: 1.4; }
 .todo-main .what b { font-size: var(--t1); }
-.todo-sub { display: flex; gap: 32px; margin-top: 16px; font-size: var(--t4); color: var(--ink-2); }
+.todo-sub { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 16px; font-size: var(--t4); color: var(--ink-2); }
 .todo-sub b { color: var(--ink); font-size: var(--t3); }
+.todo-sub .rest { color: var(--ink-3); margin-left: 4px; }
+/* 오늘 몫: 할 것마다 오늘 한 것 / 몫, 끝낼 달은 직접 고름 */
+.quota { margin-top: 24px; }
+.quota .plan { display: block; font-size: var(--t4); color: var(--ink-3); }
+.quota .go-link { font-weight: 600; }
+.quota select { min-height: 44px; padding: 0 8px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); }
+.quota-note { margin-top: 8px; }
 .sec { margin-bottom: 12px; }
 .subjects td:first-child { font-weight: 700; white-space: nowrap; width: 5em; }
 .subjects .what-line { display: block; }

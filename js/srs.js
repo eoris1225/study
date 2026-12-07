@@ -3,7 +3,8 @@
      기억 강도 S(일) = 기억률이 90%로 떨어지기까지 걸리는 날 수, 어려움 D(1~10).
      t일 뒤 기억률 R = (1 + t / (9S))^-1  →  목표 기억률 90%일 때 다음 복습 간격 = S일.
    결과: again(틀림) / hard(두 번째에 맞힘·애매) / good(바로 맞힘) / easy(확실·빠름)
-   저장: localStorage 'srs_v1' = { cards: { id: {sub, s, d, due, last, reps, lapses} }, days: { 날짜: {과목: 개수} } } */
+   저장: localStorage 'srs_v1' = { cards: { id: {sub, s, d, due, last, reps, lapses, f 처음 본 날} }, days: { 날짜: {과목: 개수} } }
+   연속 기록: 7일에 하루는 빠져도 이어진다 (docs/LEARNING.md 17번) */
 (function () {
   var KEY = 'srs_v1', DATA = { cards: {}, days: {} };
   try { var j = JSON.parse(localStorage.getItem(KEY)); if (j && j.cards) DATA = j; if (!DATA.days) DATA.days = {}; } catch (e) { }
@@ -17,7 +18,7 @@
   function grade(id, r, sub) {
     var now = today(), c = DATA.cards[id];
     if (!c) {
-      c = DATA.cards[id] = { sub: sub || '', s: S0[r], d: D0[r], reps: 1, lapses: r === 'again' ? 1 : 0, last: now };
+      c = DATA.cards[id] = { sub: sub || '', s: S0[r], d: D0[r], reps: 1, lapses: r === 'again' ? 1 : 0, last: now, f: now };
     } else {
       var t = Math.max(0, now - c.last), rr = R(t, c.s);
       if (r === 'again') { c.lapses++; c.s = clamp(Math.min(c.s * 0.3, 0.4 + 0.2 * c.s), 0.3, c.s); c.d = clamp(c.d + 1.2, 1, 10); }
@@ -37,11 +38,21 @@
     return out.sort(function (a, b) { return DATA.cards[a].due - DATA.cards[b].due; }); }
   function count(sub) { var n = 0, strong = 0; for (var id in DATA.cards) { var c = DATA.cards[id]; if (!sub || c.sub === sub) { n++; if (c.s >= 21) strong++; } } return { seen: n, strong: strong }; }
   function doneToday(sub) { var d = DATA.days[today()] || {}; if (sub) return d[sub] || 0; var n = 0; for (var k in d) n += d[k]; return n; }
-  function streak() { var t = today(), n = 0; if (!DATA.days[t]) t--; while (DATA.days[t]) { n++; t--; } return n; }
+  /* 연속 공부일. 하루만 빠진 날은 앞뒤 7일 안에 또 빠진 날이 없으면 이어진다. rest = 가장 최근에 쉰 날 */
+  function chain() { var t = today(), n = 0, rest = null, prev = null; if (!DATA.days[t]) t--;
+    for (;;) {
+      if (DATA.days[t]) { n++; t--; }
+      else if (n && DATA.days[t - 1] && (prev === null || prev - t >= 7)) { if (rest === null) rest = t; prev = t; t--; }
+      else if (!n && t === today() - 1 && DATA.days[t - 1]) { rest = prev = t; t--; }   /* 어제 쉬고 오늘 아직: 오늘 하면 이어짐 */
+      else break;
+    }
+    return { n: n, rest: n ? rest : null }; }
+  function streak() { return chain().n; }
+  function fresh(sub, day) { var t = day == null ? today() : day, n = 0; for (var id in DATA.cards) { var c = DATA.cards[id]; if (c.f === t && (!sub || c.sub === sub)) n++; } return n; }
   function forecast(sub, days) { var t = today(), out = []; for (var i = 0; i < days; i++) out.push(0);
     for (var id in DATA.cards) { var c = DATA.cards[id]; if (sub && c.sub !== sub) continue; var k = Math.max(0, c.due - t); if (k < days) out[k]++; } return out; }
   /* 예전 기록 옮기기: 상자 번호(라이트너) → 기억 강도 */
   function importBox(id, sub, box, dueDay, ok, no) { if (DATA.cards[id]) return; var GAP = [0, 1, 2, 4, 7, 15, 30, 60], s = Math.max(0.4, GAP[box] || 1);
     DATA.cards[id] = { sub: sub, s: s, d: clamp(5 + (no || 0) * 0.8 - (ok || 0) * 0.3, 1, 10), reps: (ok || 0) + (no || 0), lapses: no || 0, last: (dueDay || today()) - Math.round(s), due: dueDay || today() }; }
-  window.SRS = { grade: grade, card: card, due: due, count: count, doneToday: doneToday, streak: streak, forecast: forecast, today: today, retention: function (id) { var c = DATA.cards[id]; return c ? R(today() - c.last, c.s) : 0; }, importBox: importBox, save: save, data: function () { return DATA; } };
+  window.SRS = { grade: grade, card: card, due: due, count: count, doneToday: doneToday, streak: streak, chain: chain, fresh: fresh, forecast: forecast, today: today, retention: function (id) { var c = DATA.cards[id]; return c ? R(today() - c.last, c.s) : 0; }, importBox: importBox, save: save, data: function () { return DATA; } };
 })();
