@@ -38,12 +38,16 @@ const css = `.cl-chip{position:fixed;right:12px;top:12px;z-index:400;display:fle
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 let chip = null; const home = () => !!document.getElementById('pick');
 function ui(s, e) { state = s; if (e) console.warn('[cloud]', e);
-  if (!home()) { if (s === 'err' && !ui.warned) { ui.warned = 1; toast('☁️ 기록 서버 저장 실패 (기기에는 저장됨)'); } return; }
+  if (!home()) { if (s === 'err' && !ui.warned) { ui.warned = 1; toast('☁️ 서버 저장 실패 (기기에는 저장됨) · ' + why(e)); } return; }
   if (!chip) { chip = document.createElement('div'); chip.className = 'cl-chip'; document.body.appendChild(chip); }
   if (s === 'out') { chip.innerHTML = `☁️ 기록이 이 기기에만 있어 <button>구글 로그인</button>`; chip.querySelector('button').onclick = login; }
-  else if (s === 'err') chip.innerHTML = `☁️ 저장 오류 — 잠시 뒤 다시 시도해 <button class="x">로그아웃</button>`;
+  else if (s === 'err') chip.innerHTML = `☁️ 저장 오류 · ${why(e)} <button class="x">로그아웃</button>`;
   else chip.innerHTML = `☁️ 저장 중 · ${user && (user.displayName || '로그인됨')} <button class="x">로그아웃</button>`;
   const x = chip.querySelector('.x'); if (x) x.onclick = () => { if (confirm('로그아웃할까? (이 기기 기록은 그대로 남아)')) signOut(auth); }; }
+function why(e) { const c = (e && (e.code || e.message)) || '?';
+  if (/permission/.test(c)) return '권한 거부: Firestore 규칙을 게시했는지 확인 (' + c + ')';
+  if (/not-found|NOT_FOUND|failed-precondition/.test(c)) return 'Firestore 데이터베이스가 아직 없음 (' + c + ')';
+  if (/unavailable|network/.test(c)) return '인터넷 연결 확인 (' + c + ')'; return c; }
 async function login() { const p = new GoogleAuthProvider(); try { await signInWithPopup(auth, p); } catch (e) { if (/popup/.test(e.code || '')) signInWithRedirect(auth, p); else { console.warn(e); toast('로그인 실패: ' + (e.code || e.message)); } } }
 function toast(t, btn) { const d = document.createElement('div'); d.className = 'cl-toast'; d.innerHTML = `<span>${t}</span>${btn ? `<button>${btn}</button>` : ''}`; document.body.appendChild(d);
   if (btn) d.querySelector('button').onclick = () => location.reload(); setTimeout(() => d.remove(), btn ? 12000 : 5000); }
