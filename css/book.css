@@ -1,0 +1,91 @@
+/* 영어 개념서 (ebook.html) — base.css 토큰만. eng.css(예문 단어 누르기, 구조 보기, .tok)를 같이 쓴다 */
+.lead { justify-content: space-between; align-items: center; }
+.lead-what { font-size: var(--t2); font-weight: 600; }
+table.toc .grp th { font-size: var(--t4); color: var(--ink); text-align: left; }
+table.toc .toc-sub { display: block; font-size: var(--t5); color: var(--ink-3); }
+table.toc tr.soon td { color: var(--ink-3); }
+table.toc td a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.help-list li { font-size: var(--t4); color: var(--ink-2); margin-bottom: 4px; }
+
+/* 단원: 교재처럼 단원 이름 → 제목 → 한 줄 풀이, 그리고 1. 개념 2. 예문 */
+.u-title { font-size: var(--t1); margin-top: 4px; }
+.u-sub { font-size: var(--t3); color: var(--ink-2); margin-top: 4px; }
+h3.sec { margin: 32px 0 12px; padding-top: 12px; border-top: 2px solid var(--ink); }
+.bh { margin: 24px 0 8px; }
+.bh2 { font-weight: 700; margin: 16px 0 8px; }
+.bp { margin: 0 0 12px; }
+.bl, .bk { margin: 0 0 12px; padding-left: 24px; }
+.bl li, .bk li { margin-bottom: 4px; }
+.bn { margin: -4px 0 12px; }
+.en-in { font-family: var(--serif); font-size: 1.1em; }
+table.sheet.tb { margin: 8px 0 16px; }
+table.sheet.tb td, table.sheet.tb th { padding: 8px; }
+table.sheet.tb td.en { font-family: var(--serif); font-size: var(--t3); }
+
+/* 예문 한 줄: 영어(세리프, 누를 수 있음) 밑에 해석 */
+.exs { margin: 0 0 16px; }
+.exl { margin-bottom: 12px; }
+.passage.bare { border: 0; padding: 0; margin: 0; }
+.ex-ko { font-size: var(--t4); color: var(--ink-2); margin-top: 2px; }
+
+/* 덩어리 만들기 그림: 위에서 아래로 */
+.dia { margin: 8px 0 20px; padding: 16px 20px; border: 1px solid var(--line-2); }
+.dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.dt { font-family: var(--serif); font-size: var(--tx); }
+.dt s { color: var(--ink-3); }
+.dt u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.dlab { font-size: var(--t5); color: var(--ink-3); font-weight: 600; }
+.slot { display: inline-block; padding: 0 6px; border: 1.5px solid var(--ink-2); line-height: 1.3; }
+.arr { color: var(--ink-3); font-size: var(--t4); padding-left: 8px; line-height: 1.6; }
+
+/* 문항: 시험지처럼 번호 + 몸 */
+.item { display: flex; gap: 8px; margin-bottom: 24px; }
+.ino { font-weight: 700; min-width: 2em; line-height: 1.6; }
+.ibody { flex: 1; min-width: 0; }
+.qq { font-weight: 600; margin-bottom: 8px; }
+.qs { font-family: var(--serif); font-size: var(--tx); line-height: 1.75; margin-bottom: 8px; }
+.qs .blank { min-width: 4em; }
+u.key { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.why { font-size: var(--t4); color: var(--ink-2); margin-bottom: 8px; }
+.step { margin-top: 12px; }
+.reveal { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.reveal .passage { margin-bottom: 8px; }
+.ko { font-weight: 600; margin-bottom: 4px; }
+.chk { margin: 8px 0 20px; padding: 12px 0 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chk .opts { margin-bottom: 8px; }
+.toks { margin-top: 0; }
+
+/* 해석 보기: 밑줄 글자 단추처럼, 누르는 칸 44px */
+details.tr { margin: 4px 0 8px; }
+details.tr summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--ink-2); font-size: var(--t4); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; list-style: none; touch-action: manipulation; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr[open] summary { color: var(--ink-3); }
+
+/* 어휘: 번호 + 단어(세리프 크게), 그림, 핵심, 뜻 ❶❷❸ */
+.w-title { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 12px; }
+.w-no { font-size: var(--t1); font-weight: 700; color: var(--ink-3); }
+.pic { margin: 0 0 12px; max-width: 360px; }
+.pic svg { display: block; width: 100%; height: auto; }
+.pic figcaption { font-family: var(--serif); font-size: var(--t3); color: var(--ink-2); margin-top: 4px; }
+.core { margin: 0 0 8px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.core b { margin-right: 8px; }
+h3.sense { display: flex; gap: 8px; align-items: baseline; margin: 24px 0 8px; }
+h3.sense .sn { font-size: var(--t2); line-height: 1; }
+.sw { margin: -4px 0 8px; }
+.vex { display: flex; gap: 8px; margin-bottom: 4px; }
+.vno { font-family: var(--serif); min-width: 1.6em; line-height: 1.75; font-size: var(--tx); }
+.vbody { flex: 1; min-width: 0; }
+.vbody .passage { margin-bottom: 0; }
+
+/* 그림: 선은 글자색, 면은 회색 세 단계. 어두운 화면에서는 토큰이 바뀌어 저절로 뒤집힌다 */
+.pic .ln { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pic .th { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pic .ds { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 6 6; stroke-linecap: round; }
+.pic .f0 { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.pic .f1 { fill: var(--fill); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.pic .f2 { fill: var(--line); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.pic .f3 { fill: var(--line-2); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.pic .fi { fill: var(--ink); }
+.pic .tx { fill: var(--ink-2); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.pic .te { fill: var(--ink); font-family: var(--serif); font-size: 17px; }
+@media (max-width: 560px) { .pic { max-width: 100%; } .item { gap: 4px; } }
