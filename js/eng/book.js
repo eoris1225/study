@@ -76,14 +76,16 @@
   }
 
   /* 다의어·전치사: 문장 속 그 말(형광펜)의 뜻 고르기 */
-  function formsRe(v) { var f = (v.f || [v.w]).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'); });
-    return new RegExp('\\b(' + f.join('|') + ')' + (v.f ? '' : '(?:s|es|ed|d|ing)?') + '\\b', 'gi'); }
-  function hlOf(v, s) { var re = formsRe(v), m, out = []; while ((m = re.exec(s))) out.push([m.index, m.index + m[0].length]); return out; }
+  /* f: 형광펜 칠할 꼴. 끝에 * 가 붙으면 그 줄기로 시작하는 낱말 전부 (assum* → assume, assumed, assumption) */
+  function formsRe(v) { var f = (v.f || [v.w + '*']).map(function (x) { var st = /\*$/.test(x); x = x.replace(/\*$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'); return x + (st ? '\\w*' : ''); });
+    return new RegExp('\\b(' + f.join('|') + ')\\b', 'gi'); }
+  /* 한 문장에 같은 말이 두 번 나오면 x.h 번째(0부터)만 칠한다 */
+  function hlOf(v, s, x) { var re = formsRe(v), m, out = []; while ((m = re.exec(s))) out.push([m.index, m.index + m[0].length]); return x && x.h != null ? [out[x.h]].filter(Boolean) : out; }
   function vocItem(el, v, x, cid, after) {
     var ids = v.s.map(function (_, i) { return i; }).filter(function (i) { return i !== x.a; });
-    var pick = [x.a].concat(shuffle(ids).slice(0, 3)), it = { q: '이 문장에서 **' + v.w + '**의 뜻은?', o: [], a: 0 };
+    var pick = [x.a].concat(shuffle(ids).slice(0, 3)), it = { q: '이 문장에서 형광펜 칠한 말의 뜻은?', o: [], a: 0 };
     pick.forEach(function (i, k) { it.o.push(v.s[i].m); }); /* a = 0 (첫 번째가 정답), 화면에서는 섞인다 */
-    el.innerHTML = '<p class="qq">' + md(it.q) + '</p>' + Tap.box(x.src || '', x.s, null, { hl: hlOf(v, x.s) }) + '<div data-q></div>';
+    el.innerHTML = '<p class="qq">' + md(it.q) + '</p>' + Tap.box(x.src || '', x.s, null, { hl: hlOf(v, x.s, x) }) + '<div data-q></div>';
     var q = $('[data-q]', el); mc(q, { o: it.o, a: 0 }, cid, false, function (ok) {
       var r = document.createElement('div'); r.className = 'reveal';
       r.innerHTML = '<p class="ko">' + md(x.k) + '</p>' + (x.n ? '<p class="why">' + md(x.n) + '</p>' : '');
@@ -144,11 +146,11 @@
   /* ── 어휘 화면: 번호와 단어, 그림, 핵심, 뜻 ❶❷❸ + 예문(해석은 눌러서), 도전 문장 ── */
   function picHTML(v) { var p = PICS[v.pic || v.id]; return p ? '<figure class="pic">' + p + (v.cap ? '<figcaption>' + md(v.cap) + '</figcaption>' : '') + '</figure>' : ''; }
   function word(id) { var v = VO[VI[id]]; if (!v) return home('voc'); ST.at = 'v/' + id; save(); Tap.hideBar();
-    var i0 = VI[id], nx = VO[i0 + 1], tag = VCH[v.ch + '-' + (v.step || 0)] || '';
+    var i0 = VI[id], nx = VO[i0 + 1], tag = VCH[v.c + '-' + (v.step || 0)] || '';
     var html = '<p class="help">' + tag + ' — 『괜찮아! 어휘편』 순서</p><div class="w-title"><span class="w-no">' + v.no + '.</span><span class="word-big">' + esc(v.title || v.w) + '</span></div>' +
       picHTML(v) + (v.core ? '<p class="core"><b>핵심</b> ' + md(v.core) + '</p>' : '');
     v.s.forEach(function (s, i) { html += '<h3 class="sense"><span class="sn">' + SN[i] + '</span>' + md(s.m) + '</h3>' + (s.why ? '<p class="help sw">' + md(s.why) + '</p>' : '') +
-      s.ex.map(function (x, k) { return '<div class="vex"><span class="vno">' + (k + 1) + ')</span><div class="vbody">' + Tap.box(x.src || '', x.s, null, { hl: hlOf(v, x.s) }) +
+      s.ex.map(function (x, k) { return '<div class="vex"><span class="vno">' + (k + 1) + ')</span><div class="vbody">' + Tap.box(x.src || '', x.s, null, { hl: hlOf(v, x.s, x) }) +
         '<details class="tr"><summary>해석 보기</summary><p class="ko">' + md(x.k) + '</p>' + (x.n ? '<p class="why">' + md(x.n) + '</p>' : '') + '</details></div></div>'; }).join(''); });
     if (v.ch && v.ch.length) html += '<h3 class="sec">도전 문장</h3><p class="help" style="margin-bottom:12px">위 뜻 가운데 어느 것인지 골라. 틀리면 내일 다시 나와.</p>' +
       v.ch.map(function (_, k) { return '<div class="item"><p class="ino">' + (k + 1) + '.</p><div class="ibody" data-v="' + k + '"></div></div>'; }).join('');
@@ -200,7 +202,7 @@
     } else {
       html += '<p class="help" style="margin-bottom:8px">『괜찮아! 어휘편』 순서. 뜻이 여러 개인 말은 핵심 그림 하나에서 뜻이 뻗어 나간다. 그림은 새로 그렸다.</p><table class="sheet toc"><thead><tr><th class="num">번호</th><th>말</th><th>뜻</th><th class="num">상태</th></tr></thead><tbody>';
       var lastV = '';
-      VO.forEach(function (v) { var g = VCH[v.ch + '-' + (v.step || 0)]; if (g !== lastV) { html += '<tr class="grp"><th colspan="4">' + g + '</th></tr>'; lastV = g; }
+      VO.forEach(function (v) { var g = VCH[v.c + '-' + (v.step || 0)]; if (g !== lastV) { html += '<tr class="grp"><th colspan="4">' + g + '</th></tr>'; lastV = g; }
         html += '<tr class="go" data-h="v/' + v.id + '"><td class="num">' + v.no + '</td><td class="w-en"><a href="#v/' + v.id + '">' + esc(v.title || v.w) + '</a></td><td class="small">' + esc(v.s.map(function (s) { return s.m.split(/[,(]/)[0].trim(); }).join(', ')) + '</td><td class="num state">' + stateOf(vIds(v)) + '</td></tr>'; });
       html += '</tbody></table>';
     }
