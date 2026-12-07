@@ -98,7 +98,7 @@ table.sheet tr.go:active td { background: var(--fill); }
   padding: 12px 16px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper);
   text-align: left; line-height: 1.45; cursor: pointer; touch-action: manipulation;
 }
-.opt .n { font-weight: 700; min-width: 1.4em; }
+.opt .n { font-weight: 700; min-width: 1.4em; font-size: 1.25em; line-height: 1.2; } /* Pretendard의 ①은 작아서 25% 키움 */
 .opt.en { font-family: var(--serif); font-size: var(--tx); font-weight: 400; }
 .opt.en .n { font-family: var(--font); font-size: var(--t3); }
 .opt:active { background: var(--fill); }

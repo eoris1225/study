@@ -4,8 +4,8 @@
   var C = window.CONTENT || { en: {} };
 
   /* 수능까지: 2028학년도 수능은 2027년 11월. 날짜는 평가원 발표 전이라 지어내지 않는다 */
-  var now = new Date(), months = (2027 - now.getFullYear()) * 12 + (10 - now.getMonth()) + (now.getDate() <= 15 ? 0.5 : 0);
-  $('#dday').innerHTML = '2028학년도 수능까지 <b>약 ' + Math.max(0, Math.round(months)) + '개월</b><br>2027년 11월 (날짜는 평가원 발표 전)';
+  var months = Math.floor((new Date(2027, 10, 15) - new Date()) / 864e5 / 30.44);
+  $('#dday').innerHTML = '2028학년도 수능까지 <b>약 ' + Math.max(0, months) + '개월</b><br>2027년 11월 (날짜는 평가원 발표 전)';
 
   /* 과목: 내용이 있는 것만 연결, 없는 것은 숨기지 않고 '준비 중'과 다음 계획 */
   var SUBS = [

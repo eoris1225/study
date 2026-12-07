@@ -206,5 +206,6 @@
     $('[data-say]').onclick = function () { SV.say = true; save(); home(); }; $('[data-nosay]').onclick = function () { SV.say = false; save(); home(); }; }
 
   function route(r) { if (r === 'review') session('review'); else if (r === 'new') session('new'); else if (r === 'gumun') gumunList(); else if (r === 'list') list(); else home(); }
+  addEventListener('hashchange', function () { route((location.hash || '').slice(1)); });
   route((location.hash || '').slice(1));
 })();
