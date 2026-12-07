@@ -18,3 +18,11 @@ print(len(out), 'words')
 import re as _re
 gm = len(_re.findall(r"\{ src:", open('js/eng/gumun.js', encoding='utf-8').read()))
 open('js/content.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py */\nwindow.CONTENT = ' + json.dumps({'en': {'words': len(out), 'gumun': gm, 'passages': W['passages']}}, ensure_ascii=False) + ';\n')
+
+# 예문 속 단어를 눌렀을 때 원형 찾기: 변화형 → 원형, 원형 → 나온 지문 수 (기출 전체 단어)
+lex, lexn = {}, {}
+for w in W['words']:
+    lexn[w['w']] = w['n']
+    for f in w['forms']:
+        if f != w['w'] and f not in lex: lex[f] = w['w']
+open('js/eng/lex.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py */\nwindow.LEX = ' + json.dumps(lex, ensure_ascii=False, separators=(',', ':')) + ';\nwindow.LEXN = ' + json.dumps(lexn, ensure_ascii=False, separators=(',', ':')) + ';\n')

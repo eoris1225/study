@@ -34,3 +34,17 @@ table.chunks td.en { font-family: var(--serif); font-size: var(--t3); width: 50%
 table.chunks tr.now td { background: var(--fill); }
 table.chunks td.ko.no { color: var(--red); }
 .slash { font-family: var(--font); font-weight: 700; color: var(--ink); padding: 0 4px; }
+
+/* 예문 속 단어 누르기 → 내 단어장. 체크된 단어는 남색 밑줄 */
+.wd { cursor: pointer; padding: 2px 0; border-radius: 2px; }
+.wd:active { background: var(--fill); }
+.wd.chk { color: var(--pen); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* 아래 칸: 그림자 없이 위 굵은 괘선 */
+.wbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--paper); border-top: 2px solid var(--ink); }
+.wbar-in { max-width: 880px; margin: 0 auto; padding: 12px 24px 16px; }
+.wbar-word { display: flex; align-items: baseline; gap: 12px; }
+.wbar-word .w-en { font-size: var(--t2); }
+.wbar-mean { font-size: var(--t3); font-weight: 600; margin: 2px 0 8px; }
+.wbar-state { flex: 1; min-width: 10em; }
+body.has-bar .page { padding-bottom: 200px; }
+@media (max-width: 560px) { .wbar-in { padding: 12px 16px 16px; } }
