@@ -1,0 +1,27 @@
+/* 첫 화면: 한 화면에 판단 하나 — "지금 뭐 하지?" */
+.dday { font-size: var(--t4); color: var(--ink-2); text-align: right; line-height: 1.4; }
+.dday b { color: var(--ink); font-size: var(--t2); }
+.today h2 { margin-bottom: 16px; }
+.todo-main { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; }
+.todo-main .what { font-size: var(--t2); font-weight: 600; line-height: 1.4; }
+.todo-main .what b { font-size: var(--t1); }
+.todo-sub { display: flex; gap: 32px; margin-top: 16px; font-size: var(--t4); color: var(--ink-2); }
+.todo-sub b { color: var(--ink); font-size: var(--t3); }
+.sec { margin-bottom: 12px; }
+.subjects td:first-child { font-weight: 700; white-space: nowrap; width: 5em; }
+.subjects .what-line { display: block; }
+.subjects .plan { display: block; font-size: var(--t4); color: var(--ink-3); }
+.subjects tr.soon td { color: var(--ink-3); }
+.subjects tr.soon td:first-child { color: var(--ink-2); }
+.subjects .go-link { font-weight: 600; }
+.foot { display: grid; gap: 12px; }
+.foot-row { display: grid; grid-template-columns: 6em 1fr; gap: 12px; align-items: center; min-height: 44px; }
+.foot .label { font-size: var(--t4); color: var(--ink-2); font-weight: 600; }
+#cloud .btn { margin-left: 8px; }
+@media (max-width: 560px) {
+  .todo-main { grid-template-columns: 1fr; }
+  .todo-main .btn { width: 100%; }
+  .subjects th:nth-child(4), .subjects td:nth-child(4) { display: none; }
+  .head { flex-wrap: wrap; }
+  .dday { text-align: left; width: 100%; }
+}

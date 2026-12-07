@@ -1,0 +1,47 @@
+/* 복습 일정 (docs/LEARNING.md 2·3번). 모든 과목이 같이 쓴다. window.SRS
+   FSRS(Ye 외 2022)를 줄인 모형:
+     기억 강도 S(일) = 기억률이 90%로 떨어지기까지 걸리는 날 수, 어려움 D(1~10).
+     t일 뒤 기억률 R = (1 + t / (9S))^-1  →  목표 기억률 90%일 때 다음 복습 간격 = S일.
+   결과: again(틀림) / hard(두 번째에 맞힘·애매) / good(바로 맞힘) / easy(확실·빠름)
+   저장: localStorage 'srs_v1' = { cards: { id: {sub, s, d, due, last, reps, lapses} }, days: { 날짜: {과목: 개수} } } */
+(function () {
+  var KEY = 'srs_v1', DATA = { cards: {}, days: {} };
+  try { var j = JSON.parse(localStorage.getItem(KEY)); if (j && j.cards) DATA = j; if (!DATA.days) DATA.days = {}; } catch (e) { }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(DATA)); } catch (e) { } }
+  function today() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5); }
+  function R(t, s) { return Math.pow(1 + t / (9 * s), -1); }
+  var S0 = { again: 0.4, hard: 1.2, good: 2.4, easy: 6 }, D0 = { again: 7, hard: 6, good: 5, easy: 3.5 };
+  var DD = { hard: 0.4, good: -0.2, easy: -0.6 }, K = { hard: 0.45, good: 1, easy: 1.4 };
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+  function grade(id, r, sub) {
+    var now = today(), c = DATA.cards[id];
+    if (!c) {
+      c = DATA.cards[id] = { sub: sub || '', s: S0[r], d: D0[r], reps: 1, lapses: r === 'again' ? 1 : 0, last: now };
+    } else {
+      var t = Math.max(0, now - c.last), rr = R(t, c.s);
+      if (r === 'again') { c.lapses++; c.s = clamp(Math.min(c.s * 0.3, 0.4 + 0.2 * c.s), 0.3, c.s); c.d = clamp(c.d + 1.2, 1, 10); }
+      else {
+        var f = 1 + 8 * K[r] * ((11 - c.d) / 10) * Math.pow(c.s, -0.15) * (Math.exp(2.5 * (1 - rr)) - 1);
+        c.s = clamp(c.s * Math.max(f, r === 'hard' ? 1 : 1.05), 0.3, 3650); c.d = clamp(c.d + DD[r], 1, 10);
+      }
+      c.reps++; c.last = now; if (sub) c.sub = sub;
+    }
+    c.due = now + (r === 'again' ? 1 : Math.max(1, Math.round(c.s)));
+    var d = DATA.days[now] || (DATA.days[now] = {}); d[c.sub] = (d[c.sub] || 0) + 1;
+    save(); return c;
+  }
+  function card(id) { return DATA.cards[id] || null; }
+  function due(sub, day) { var t = day == null ? today() : day, out = [];
+    for (var id in DATA.cards) { var c = DATA.cards[id]; if (c.due <= t && (!sub || c.sub === sub)) out.push(id); }
+    return out.sort(function (a, b) { return DATA.cards[a].due - DATA.cards[b].due; }); }
+  function count(sub) { var n = 0, strong = 0; for (var id in DATA.cards) { var c = DATA.cards[id]; if (!sub || c.sub === sub) { n++; if (c.s >= 21) strong++; } } return { seen: n, strong: strong }; }
+  function doneToday(sub) { var d = DATA.days[today()] || {}; if (sub) return d[sub] || 0; var n = 0; for (var k in d) n += d[k]; return n; }
+  function streak() { var t = today(), n = 0; if (!DATA.days[t]) t--; while (DATA.days[t]) { n++; t--; } return n; }
+  function forecast(sub, days) { var t = today(), out = []; for (var i = 0; i < days; i++) out.push(0);
+    for (var id in DATA.cards) { var c = DATA.cards[id]; if (sub && c.sub !== sub) continue; var k = Math.max(0, c.due - t); if (k < days) out[k]++; } return out; }
+  /* 예전 기록 옮기기: 상자 번호(라이트너) → 기억 강도 */
+  function importBox(id, sub, box, dueDay, ok, no) { if (DATA.cards[id]) return; var GAP = [0, 1, 2, 4, 7, 15, 30, 60], s = Math.max(0.4, GAP[box] || 1);
+    DATA.cards[id] = { sub: sub, s: s, d: clamp(5 + (no || 0) * 0.8 - (ok || 0) * 0.3, 1, 10), reps: (ok || 0) + (no || 0), lapses: no || 0, last: (dueDay || today()) - Math.round(s), due: dueDay || today() }; }
+  window.SRS = { grade: grade, card: card, due: due, count: count, doneToday: doneToday, streak: streak, forecast: forecast, today: today, retention: function (id) { var c = DATA.cards[id]; return c ? R(today() - c.last, c.s) : 0; }, importBox: importBox, save: save, data: function () { return DATA; } };
+})();
