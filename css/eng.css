@@ -1,5 +1,6 @@
 /* 영어 (voca.html) — base.css 토큰만 쓴다 */
 .word-big { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.15; }
+.word-big.phr { font-size: var(--t1); line-height: 1.3; }
 .word-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
 .word-line .pos { font-size: var(--t4); color: var(--ink-2); font-weight: 600; }
 .meaning { font-size: var(--t2); font-weight: 600; line-height: 1.45; margin: 4px 0 12px; }
@@ -50,3 +51,16 @@ table.chunks td.ko.no { color: var(--red); }
 .wbar-state { flex: 1; min-width: 10em; }
 body.has-bar .page { padding-bottom: 200px; }
 @media (max-width: 560px) { .wbar-in { padding: 12px 16px 16px; } }
+
+/* 숙어: 단어와 같은 남색 밑줄 + 밑에 뜻, 묶음째로 (.wd.chk 규칙을 그대로 씀) */
+.wd.ph .b { text-decoration-skip-ink: none; }
+/* 예문 아래 줄: 출처 + [구조 보기]. 단추는 글자처럼 작지만 누르는 칸은 44px */
+.src-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.src-row .src { margin-top: 0; }
+.sx-btn { min-height: 44px; margin: -8px -8px -14px 0; padding: 0 8px; border: 0; background: none; color: var(--ink-2); font-family: var(--font); font-size: var(--t5); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+/* 구조 보기: 덩어리 사이 / , 덩어리 뒤 작은 성분 이름, 진짜 동사는 굵게, 앞말을 꾸미는 말은 ( ) 안에 조금 옅게. 색은 새로 안 씀 */
+.passage .sl { font-family: var(--font); font-weight: 600; color: var(--ink-3); margin-right: 0.3em; }
+.passage .rl { position: relative; top: 0.2em; vertical-align: baseline; margin-left: 2px; font-family: var(--font); font-size: var(--t5); font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.passage .vb { font-weight: 700; }
+.passage .md { color: var(--ink-2); }
+.passage .pa { font-family: var(--font); color: var(--ink-3); }
