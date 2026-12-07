@@ -19,6 +19,8 @@
 | 10 | **지문 단어를 95~98% 알아야 읽힌다** | Hu & Nation (2000), Laufer & Ravenhorst-Kalovski (2010) | 영어 4등급의 첫 과제는 단어. 기출 빈도순으로 |
 | 11 | **'안다'는 느낌은 믿기 어렵다** | Nelson & Dunlosky (1991) 지연 판단, Bjork 외 (2013) | "외웠어?"를 묻지 않고 문제로 확인. 다시 읽기, 형광펜은 쓰지 않는다 (Dunlosky 2013: 효용 낮음) |
 | 12 | **게임 요소의 효과는 작고 설계에 따라 갈린다** | Sailer & Homner (2020, *Educational Psychology Review*) 메타분석 | 점수 장식 대신 진짜 기록(정답률, 연속 일수, 남은 복습)과 도전(시간 재기, 실전 세트) |
+| 13 | **아는 단어로 된 숙어도 따로 배워야 한다** | Martinez & Murphy (2011, *TESOL Quarterly*): 아는 단어로 된 숙어가 든 글에서 이해 점수가 떨어졌고, 학습자는 이해했다고 과대평가. Boers & Lindstromberg (2012, *ARAL*) 리뷰: 덩어리를 눈에 띄게 하고 의도적으로 외우게 하면 남는다 | 기출에 나온 숙어를 지문 수 순서로 (단어와 같은 추측 → 뜻 → 꺼내 보기, 같은 복습 목록). 예문 속 숙어 단어를 누르면 숙어째로 밑줄 + 뜻 |
+| 14 | **문장 구조를 아는 게 단어 양만큼 독해를 좌우한다** | Shiotsu & Weir (2007, *Language Testing*): 구문 지식이 어휘 폭보다 독해 점수를 더 잘 예측. Jeon & Yamashita (2014, *Language Learning*) 메타분석: L2 독해와 상관이 가장 큰 것이 문법 지식과 어휘 지식. O'Shea & Sindelar (1983, *RRQ*): 글을 구 단위로 끊어 보여 주면 이해가 오름 | 예문마다 [구조 보기]: 주어, 진짜 동사(굵게), 꾸미는 말( ), 끊는 곳(/). 구문 연습은 사람이 끊은 덩어리로 직접 끊고 해석 |
 
 ## 한 과목의 모양
 
@@ -37,16 +39,20 @@
 
 ## 참고 문헌
 
+- Boers, F., & Lindstromberg, S. (2012). Experimental and intervention studies on formulaic sequences in a second language. *Annual Review of Applied Linguistics*, 32.
 - Butterfield, B., & Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *JEP: LMC*, 27(6).
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks. *Psychological Bulletin*, 132(3).
 - Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. *Psychological Science*, 19(11).
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1).
 - Harp, S. F., & Mayer, R. E. (1998). How seductive details do their damage. *Journal of Educational Psychology*, 90(3).
 - Hu, M., & Nation, I. S. P. (2000). Unknown vocabulary density and reading comprehension. *Reading in a Foreign Language*, 13(1).
+- Jeon, E. H., & Yamashita, J. (2014). L2 reading comprehension and its correlates: A meta-analysis. *Language Learning*, 64(1).
 - Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1).
 - Karpicke, J. D., & Blunt, J. R. (2011). Retrieval practice produces more learning than elaborative studying with concept mapping. *Science*, 331.
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *JEP: LMC*, 35(4).
 - Laufer, B., & Ravenhorst-Kalovski, G. C. (2010). Lexical threshold revisited. *Reading in a Foreign Language*, 22(1).
+- Martinez, R., & Murphy, V. A. (2011). Effect of frequency and idiomaticity on second language reading comprehension. *TESOL Quarterly*, 45(2).
+- O'Shea, L. J., & Sindelar, P. T. (1983). The effects of segmenting written discourse on the reading comprehension of low- and high-performance readers. *Reading Research Quarterly*, 18(4).
 - Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004). IES.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *JEP: General*, 140(3).
 - Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving. *Educational Psychologist*, 38(1).
@@ -56,6 +62,7 @@
 - Rohrer, D., Dedrick, R. F., & Stershic, S. (2015). Interleaved practice improves mathematics learning. *Journal of Educational Psychology*, 107(3).
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32.
 - Settles, B., & Meeder, B. (2016). A trainable spaced repetition model for language learning. *ACL*.
+- Shiotsu, T., & Weir, C. J. (2007). The relative significance of syntactic knowledge and vocabulary breadth in the prediction of reading comprehension test performance. *Language Testing*, 24(1).
 - Sundararajan, N., & Adesope, O. (2020). Keep it coherent: A meta-analysis of the seductive details effect. *Educational Psychology Review*, 32.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1).
 - Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *KDD*.

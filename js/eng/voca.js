@@ -111,7 +111,7 @@
     var pts = [0, s.length]; [ch, pa, vb, hl].forEach(function (L) { L.forEach(function (r) { pts.push(r[0], r[1]); }); });
     pts = pts.filter(function (x, k) { return pts.indexOf(x) === k && x >= 0 && x <= s.length; }).sort(function (a, b) { return a - b; });
     var out = '', st = [], done = {}, n = 0, inside = function (r, a, b) { return r[0] <= a && b <= r[1]; };
-    function open(t) { if (t[0] === 'c') return (n++ ? '<span class="sl">/</span>' : '') + '<span class="ch">';
+    function open(t) { if (t[0] === 'c') return (n++ ? '<span class="sl">/</span> ' : '') + '<span class="ch">';
       if (t[0] === 'p') return '<span class="md"><span class="pa">(</span>'; if (t[0] === 'v') return '<b class="vb">'; return blank ? '' : '<mark>'; }
     function close(t) { if (t[0] === 'c') { var r = ROLE[ch[+t.slice(1)][2]]; return '</span>' + (r ? '<sub class="rl">' + r + '</sub>' : ''); }
       if (t[0] === 'p') return '<span class="pa">)</span></span>'; if (t[0] === 'v') return '</b>'; return blank ? '' : '</mark>'; }
@@ -122,17 +122,19 @@
       hl.forEach(function (r, k) { if (h < 0 && inside(r, a, b)) { want.push('h' + k); h = k; } });
       var c = 0; while (c < st.length && c < want.length && st[c] === want[c]) c++;
       while (st.length > c) out += close(st.pop());
-      while (st.length < want.length) { var t = want[st.length]; out += open(t); st.push(t); }
+      while (st.length < want.length) { var t = want[st.length];
+        if (t[0] === 'c' && n && / $/.test(out)) out = out.slice(0, -1) + '&nbsp;';   // 줄이 바뀌어도 / 는 앞 덩어리 끝에 남게
+        out += open(t); st.push(t); }
       if (h >= 0) { if (blank) { if (!done[h]) { out += blank(h); done[h] = 1; } } else out += esc(s.slice(a, b)); }
       else out += taps(s.slice(a, b), key, a, hl); }
     while (st.length) out += close(st.pop());
     return out; }
   /* 예문 한 칸. 다시 그릴 수 있게 그리는 방법을 REN에 기억해 둔다 (누르면 같은 문장 칸을 전부 다시 그림) */
   var RN = 0, REN = {};
-  function srcRow(src, key) { var can = SENT[key] && SENT[key][1];
+  function srcRow(src, key, nosx) { var can = !nosx && SENT[key] && SENT[key][1];
     return '<span class="src-row"><span class="src">' + esc(src) + '</span>' + (can ? '<button class="sx-btn" data-sx>' + (SV.sx ? '구조 끄기' : '구조 보기') + '</button>' : '') + '</span>'; }
-  function psg(src, s, inner, cls) { var n = ++RN, key = skey(s);
-    REN[n] = function () { return inner(key) + srcRow(src, key); };
+  function psg(src, s, inner, cls, nosx) { var n = ++RN, key = skey(s);
+    REN[n] = function () { return inner(key) + srcRow(src, key, nosx); };
     return '<div class="passage' + (cls || '') + '" data-r="' + n + '" data-src="' + esc(src) + '" data-s="' + esc(s) + '" data-k="' + key + '">' + REN[n]() + '</div>'; }
   function rerender(sel) { document.querySelectorAll(sel).forEach(function (ps) { var f = REN[ps.dataset.r]; if (f) ps.innerHTML = f(); }); }
   /* 공부하는 말이 그 문장 어디에 있는지 */
@@ -226,7 +228,7 @@
     /* ④ 정리: 사람이 끊은 덩어리 그대로, 단어·숙어는 눌러서 뜻 */
     function step4() {
       main.innerHTML = head(3) + psg(g.src, g.s, function (key) { var pos = 0;
-        return g.c.map(function (c) { var o = g.s.indexOf(c[0], pos); if (o < 0) o = pos; pos = o + c[0].length; return taps(c[0], key, o); }).join(' <span class="slash">/</span> '); }) +
+        return g.c.map(function (c) { var o = g.s.indexOf(c[0], pos); if (o < 0) o = pos; pos = o + c[0].length; return taps(c[0], key, o); }).join(' <span class="slash">/</span> '); }, '', 1) +
         '<p class="help" style="margin:-8px 0 12px">모르는 단어나 숙어를 누르면 밑에 뜻이 나오고 내 단어장에 들어가.</p>' +
         '<div class="explain"><h3>해석</h3><p>' + esc(g.ko) + '</p></div><div class="explain"><h3>' + esc(g.tag) + '</h3><p>' + esc(g.tip) + '</p></div>' +
         '<div class="row" style="margin-top:16px"><button class="btn primary grow" data-next>다음</button></div>';
