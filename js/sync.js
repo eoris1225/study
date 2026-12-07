@@ -3,7 +3,7 @@
    다른 기기에서 열면 더 최신 기록을 받아 와서 한 번 새로고침. */
 (function () {
   var LS; try { LS = window.localStorage; LS.getItem('x'); } catch (e) { return; }
-  var META = '__sync_meta', SKIP = /^(firebase|__sync|_ga|CookieConsent)/;
+  var META = '__sync_meta', SKIP = /^(firebase|__|_ga|CookieConsent)/;
   var set0 = Storage.prototype.setItem, rm0 = Storage.prototype.removeItem;
   var meta = {}; try { meta = JSON.parse(LS.getItem(META) || '{}') || {}; } catch (e) { }
   var dirty = new Set(), timer = null;
