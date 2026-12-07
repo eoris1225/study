@@ -1,0 +1,61 @@
+# 학습 원칙 — 연구에서 가져온 것
+
+이 사이트의 모든 공부 화면은 아래 원칙으로 만든다. 새 과목을 만들 때 먼저 읽는다.
+"재미있어 보이는 것"이 아니라 **나중에 시험장에서 꺼낼 수 있게 되는 것**이 기준이다.
+
+## 근거 표
+
+| # | 원칙 | 연구 | 이 사이트에서 |
+|---|---|---|---|
+| 1 | **꺼내 보기(인출 연습)가 다시 읽기보다 오래 남는다** | Roediger & Karpicke (2006, *Psychological Science*): 시험을 본 집단이 다시 읽은 집단보다 1주 뒤 더 많이 기억. Karpicke & Blunt (2011, *Science*): 인출 연습이 개념도 그리기보다 나음. Dunlosky 외 (2013, *PSPI*): 10가지 공부법 중 '연습 시험'과 '분산 학습'만 효용 높음 | 모든 단원은 문제로 끝난다. 개념 화면에도 중간중간 짧은 질문 |
+| 2 | **간격을 두고 다시 꺼내기** | Cepeda 외 (2006, *Psychological Bulletin*) 메타분석, Cepeda 외 (2008): 시험까지 남은 기간이 길수록 복습 간격도 길게. Rawson & Dunlosky (2011): 한 번 맞힐 때까지 하고, 며칠 간격으로 다시(연속 재학습) | 복습 일정은 `js/srs.js`. 틀린 건 같은 날 몇 장 뒤에 다시, 맞힌 건 점점 긴 간격 |
+| 3 | **복습 간격은 기억 모형으로 계산** | Settles & Meeder (2016, ACL, 듀오링고 반감기 회귀), Ye 외 (2022, KDD, FSRS) | FSRS를 줄인 모형: 기억 강도 S, 어려움 D. 목표 기억률 90%가 되는 날 다시 |
+| 4 | **섞어 풀기** | Rohrer & Taylor (2007): 유형을 섞어 푼 집단 63% vs 한 유형씩 푼 집단 20% (1주 뒤). Rohrer, Dedrick & Stershic (2015): 중학교 교실 실험 72% vs 38% | 단원 안에서는 차례로 배우되, 복습과 기출 풀이는 단원을 섞는다. 문제 앞에 단원 이름을 안 보여 주는 모드 |
+| 5 | **풀이 예제 → 단계 지우기 → 혼자 풀기** | Sweller & Cooper (1985) 풀이 예제 효과, Renkl & Atkinson (2003) 단계적 지우기, Kalyuga 외 (2003) 전문성 역전: 잘하게 되면 예제가 오히려 방해 | 수학: 예제는 처음에만. 맞히기 시작하면 바로 혼자 풀기로 |
+| 6 | **먼저 맞혀 보기** | Richland, Kornell & Kao (2009), Kornell, Hays & Bjork (2009): 배우기 전에 틀리게 답해 봐도 그 뒤 학습이 좋아진다 | 새 단어는 기출 문장에서 뜻을 먼저 추측 (점수에 안 넣음) |
+| 7 | **확신했는데 틀린 것은 오히려 잘 고쳐진다** | Butterfield & Metcalfe (2001) 과잉 교정 효과 | 문제마다 "확실 / 애매"를 고르게 하고, '확실했는데 틀림'을 오답노트 맨 위에 |
+| 8 | **군더더기는 학습을 방해한다** | Mayer의 일관성 원리, Harp & Mayer (1998) 흥미 위주 세부 정보, Sundararajan & Adesope (2020) 메타분석: 장식 정보는 학습을 떨어뜨림 (g = −0.33) | 장식 캐릭터, 효과음, 콘페티, 떠오르는 점수는 쓰지 않는다. 3D는 원리가 보일 때만 |
+| 9 | **그림과 말을 함께** | Mayer 멀티미디어 원리, Pashler 외 (2007, 미국 교육부 IES 지침) 권고 3 | 그래프, 연표, 도식은 설명 바로 옆에. 따로 떨어뜨리지 않는다 |
+| 10 | **지문 단어를 95~98% 알아야 읽힌다** | Hu & Nation (2000), Laufer & Ravenhorst-Kalovski (2010) | 영어 4등급의 첫 과제는 단어. 기출 빈도순으로 |
+| 11 | **'안다'는 느낌은 믿기 어렵다** | Nelson & Dunlosky (1991) 지연 판단, Bjork 외 (2013) | "외웠어?"를 묻지 않고 문제로 확인. 다시 읽기, 형광펜은 쓰지 않는다 (Dunlosky 2013: 효용 낮음) |
+| 12 | **게임 요소의 효과는 작고 설계에 따라 갈린다** | Sailer & Homner (2020, *Educational Psychology Review*) 메타분석 | 점수 장식 대신 진짜 기록(정답률, 연속 일수, 남은 복습)과 도전(시간 재기, 실전 세트) |
+
+## 한 과목의 모양
+
+1. **개념**: 짧게. 그림이나 조작이 원리를 보여 줄 때만 넣는다. 중간에 질문 1~2개 (원칙 1).
+2. **예제**: 풀이 단계가 다 보이는 예제 1개 → 마지막 단계를 비운 예제 (원칙 5).
+3. **문제**: 실제 기출·교재 사진. 확신도 고르기 → 답 → 채점 → 풀이 (원칙 1, 7).
+4. **복습**: 틀린 문제와 개념 질문, 단어가 하나의 복습 목록으로 모인다. 과목과 단원을 섞어서 (원칙 2, 3, 4).
+5. **실전**: 시간을 재고 기출 한 세트. 성적은 표로 남긴다.
+
+## 하지 않는 것
+
+- 다시 읽기만 하게 하는 화면, 요약만 보여 주는 화면
+- "외웠어?"를 스스로 판단하게 하고 그걸로 일정을 정하기
+- 한 유형만 몰아서 푸는 연습 (처음 배울 때 말고)
+- 점수와 효과음으로만 버티게 하는 재미
+
+## 참고 문헌
+
+- Butterfield, B., & Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *JEP: LMC*, 27(6).
+- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks. *Psychological Bulletin*, 132(3).
+- Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. *Psychological Science*, 19(11).
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1).
+- Harp, S. F., & Mayer, R. E. (1998). How seductive details do their damage. *Journal of Educational Psychology*, 90(3).
+- Hu, M., & Nation, I. S. P. (2000). Unknown vocabulary density and reading comprehension. *Reading in a Foreign Language*, 13(1).
+- Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1).
+- Karpicke, J. D., & Blunt, J. R. (2011). Retrieval practice produces more learning than elaborative studying with concept mapping. *Science*, 331.
+- Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *JEP: LMC*, 35(4).
+- Laufer, B., & Ravenhorst-Kalovski, G. C. (2010). Lexical threshold revisited. *Reading in a Foreign Language*, 22(1).
+- Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004). IES.
+- Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *JEP: General*, 140(3).
+- Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving. *Educational Psychologist*, 38(1).
+- Richland, L. E., Kornell, N., & Kao, L. S. (2009). The pretesting effect. *JEP: Applied*, 15(3).
+- Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3).
+- Rohrer, D., & Taylor, K. (2007). The shuffling of mathematics problems improves learning. *Instructional Science*, 35.
+- Rohrer, D., Dedrick, R. F., & Stershic, S. (2015). Interleaved practice improves mathematics learning. *Journal of Educational Psychology*, 107(3).
+- Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32.
+- Settles, B., & Meeder, B. (2016). A trainable spaced repetition model for language learning. *ACL*.
+- Sundararajan, N., & Adesope, O. (2020). Keep it coherent: A meta-analysis of the seductive details effect. *Educational Psychology Review*, 32.
+- Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1).
+- Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *KDD*.
