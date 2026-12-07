@@ -55,8 +55,9 @@
   if (!SV.chk) SV.chk = {};
   function skey(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>>0).toString(36); }
   (function migrateChk() { if (SV.chkMig) return; for (var l in SV.mine) { var x = SV.mine[l]; if (x.s) { var k = skey(x.s); (SV.chk[k] = SV.chk[k] || {})[l] = 1; } } SV.chkMig = 1; save(); })();
-  function gloss(l) { var m = meaningOf(l); return m ? m.split(/[,(]/)[0].trim() : '뜻 없음'; }
-  function wdHTML(t, l, on) { return on ? '<ruby class="wd chk" data-l="' + esc(l) + '" data-t="' + esc(t) + '"><span class="b">' + esc(t) + '</span><rt>' + esc(gloss(l)) + '</rt></ruby>'
+  function gloss(l) { var m = meaningOf(l); return m ? m.split(/[,(]/)[0].trim() : ''; }
+  function wdHTML(t, l, on) { var g = on ? gloss(l) : ''; return on ? (g ? '<ruby class="wd chk" data-l="' + esc(l) + '" data-t="' + esc(t) + '"><span class="b">' + esc(t) + '</span><rt>' + esc(g) + '</rt></ruby>'
+      : '<span class="wd chk" data-l="' + esc(l) + '" data-t="' + esc(t) + '"><span class="b">' + esc(t) + '</span></span>')
     : '<span class="wd" data-l="' + esc(l) + '" data-t="' + esc(t) + '">' + esc(t) + '</span>'; }
   function taps(text, key) { var on = SV.chk[key] || {}; return text.replace(/[A-Za-z]+(?:[’'-][A-Za-z]+)*|[^A-Za-z]+/g, function (t) {
       if (!/^[A-Za-z]/.test(t)) return esc(t); if (/[’'](t|re|ve|ll|d|m)$/i.test(t)) return esc(t);

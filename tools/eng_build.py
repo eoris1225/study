@@ -7,11 +7,14 @@ for ln in open('data/eng/meanings.txt', encoding='utf-8'):
     p = ln.rstrip('\n').split('\t')
     if len(p) >= 4 and p[3] == '쉬움': EASY[p[0]] = p[2]          # 공부 목록엔 안 넣고, 예문에서 눌렀을 때 뜻만
     elif len(p) >= 3 and p[1] != '-': M[p[0]] = (p[1], p[2])
-out = []
+out, WZ = [], {w['w']: w['z'] for w in W['words']}
 for w in W['words']:
     if w['w'] not in M: continue
     pos, m = M[w['w']]
     out.append({'w': w['w'], 'p': pos, 'm': m, 'n': w['n'], 'f': w['forms'], 'ex': w['ex']})
+# 배우는 순서: 기출에 자주 나오면서(지문 수 n) 모를 가능성이 큰(일상 빈도 z가 낮은) 단어 먼저.
+# 기대 효과 = 시험에 나올 확률 × 아직 모를 확률. work, while처럼 흔한 단어가 맨 앞에 오지 않게.
+out.sort(key=lambda w: -(w['n'] * (6.2 - min(WZ.get(w['w'], 4.0), 6.0))))
 open('js/eng/gichul.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py — 수능·모평 기출 빈도순 */\nwindow.GICHUL = ' + json.dumps({'passages': W['passages'], 'words': out}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(len(out), 'words')
 
