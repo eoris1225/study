@@ -47,6 +47,8 @@ table.chunks td.ko.no { color: var(--red); }
 .wbar-in { max-width: 880px; margin: 0 auto; padding: 12px 24px 16px; }
 .wbar-word { display: flex; align-items: baseline; gap: 12px; }
 .wbar-word .w-en { font-size: var(--t2); }
+.wbar-form { display: flex; gap: 8px; margin-top: 8px; }
+.wbar-form .list-search { flex: 1; min-width: 0; margin: 0; }
 .wbar-mean { font-size: var(--t3); font-weight: 600; margin: 2px 0 8px; }
 .wbar-state { flex: 1; min-width: 10em; }
 body.has-bar .page { padding-bottom: 200px; }

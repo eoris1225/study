@@ -297,9 +297,13 @@
   var bar = $('#wbar');
   function hideBar() { bar.hidden = true; document.body.classList.remove('has-bar'); }
   function showBar(l) {
-    bar.innerHTML = '<div class="wbar-in"><div class="wbar-word"><span class="w-en">' + esc(l) + '</span><span class="help">뜻이 아직 없어. 사전에서 보고 내 단어장에서 적으면 다음부터 밑에 나와.</span></div>' +
-      '<div class="row" style="margin-top:8px"><a class="btn small" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=' + encodeURIComponent(l) + '">사전에서 보기</a><button class="btn small quiet" data-x>닫기</button></div></div>';
-    bar.hidden = false; document.body.classList.add('has-bar'); $('[data-x]', bar).onclick = hideBar; }
+    bar.innerHTML = '<div class="wbar-in"><div class="wbar-word"><span class="w-en">' + esc(l) + '</span><span class="help">뜻이 아직 없어. 여기 적으면 이 문장 밑에 바로 나와.</span></div>' +
+      '<form class="wbar-form" data-mf><input class="list-search" name="m" autocomplete="off" enterkeyhint="done" placeholder="뜻 적기 (예: 참여)" aria-label="' + esc(l) + ' 뜻"><button class="btn small">저장</button></form>' +
+      '<div class="row" style="margin-top:8px"><a class="btn small" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=' + encodeURIComponent(l) + '">사전에서 보기</a><button type="button" class="btn small quiet" data-x>닫기</button></div></div>';
+    bar.hidden = false; document.body.classList.add('has-bar'); $('[data-x]', bar).onclick = hideBar;
+    $('[data-mf]', bar).onsubmit = function (e) { e.preventDefault(); var v = this.elements.m.value.trim(); if (!v) return;
+      if (!SV.mine[l]) SV.mine[l] = { t: Date.now(), s: '', src: '', f: [l] };
+      SV.mine[l].m = v; save(); hideBar(); rerender('.passage[data-r]'); }; }
   function checkedAnywhere(f) { for (var k in SV.chk) if (SV.chk[k][f]) return true; return false; }
   function toggle(el) { var l = el.dataset.l, surface = el.dataset.t || l, ps = el.closest('.passage'); if (!ps || !ps.dataset.k) return;
     var key = ps.dataset.k, set = SV.chk[key] || (SV.chk[key] = {}), on = !set[l];
