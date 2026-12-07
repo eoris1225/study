@@ -21,6 +21,8 @@
 | 12 | **게임 요소의 효과는 작고 설계에 따라 갈린다** | Sailer & Homner (2020, *Educational Psychology Review*) 메타분석 | 점수 장식 대신 진짜 기록(정답률, 연속 일수, 남은 복습)과 도전(시간 재기, 실전 세트) |
 | 13 | **아는 단어로 된 숙어도 따로 배워야 한다** | Martinez & Murphy (2011, *TESOL Quarterly*): 아는 단어로 된 숙어가 든 글에서 이해 점수가 떨어졌고, 학습자는 이해했다고 과대평가. Boers & Lindstromberg (2012, *ARAL*) 리뷰: 덩어리를 눈에 띄게 하고 의도적으로 외우게 하면 남는다 | 기출에 나온 숙어를 지문 수 순서로 (단어와 같은 추측 → 뜻 → 꺼내 보기, 같은 복습 목록). 예문 속 숙어 단어를 누르면 숙어째로 밑줄 + 뜻 |
 | 14 | **문장 구조를 아는 게 단어 양만큼 독해를 좌우한다** | Shiotsu & Weir (2007, *Language Testing*): 구문 지식이 어휘 폭보다 독해 점수를 더 잘 예측. Jeon & Yamashita (2014, *Language Learning*) 메타분석: L2 독해와 상관이 가장 큰 것이 문법 지식과 어휘 지식. O'Shea & Sindelar (1983, *RRQ*): 글을 구 단위로 끊어 보여 주면 이해가 오름 | 예문마다 [구조 보기]: 주어, 진짜 동사(굵게), 꾸미는 말( ), 끊는 곳(/). 구문 연습은 사람이 끊은 덩어리로 직접 끊고 해석 |
+| 15 | **다의어·전치사는 핵심 그림 하나에서 뜻을 넓혀 가며 배운다** | Verspoor & Lowie (2003, *Language Learning*): 핵심 뜻과 이어서 배운 학생이 처음 보는 비유적 뜻을 더 잘 맞히고 2주 뒤에도 더 기억. Tyler, Mueller & Ho (2010, *AILA Review*): to·for·at을 공간 그림으로 설명받은 집단이 더 많이 늘었다. Boers & Demecheleer (1998, *ELT Journal*), Morimoto & Loewen (2007, *LTR*): 전치사·구동사의 공간 그림 설명이 효과. Boers 외 (2009, *LTR*): 그림을 곁들이면 기억에 남지만 그림이 글을 가리면 안 된다. Paivio 이중 부호화 | 영어 개념서 어휘편: 단어마다 핵심 한 줄과 직접 그린 도식 그림 하나 → 뜻 ❶❷❸마다 그 그림에서 어떻게 나왔는지(why) → 예문(기출 우선) → 뜻 고르기 도전 문장. 그림은 장식 없이 선과 점만 |
+| 16 | **문법은 규칙을 직접 가르치고 바로 써 보게 한다** | Norris & Ortega (2000, *Language Learning*) 메타분석: 명시적 문법 지도가 암시적 지도보다 효과 크고 오래감. Spada & Tomita (2010, *Language Learning*) 메타분석: 쉬운 규칙·어려운 규칙 모두 명시적 지도가 효과 | 영어 개념서 문법편: 단원마다 개념(대조 문장, 표, 덩어리 만들기 그림) → 잠깐 확인 → 예문에서 진짜 동사 찾기와 역할 고르기 → 실제 기출 도전 문장. 틀린 문항은 내일 섞어서 다시 (4번, 6번과 같은 복습 목록) |
 
 ## 한 과목의 모양
 
@@ -39,7 +41,9 @@
 
 ## 참고 문헌
 
+- Boers, F., & Demecheleer, M. (1998). A cognitive semantic approach to teaching prepositions. *ELT Journal*, 52(3).
 - Boers, F., & Lindstromberg, S. (2012). Experimental and intervention studies on formulaic sequences in a second language. *Annual Review of Applied Linguistics*, 32.
+- Boers, F., Piquer Píriz, A. M., Stengers, H., & Eyckmans, J. (2009). Does pictorial elucidation foster recollection of idioms? *Language Teaching Research*, 13(4).
 - Butterfield, B., & Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *JEP: LMC*, 27(6).
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks. *Psychological Bulletin*, 132(3).
 - Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. *Psychological Science*, 19(11).
@@ -52,7 +56,10 @@
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *JEP: LMC*, 35(4).
 - Laufer, B., & Ravenhorst-Kalovski, G. C. (2010). Lexical threshold revisited. *Reading in a Foreign Language*, 22(1).
 - Martinez, R., & Murphy, V. A. (2011). Effect of frequency and idiomaticity on second language reading comprehension. *TESOL Quarterly*, 45(2).
+- Morimoto, S., & Loewen, S. (2007). A comparison of the effects of image-schema-based instruction and translation-based instruction on the acquisition of L2 polysemous words. *Language Teaching Research*, 11(3).
+- Norris, J. M., & Ortega, L. (2000). Effectiveness of L2 instruction: A research synthesis and quantitative meta-analysis. *Language Learning*, 50(3).
 - O'Shea, L. J., & Sindelar, P. T. (1983). The effects of segmenting written discourse on the reading comprehension of low- and high-performance readers. *Reading Research Quarterly*, 18(4).
+- Paivio, A. (1991). Dual coding theory: Retrospect and current status. *Canadian Journal of Psychology*, 45(3).
 - Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004). IES.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *JEP: General*, 140(3).
 - Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving. *Educational Psychologist*, 38(1).
@@ -63,6 +70,9 @@
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32.
 - Settles, B., & Meeder, B. (2016). A trainable spaced repetition model for language learning. *ACL*.
 - Shiotsu, T., & Weir, C. J. (2007). The relative significance of syntactic knowledge and vocabulary breadth in the prediction of reading comprehension test performance. *Language Testing*, 24(1).
+- Spada, N., & Tomita, Y. (2010). Interactions between type of instruction and type of language feature: A meta-analysis. *Language Learning*, 60(2).
 - Sundararajan, N., & Adesope, O. (2020). Keep it coherent: A meta-analysis of the seductive details effect. *Educational Psychology Review*, 32.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1).
+- Tyler, A., Mueller, C., & Ho, V. (2010). Applying cognitive linguistics to learning the semantics of English to, for and at. *AILA Review*, 23.
+- Verspoor, M., & Lowie, W. (2003). Making sense of polysemous words. *Language Learning*, 53(3).
 - Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *KDD*.

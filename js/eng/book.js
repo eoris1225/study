@@ -207,7 +207,7 @@
       html += '</tbody></table>';
     }
     html += '<hr class="rule"><h3 style="margin-bottom:8px">이 개념서로 공부하는 방법</h3><ul class="bl help-list">' +
-      '<li>개념은 짧게 읽고, 중간의 <b>잠깐 확인</b>을 바로 풀어. 읽기만 하는 것보다 꺼내 보는 게 오래 남아 (Roediger & Karpicke 2006).</li>' +
+      '<li>개념은 규칙을 짧게 읽고, 중간의 <b>잠깐 확인</b>을 바로 풀어. 규칙을 직접 배우고 써 보는 게 감으로 익히는 것보다 효과가 커 (Norris & Ortega 2000). 읽기만 하는 것보다 꺼내 보는 게 오래 남아 (Roediger & Karpicke 2006).</li>' +
       '<li>문제는 답을 고른 뒤 <b>확실해 / 애매해</b>를 골라. 확실했는데 틀린 건 오히려 잘 고쳐져 (Butterfield & Metcalfe 2001).</li>' +
       '<li>2부 예문은 <b>진짜 동사부터</b> 찾고 덩어리 역할을 고른 다음 해석해. 문장 구조 지식이 단어 양만큼 독해를 좌우해 (Shiotsu & Weir 2007).</li>' +
       '<li>뜻이 여러 개인 말과 전치사는 <b>핵심 그림 하나</b>에서 뜻이 어떻게 뻗는지 보고 외워. 뜻을 따로따로 외우는 것보다 처음 보는 문장에서 뜻을 더 잘 맞혀 (Verspoor & Lowie 2003, Tyler 외 2010).</li>' +

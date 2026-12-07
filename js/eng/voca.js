@@ -379,7 +379,7 @@
     main.innerHTML = (msg ? '<p class="verdict" style="margin-bottom:16px">' + msg + '</p>' : '') +
       '<section><div class="row" style="justify-content:space-between;align-items:center"><p style="font-size:var(--t2);font-weight:600">' + (due ? '복습할 카드 <b>' + due + '</b>장' : left ? '오늘 새 단어 <b>' + left + '</b>개 남음' : pleft ? '오늘 새 숙어 <b>' + pleft + '</b>개 남음' : '오늘 단어·숙어는 끝') + '</p>' + main1 + '</div>' +
       '<div class="row" style="margin-top:12px">' + (due && left ? '<a class="btn" href="#new" data-go="new">새 단어 ' + left + '개</a>' : '') + ((due || left) && pleft ? '<a class="btn" href="#phr" data-go="phr">새 숙어 ' + pleft + '개</a>' : '') +
-      '<a class="btn" href="#gumun" data-go="gumun">구문 ' + GM.length + '문장</a><a class="btn" href="#list" data-go="list">단어장</a><a class="btn" href="#plist" data-go="plist">숙어</a></div></section>' +
+      '<a class="btn" href="#gumun" data-go="gumun">구문 ' + GM.length + '문장</a><a class="btn" href="#list" data-go="list">단어장</a><a class="btn" href="#plist" data-go="plist">숙어</a><a class="btn" href="ebook.html">개념서</a></div></section>' +
       '<hr class="rule thick"><table class="sheet"><thead><tr><th>기록</th><th class="num">개수</th></tr></thead><tbody>' +
       '<tr><td>기출 단어 본 것</td><td class="num">' + seenW + ' / ' + W.length + '</td></tr><tr><td>단단히 외운 단어 (기억 3주 이상)</td><td class="num">' + strongW + '</td></tr>' +
       '<tr><td>기출 숙어 본 것</td><td class="num">' + seenP + ' / ' + studyP.length + '</td></tr>' +
