@@ -54,6 +54,7 @@
     if ((m = h.match(/^p\/([A-I]\d{3})$/)) && BY[m[1]]) return probView(m[1]);
     if (h === 'review' || h === 'mix' || h === 'wrong-go') return startList(h);
     if (h === 'wrong') return wrongView();
+    if (h === 'done' && S) return summary();
     home();
   }
   addEventListener('hashchange', route);
@@ -83,7 +84,7 @@
     var mix = mixPool().length, wr = wrongList();
     html += '<h2 class="sec">섞어 풀기</h2><p class="small" style="margin-bottom:12px">풀던 소주제들에서 안 푼 문제를 섞어서 10개. 무슨 단원인지 안 알려 줘서 시험처럼 풀이법을 스스로 골라야 해 (섞어 푼 쪽이 1주 뒤 점수가 높았다: docs/LEARNING.md 4번).</p>' +
       (mix >= 3 ? '<a class="btn" href="#mix">섞어서 ' + Math.min(10, mix) + '문제</a>' : '<p class="help">소주제를 두 개 이상 풀면 열려.</p>');
-    html += '<h2 class="sec">오답노트</h2>' + (wr.length ? '<p class="small" style="margin-bottom:12px">마지막에 틀린 문제 ' + wr.length + '개' + (wr.filter(function (id) { return last(id)[3] === 's'; }).length ? ', 그중 확실했는데 틀린 것 ' + wr.filter(function (id) { return last(id)[3] === 's'; }).length + '개' : '') + '.</p><a class="btn" href="#wrong">오답노트 보기</a>' : '<p class="help">틀린 문제가 생기면 여기 모여. 확실했는데 틀린 것이 맨 위.</p>');
+    html += '<h2 class="sec">오답노트</h2>' + (wr.length ? '<p class="small" style="margin-bottom:12px">아직 못 고친 문제 ' + wr.length + '개' + (wr.filter(function (id) { return lastWrong(id)[3] === 's'; }).length ? ', 그중 확실했는데 틀린 것 ' + wr.filter(function (id) { return lastWrong(id)[3] === 's'; }).length + '개' : '') + '.</p><a class="btn" href="#wrong">오답노트 보기</a>' : '<p class="help">틀린 문제가 생기면 여기 모여. 확실했는데 틀린 것이 맨 위.</p>');
     html += '<hr class="rule"><p class="help">' + CREDIT + '. 난이도 표시는 교재 그대로: ○ 교과서 예제, ○○ 연습문제, ○○○ 비킬러 상, ●●● 준킬러, ★★★ 킬러.</p>';
     main.innerHTML = html; rowLinks(); bindHard();
   }
@@ -141,9 +142,16 @@
     if (Object.keys(started).length < 2) return [];
     return BANK.filter(function (p) { return started[p.id[0] + p.r] && !last(p.id) && inPlay(p.id); }).map(function (p) { return p.id; });
   }
+  /* 오답노트: 마지막으로 틀린 뒤 '다른 날' 맞힌 적이 없는 문제 (해설 보고 바로 다시 맞힌 건 아직 고친 게 아님) */
+  function day(ms) { var d = new Date(ms); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
+  function lastWrong(id) {
+    var l = ST.log[id]; if (!BY[id] || !l) return null;
+    for (var i = l.length - 1; i >= 0; i--) if (!l[i][2]) { for (var k = i + 1; k < l.length; k++) if (l[k][2] && day(l[k][0]) > day(l[i][0])) return null; return l[i]; }
+    return null;
+  }
   function wrongList() {
-    return Object.keys(ST.log).filter(function (id) { return BY[id] && !last(id)[2]; })
-      .sort(function (a, b) { var x = last(a), y = last(b); return (y[3] === 's') - (x[3] === 's') || y[0] - x[0]; });
+    return Object.keys(ST.log).filter(lastWrong)
+      .sort(function (a, b) { var x = lastWrong(a), y = lastWrong(b); return (y[3] === 's') - (x[3] === 's') || y[0] - x[0]; });
   }
   function startList(k) {
     var list = k === 'review' ? shuffle(dueIds()) : k === 'mix' ? shuffle(mixPool()).slice(0, 10) : wrongList();
@@ -159,10 +167,10 @@
   function wrongView() {
     var wr = wrongList();
     main.innerHTML = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">오답노트</h2>' +
-      (wr.length ? lead('마지막에 틀린 문제 <b>' + wr.length + '</b>개<br><span class="small">확실했는데 틀린 것이 맨 위. 이런 건 오히려 잘 고쳐져 (docs/LEARNING.md 7번)</span>', '#wrong-go', '오답 ' + wr.length + '문제 다시 풀기') +
+      (wr.length ? lead('아직 못 고친 문제 <b>' + wr.length + '</b>개<br><span class="small">확실했는데 틀린 것이 맨 위 (이런 건 오히려 잘 고쳐져: docs/LEARNING.md 7번). 다른 날 다시 맞히면 빠져</span>', '#wrong-go', '오답 ' + wr.length + '문제 다시 풀기') +
         '<table class="sheet runs" style="margin-top:16px"><thead><tr><th>번호</th><th class="hide-s">소주제</th><th>그때</th><th class="num">언제</th></tr></thead><tbody>' +
         wr.map(function (id) {
-          var l = last(id), d = new Date(l[0]);
+          var l = lastWrong(id), d = new Date(l[0]);
           return '<tr class="go" data-href="#p/' + id + '"><td class="nm"><a href="#p/' + id + '">' + id + '</a></td><td class="hide-s">' + esc(runOf(id).t) + '</td>' +
             '<td>' + (l[3] === 's' ? '<b class="no-ink">확실했는데 틀림</b>' : l[3] === 'u' ? '애매했고 틀림' : '모르겠다고 함') + '</td><td class="num">' + (d.getMonth() + 1) + '/' + d.getDate() + '</td></tr>';
         }).join('') + '</tbody></table>'
@@ -230,8 +238,7 @@
   }
   function go(d) {
     var i = S.i + d;
-    if (i < S.list.length) { location.hash = '#p/' + S.list[i]; return; }
-    summary();
+    location.hash = i < S.list.length ? '#p/' + S.list[i] : '#done';
   }
 
   /* 채점: 확실+맞음+목표 시간 안 = easy, 확실+맞음 = good, 애매+맞음 = hard, 틀림·모름 = again */
@@ -240,9 +247,10 @@
     if (c !== 'x' && !given) return;
     var right = c !== 'x' && (p.mc ? given === p.a : num(given) === num(p.a)), secs = Math.min(3600, Math.round(elapsed()));
     stopClock(); done = true;
-    (ST.log[p.id] = ST.log[p.id] || []).push([Date.now(), given, right ? 1 : 0, c, secs]); save();
+    var log = ST.log[p.id] = ST.log[p.id] || [], today = day(Date.now()), again = log.some(function (x) { return day(x[0]) === today; });
+    log.push([Date.now(), given, right ? 1 : 0, c, secs]); save();
     var r = !right ? 'again' : c === 'u' ? 'hard' : secs <= (GOAL[p.pts] || 180) ? 'easy' : 'good';
-    var card = SRS.grade('ma:' + p.id, r, 'ma');
+    var card = (again && SRS.card('ma:' + p.id)) || SRS.grade('ma:' + p.id, r, 'ma');   /* 복습 일정은 하루에 한 번만 (해설 보고 바로 다시 맞힌 건 안 셈) */
     S.res[p.id] = right ? 1 : 0; keepS();
 
     /* 빨간 펜: 고른 칸에 ○ 또는 ／, 정답 칸에도 ○ */
@@ -275,7 +283,6 @@
 
   /* 묶음 끝: 결과 표 */
   function summary() {
-    if (pen) { pen.detach(); pen = null; } cur = null; window.scrollTo(0, 0);
     var ids = S.list.filter(function (id) { return id in S.res; }), ok = ids.filter(function (id) { return S.res[id]; }).length, nx = S.k === 'run' ? nextRun(S.u, S.n) : null;
     main.innerHTML = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">' + esc(S.title || '풀이') + ' 끝</h2>' +
       (nx ? lead(ids.length + '문제 중 <b>' + ok + '</b>문제 맞음<br><span class="small">다음 소주제: ' + esc(nx.t) + '</span>', '#go/' + nx.u + '/' + nx.n, '다음 소주제 풀기')
