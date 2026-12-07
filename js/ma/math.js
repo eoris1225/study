@@ -3,7 +3,10 @@
    푼 문제는 간격을 두고 다시(2·3), 복습과 섞어 풀기는 단원 이름 없이 섞는다(4).
    기록: localStorage 'ma_v1' = { log: { A001: [[시각 ms, 낸 답, 맞음 1/0, 's' 확실 | 'u' 애매 | 'x' 모름, 걸린 초]] },
                                  hard: 1이면 준킬러·킬러도, big: 1이면 크게 보기, last: { u, n } 마지막 소주제 }
-   필기: js/pen.js ('pen:ma:A001'). 복습 일정: js/srs.js ('ma:A001', 과목 'ma') */
+   필기: js/pen.js ('pen:ma:A001'). 복습 일정: js/srs.js ('ma:A001', 과목 'ma')
+   N제: IMPROVE N제 S1 (js/ma/improve.js, 번호 'A1-01'). 기록·복습·오답노트는 기출과 같이 쓴다 ('ma:A1-01').
+     교재 학습법대로 시간 재고 풀기 → 막히면 행동영역 → 해설은 한 조각씩 (맞으면 발상 정리부터, 틀리면 문제 정리부터) → 발상 노트.
+     log 6번째 칸이 1이면 행동영역을 보고 푼 것 (맞아도 'hard'). ST.note: { 'A1-01': 발상 노트 }, ST.nlast: 마지막 N제 단원 */
 (function () {
   var $ = function (s, el) { return (el || document).querySelector(s); }, main = $('#main');
   var B = window.MBANK, UNITS = B.units, BANK = B.bank, BY = {};
@@ -29,6 +32,14 @@
   });
   for (var u0 in RUNS) RUNS[u0].forEach(function (r) { r.ids.sort(function (a, b) { return BY[a].lv - BY[b].lv || BY[a].i - BY[b].i; }); });
 
+  /* N제: 단원 A1~A6(대수), B1~B6(미적분Ⅰ). 교재 순서 = 단원 안에서 Semi Killer → Killer → Killer+ */
+  var IM = window.IMPROVE || { units: {}, bank: [], all: [] }, IU = IM.units, IUN = Object.keys(IU), IUIDS = {};
+  var LVI = { S: 'Semi Killer', K: 'Killer', 'K+': 'Killer+' }, GOALI = { S: 600, K: 900, 'K+': 1200 };   /* 교재 권장 시간 */
+  var ICREDIT = '문제와 해설: ' + (IM.credit || 'IMPROVE N제');
+  IM.bank.forEach(function (p) { p.im = 1; BY[p.id] = p; (IUIDS[p.u] = IUIDS[p.u] || []).push(p.id); });
+  function unitName(p) { return p.im ? p.u + ' ' + IU[p.u].name : UNITS[p.id[0]][1]; }
+  function topicOf(id) { var p = BY[id]; return p.im ? 'N제 ' + unitName(p) : runOf(id).t; }
+
   function last(id) { var l = ST.log[id]; return l && l.length ? l[l.length - 1] : null; }
   function inPlay(id) { return ST.hard || BY[id].lv <= 3; }
   function play(ids) { return ids.filter(inPlay); }
@@ -51,7 +62,11 @@
     if ((m = h.match(/^u\/([A-I])$/))) return unitView(m[1]);
     if ((m = h.match(/^r\/([A-I])\/(\d+)$/)) && RUNS[m[1]][+m[2]]) return runView(RUNS[m[1]][+m[2]]);
     if ((m = h.match(/^go\/([A-I])\/(\d+)(?:\/([A-I]\d{3}))?$/)) && RUNS[m[1]][+m[2]]) return startRun(RUNS[m[1]][+m[2]], m[3]);
-    if ((m = h.match(/^p\/([A-I]\d{3})$/)) && BY[m[1]]) return probView(m[1]);
+    if ((m = h.match(/^p\/([A-I]\d{3}|[AB]\d-\d\d)$/)) && BY[m[1]]) return probView(m[1]);
+    if (h === 'n') return nHome();
+    if ((m = h.match(/^n\/([AB]\d)$/)) && IU[m[1]]) return nUnit(m[1]);
+    if ((m = h.match(/^ngo\/([AB]\d)(?:\/([AB]\d-\d\d))?$/)) && IU[m[1]]) return startN(m[1], m[2]);
+    if (h === 'nmix') return startNMix();
     if (h === 'review' || h === 'mix' || h === 'wrong-go') return startList(h);
     if (h === 'wrong') return wrongView();
     if (h === 'done' && S) return summary();
@@ -81,6 +96,13 @@
         }).join('');
       }).join('') + '</tbody></table>';
     html += hardToggle();
+
+    if (IM.bank.length) {
+      var ns = stat(IM.bank.map(function (p) { return p.id; }));
+      html += '<h2 class="sec">N제</h2><p class="small" style="margin-bottom:12px">' + esc(IM.credit) + ': 대수 ' + IUN.filter(function (u) { return u[0] === 'A'; }).reduce(function (a, u) { return a + IUIDS[u].length; }, 0) + '문제, 미적분Ⅰ ' +
+        IUN.filter(function (u) { return u[0] === 'B'; }).reduce(function (a, u) { return a + IUIDS[u].length; }, 0) + '문제. 모두 4점 단답형이고 준킬러부터 시작해. ' +
+        (ns.n ? '지금까지 ' + ns.n + '문제, 맞힘 ' + pct(ns) + '.' : '기출 소주제를 어느 정도 푼 뒤에 권해.') + '</p><a class="btn" href="#n">N제 단원 보기</a>';
+    }
 
     var mix = mixPool().length, wr = wrongList();
     var xk = Object.keys(XS);
@@ -146,7 +168,7 @@
   }
   function mixPool() {
     var started = {};
-    Object.keys(ST.log).forEach(function (id) { if (BY[id]) started[id[0] + BY[id].r] = 1; });
+    Object.keys(ST.log).forEach(function (id) { if (BY[id] && !BY[id].im) started[id[0] + BY[id].r] = 1; });
     if (Object.keys(started).length < 2) return [];
     return BANK.filter(function (p) { return started[p.id[0] + p.r] && !last(p.id) && inPlay(p.id); }).map(function (p) { return p.id; });
   }
@@ -179,7 +201,7 @@
         '<table class="sheet runs" style="margin-top:16px"><thead><tr><th>번호</th><th class="hide-s">소주제</th><th>그때</th><th class="num">언제</th></tr></thead><tbody>' +
         wr.map(function (id) {
           var l = lastWrong(id), d = new Date(l[0]);
-          return '<tr class="go" data-href="#p/' + id + '"><td class="nm"><a href="#p/' + id + '">' + id + '</a></td><td class="hide-s">' + esc(runOf(id).t) + '</td>' +
+          return '<tr class="go" data-href="#p/' + id + '"><td class="nm"><a href="#p/' + id + '">' + id + '</a></td><td class="hide-s">' + esc(topicOf(id)) + '</td>' +
             '<td>' + (l[3] === 's' ? '<b class="no-ink">확실했는데 틀림</b>' : l[3] === 'u' ? '애매했고 틀림' : '모르겠다고 함') + '</td><td class="num">' + (d.getMonth() + 1) + '/' + d.getDate() + '</td></tr>';
         }).join('') + '</tbody></table>'
         : '<p class="small">틀린 문제가 없어.</p>');
@@ -187,29 +209,30 @@
   }
 
   /* ── 문제 풀기 ── */
-  var cur = null, sel = 0, done = false, K = 0.5, workH = 0;
+  var cur = null, sel = 0, done = false, K = 0.5, workH = 0, hinted = false;
   function probView(id) {
     var p = BY[id];
     if (!S || S.list.indexOf(id) < 0) { S = { k: 'one', title: '', list: [id], i: 0, res: {} }; keepS(); }
     S.i = S.list.indexOf(id); keepS();
-    cur = p; sel = 0; done = false; workH = 0;
+    cur = p; sel = 0; done = false; workH = 0; hinted = false;
     var mixed = S.k === 'review' || S.k === 'mix';   /* 섞어 풀 때는 단원 이름을 안 보여 줌 */
     main.innerHTML = '<div class="sess-top"><span class="count">' + (S.list.length > 1 ? esc(S.title) + ' ' + (S.i + 1) + ' / ' + S.list.length : esc(S.title || '문제 ' + id)) + '</span>' +
       '<span class="clock" id="clock" aria-label="걸린 시간"></span><a class="btn small quiet" href="' + backHref() + '">그만하기</a></div>' +
-      (mixed ? '' : '<p class="meta">' + esc(UNITS[p.id[0]][1]) + ' › ' + esc(p.tp) + '</p>') +
-      paperHTML('img/ma/q/' + id + '.png', p.w, p.h, id + ' 문제 (' + p.src + ')') +
+      (p.im ? '<p class="meta"><b>' + id + '</b> ' + LVI[p.lv] + ', 목표 ' + dur(GOALI[p.lv]) + (mixed ? '' : ' › N제 ' + esc(unitName(p))) + '</p>'
+        : mixed ? '' : '<p class="meta">' + esc(UNITS[p.id[0]][1]) + ' › ' + esc(p.tp) + '</p>') +
+      paperHTML(p.im ? 'img/ma/im/q/' + id + '.png' : 'img/ma/q/' + id + '.png', p.w, p.h, p.im ? id + ' 문제 (IMPROVE N제)' : id + ' 문제 (' + p.src + ')') +
       (p.mc ? '<div class="ans5" role="group" aria-label="답 고르기">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="opt" data-n="' + n + '" aria-label="' + n + '번"><span class="n">' + NUM[n] + '</span></button>'; }).join('') + '</div>'
         : '<label class="help" for="ans" style="display:block">단답형: 답을 숫자로 적어</label><div class="short"><input id="ans" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="답"></div>') +
       '<div class="grade-row" id="grade"><button class="btn" data-c="s" disabled>확실해, 채점</button><button class="btn" data-c="u" disabled>애매해, 채점</button></div>' +
-      '<div class="row" id="giveup"><button class="btn small quiet" data-c="x">모르겠어, 해설 보기</button>' +
+      '<div class="row" id="giveup">' + (p.im ? '<button class="btn small" data-a="hint">막혔어, 행동영역 보기</button>' : '') + '<button class="btn small quiet" data-c="x">모르겠어, 해설 보기</button>' +
       (S.i < S.list.length - 1 ? '<button class="btn small quiet" data-a="skip">넘어가기</button>' : '') + '</div>' +
-      '<div id="after"></div>';
+      '<div id="hint"></div><div id="after"></div>';
     mountPaper('ma:' + id); startClock();
     var inp = $('#ans');
     if (inp) inp.oninput = function () { setReady(inp.value.trim() !== '' && !isNaN(num(inp.value))); };
     main.onclick = onClick;
   }
-  function backHref() { return S && S.k === 'run' ? '#r/' + S.u + '/' + S.n : S && S.k === 'wrong' ? '#wrong' : '#'; }
+  function backHref() { return S && S.im ? (S.k === 'run' ? '#n/' + S.u : '#n') : S && S.k === 'run' ? '#r/' + S.u + '/' + S.n : S && S.k === 'wrong' ? '#wrong' : '#'; }
   function setReady(on) { main.querySelectorAll('#grade .btn').forEach(function (b) { b.disabled = !on; }); }
   function num(s) { s = String(s).replace(/\s/g, '').replace(/^\+/, ''); return s === '' ? NaN : Number(s); }
 
@@ -238,6 +261,9 @@
     if (a === 'skip') go(1);
     else if (a === 'next') go(1);
     else if (a === 'again') route();
+    else if (a === 'hint') { hinted = true; b.hidden = true; $('#hint').innerHTML = hintHTML(cur); }
+    else if (a === 'step') solStep();
+    else if (a === 'solall') solAll();
   }
   function toolAct(a, b) {
     if (a === 'undo') { if (pen) pen.undo(); return true; }
@@ -263,8 +289,9 @@
     var right = c !== 'x' && (p.mc ? given === p.a : num(given) === num(p.a)), secs = Math.min(3600, Math.round(elapsed()));
     stopClock(); done = true;
     var log = ST.log[p.id] = ST.log[p.id] || [], today = day(Date.now()), again = log.some(function (x) { return day(x[0]) === today; });
-    log.push([Date.now(), given, right ? 1 : 0, c, secs]); save();
-    var r = !right ? 'again' : c === 'u' ? 'hard' : secs <= (GOAL[p.pts] || 180) ? 'easy' : 'good';
+    log.push([Date.now(), given, right ? 1 : 0, c, secs].concat(hinted ? [1] : [])); save();
+    var goal = p.im ? GOALI[p.lv] : GOAL[p.pts] || 180;
+    var r = !right ? 'again' : c === 'u' || hinted ? 'hard' : secs <= goal ? 'easy' : 'good';
     var card = (again && SRS.card('ma:' + p.id)) || SRS.grade('ma:' + p.id, r, 'ma');   /* 복습 일정은 하루에 한 번만 (해설 보고 바로 다시 맞힌 건 안 셈) */
     S.res[p.id] = right ? 1 : 0; keepS();
 
@@ -279,15 +306,18 @@
 
     var ans = p.mc ? NUM[+p.a] : p.a, gap = card.due - SRS.today();
     var html = '<p class="verdict' + (right ? '' : ' no') + '">' + (right ? '맞음' : c === 'x' ? '정답 ' + ans : '틀림 — 정답 ' + ans) + '</p>' +
-      '<p class="meta">걸린 시간 ' + dur(secs) + (GOAL[p.pts] ? ' (' + p.pts + '점 문제 목표 ' + dur(GOAL[p.pts]) + ')' : '') + '. ' + (gap <= 1 ? '내일' : gap + '일 뒤에') + ' 다시 나와.</p>' +
-      (!right && c === 's' ? '<p class="small">확실했는데 틀린 문제야. 오답노트 맨 위에 둘게.</p>' : !right ? '<p class="small">해설을 보고 어디서 막혔는지 필기에 표시해 둬.</p>' : '');
-    if (S.k === 'review' || S.k === 'mix') html += '<p class="meta">' + esc(UNITS[p.id[0]][1]) + ' › ' + esc(p.tp) + '</p>';
+      '<p class="meta">걸린 시간 ' + dur(secs) + (p.im ? ' (' + LVI[p.lv] + ' 목표 ' + dur(goal) + ')' : GOAL[p.pts] ? ' (' + p.pts + '점 문제 목표 ' + dur(GOAL[p.pts]) + ')' : '') + '. ' + (gap <= 1 ? '내일' : gap + '일 뒤에') + ' 다시 나와.</p>' +
+      (!right && c === 's' ? '<p class="small">확실했는데 틀린 문제야. 오답노트 맨 위에 둘게.</p>' : !right && !p.im ? '<p class="small">해설을 보고 어디서 막혔는지 필기에 표시해 둬.</p>' : '') +
+      (right && hinted ? '<p class="small">행동영역을 보고 풀어서 복습은 조금 일찍 나와.</p>' : '');
+    if (S.k === 'review' || S.k === 'mix') html += '<p class="meta">' + esc(p.im ? 'N제 ' + unitName(p) : UNITS[p.id[0]][1] + ' › ' + p.tp) + '</p>';
     html += '<div class="row" style="margin:12px 0 16px">' + (S.i < S.list.length - 1 ? '<button class="btn primary grow" data-a="next">다음 문제</button>' : '<button class="btn primary grow" data-a="next">결과 보기</button>') +
       '<button class="btn" data-a="again">다시 풀기</button></div>' +
+      (p.im ? imSolHTML(p, right) :
       '<section class="sol explain"><h3>해설</h3>' + (p.sw ? '<img class="solimg" src="img/ma/s/' + p.id + '.png" width="' + p.sw + '" height="' + p.sh + '" alt="' + p.id + ' 해설">' : '<p class="help">해설 그림이 없어.</p>') +
-      '<p class="src">' + CREDIT + ', ' + esc(p.src) + '</p></section>';
+      '<p class="src">' + CREDIT + ', ' + esc(p.src) + '</p></section>');
     $('#after').innerHTML = html;
-    var si = $('.solimg'); if (si) { var w = Math.min(si.parentNode.clientWidth, Math.round(p.sw * (Math.min($('.pwrap').clientWidth - 2, 560) / 945))); si.style.width = w + 'px'; }
+    if (p.im) imSolBind(p, right);
+    var si = $('.solimg'); if (si && !p.im) { var w = Math.min(si.parentNode.clientWidth, Math.round(p.sw * (Math.min($('.pwrap').clientWidth - 2, 560) / 945))); si.style.width = w + 'px'; }
     var nb = $('[data-a=next]'); if (nb) nb.focus({ preventScroll: true });
   }
   function penMark(el, ok) {
@@ -298,16 +328,123 @@
 
   /* 묶음 끝: 결과 표 */
   function summary() {
-    var ids = S.list.filter(function (id) { return id in S.res; }), ok = ids.filter(function (id) { return S.res[id]; }).length, nx = S.k === 'run' ? nextRun(S.u, S.n) : null;
+    var ids = S.list.filter(function (id) { return id in S.res; }), ok = ids.filter(function (id) { return S.res[id]; }).length, nx = S.k === 'run' && !S.im ? nextRun(S.u, S.n) : null;
     main.innerHTML = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">' + esc(S.title || '풀이') + ' 끝</h2>' +
       (nx ? lead(ids.length + '문제 중 <b>' + ok + '</b>문제 맞음<br><span class="small">다음 소주제: ' + esc(nx.t) + '</span>', '#go/' + nx.u + '/' + nx.n, '다음 소주제 풀기')
         : lead(ids.length + '문제 중 <b>' + ok + '</b>문제 맞음', '#', '수학 첫 화면')) +
       (ids.length ? '<table class="sheet runs" style="margin-top:16px"><thead><tr><th>번호</th><th class="num">결과</th><th class="num">시간</th></tr></thead><tbody>' +
         ids.map(function (id) { var l = last(id); return '<tr class="go" data-href="#p/' + id + '"><td class="nm"><a href="#p/' + id + '">' + id + '</a></td><td class="num res' + (l[2] ? '' : ' no') + '">' + (l[2] ? '○' : '／') + '</td><td class="num">' + mmss(l[4]) + '</td></tr>'; }).join('') +
         '</tbody></table>' : '') +
-      '<div class="row" style="margin-top:16px">' + (S.k === 'run' ? '<a class="btn" href="#r/' + S.u + '/' + S.n + '">소주제 문제 목록</a>' : '') + '<a class="btn quiet" href="#">수학 첫 화면</a></div>';
+      '<div class="row" style="margin-top:16px">' + (S.k === 'run' ? (S.im ? '<a class="btn" href="#n/' + S.u + '">N제 단원 문제 목록</a>' : '<a class="btn" href="#r/' + S.u + '/' + S.n + '">소주제 문제 목록</a>') : '') + '<a class="btn quiet" href="#">수학 첫 화면</a></div>';
     rowLinks();
   }
+
+  /* ── N제 (IMPROVE N제 S1) ── */
+  function nStat(u) { return stat(u ? IUIDS[u] : IM.bank.map(function (p) { return p.id; })); }
+  function nNext(u) { var ids = IUIDS[u]; for (var i = 0; i < ids.length; i++) if (!last(ids[i])) return ids[i]; return null; }
+  function nHome() {
+    var lu = ST.nlast && IU[ST.nlast] ? ST.nlast : null, all = nStat(), html = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">IMPROVE N제 Season 1</h2>';
+    if (lu && nNext(lu)) html += lead('이어서: <b>' + esc(lu + ' ' + IU[lu].name) + '</b><br><span class="small">' + nStat(lu).n + ' / ' + IUIDS[lu].length + '문제 풀었음</span>', '#ngo/' + lu, '이어서 풀기');
+    else {
+      var nu = IUN.filter(function (u) { return nNext(u); })[0];
+      html += nu ? lead((lu ? '다음 단원: ' : '처음이면 대수 첫 단원부터.<br>') + '<b>' + esc(nu + ' ' + IU[nu].name) + '</b><br><span class="small">문제마다 시간을 재고, 막히면 해설 대신 행동영역부터 봐.</span>', '#ngo/' + nu, nu + ' ' + esc(IU[nu].name) + ' 시작')
+        : lead('N제를 다 풀었어. 복습과 오답노트로 다지기.', '#review', '복습 시작');
+    }
+    html += '<div class="lead-sub"><span>푼 문제 <b>' + all.n + '</b> / ' + IM.bank.length + '</span>' + (all.n ? '<span>정답률 <b>' + pct(all) + '</b></span>' : '') + '</div>';
+    html += '<h2 class="sec">단원</h2><table class="sheet units"><thead><tr><th class="sub">과목</th><th>단원</th><th class="num">문제</th><th class="num">푼 것</th><th class="num">맞힘</th></tr></thead><tbody>' +
+      IUN.map(function (u, k) {
+        var s = nStat(u), first = !k || IU[IUN[k - 1]].part !== IU[u].part;
+        return '<tr class="go" data-href="#n/' + u + '"><td class="sub">' + (first ? esc(IU[u].part) : '') + '</td><td class="nm"><a href="#n/' + u + '">' + u + ' ' + esc(IU[u].name) + '</a></td>' +
+          '<td class="num">' + IUIDS[u].length + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    var mx = nMixPool().length;
+    html += '<h2 class="sec">섞어 풀기</h2><p class="small" style="margin-bottom:12px">시작한 단원마다 다음 문제를 하나씩 골라 섞어. 교재도 여러 단원을 함께 할 때는 번갈아 풀라고 권해. 한 단원만 몰아 풀면 \'이 단원 문제\'라는 힌트를 안고 풀게 되거든.</p>' +
+      (mx >= 2 ? '<a class="btn" href="#nmix">N제 섞어서 ' + mx + '문제</a>' : '<p class="help">두 단원 이상 시작하면 열려.</p>');
+    html += '<h2 class="sec">전범위 행동영역</h2><p class="small" style="margin-bottom:8px">단원을 가리지 않고 모든 문항에서. ★은 특히 중요.</p>' +
+      IM.all.map(function (g) { return '<h3 class="acts-h">' + esc(g[0].replace(' · ', '. ')) + '</h3><ol class="acts">' + g[1].map(function (x) { return '<li value="' + x[0] + '">' + esc(x[1]) + (x[2] ? ' <b>★</b>' : '') + '</li>'; }).join('') + '</ol>'; }).join('');
+    html += '<hr class="rule"><p class="help">' + esc(ICREDIT) + '. 권장 시간: Semi Killer 10분, Killer 15분, Killer+ 20분. 문제 PDF 대신 받은 글로 다시 짠 그림이라 교재 쪽과 모양이 다를 수 있어 (도형·그래프도 조건대로 다시 그림). 해설은 교재 해설지 그대로. 확률과 통계(C)는 아직 안 받았어.</p>';
+    main.innerHTML = html; rowLinks();
+  }
+  function nUnit(u) {
+    var U = IU[u], ids = IUIDS[u], s = nStat(u), nx = nNext(u);
+    main.innerHTML = '<p class="crumb"><a href="#">수학</a> › <a href="#n">N제</a></p><h2 style="margin-bottom:16px">' + u + ' ' + esc(U.name) + '</h2>' +
+      lead(ids.length + '문제 중 <b>' + s.n + '</b>문제 풀었음' + (s.n ? ', 맞힘 ' + pct(s) : '') + '<br><span class="small">교재 순서 (Semi Killer → Killer → Killer+)</span>',
+        '#ngo/' + u + (nx ? '' : '/' + ids[0]), nx ? (s.n ? '안 푼 문제부터 이어서' : '첫 문제부터 풀기') : '처음부터 다시 풀기') +
+      '<h2 class="sec">행동영역</h2><p class="small" style="margin-bottom:8px">이 조건을 보면, 이렇게 한다. ★은 특히 중요.</p>' + actHTML(U) +
+      '<h2 class="sec">문제</h2><table class="sheet runs"><thead><tr><th>번호</th><th>난이도</th><th class="num">결과</th></tr></thead><tbody>' +
+      ids.map(function (id) {
+        var p = BY[id], l = last(id);
+        return '<tr class="go" data-href="#ngo/' + u + '/' + id + '"><td class="nm"><a href="#ngo/' + u + '/' + id + '">' + id + '</a></td><td class="lv">' + LVI[p.lv] + '</td>' +
+          '<td class="num res' + (l && !l[2] ? ' no' : '') + '">' + (l ? (l[2] ? '○' : '／') + ' <span class="help">' + mmss(l[4]) + '</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table><p class="help" style="margin-top:8px">○ 맞음, ／ 틀림 (마지막으로 푼 결과). 번호를 누르면 그 문제부터.</p>';
+    rowLinks();
+  }
+  function actHTML(U) {
+    var h = '', open = false;
+    U.act.forEach(function (a) {
+      if (a[0]) { if (!open) { h += '<ol class="acts">'; open = true; } h += '<li value="' + a[0] + '">' + esc(a[1]) + (a[2] ? ' <b>★</b>' : '') + '</li>'; }
+      else { if (open) { h += '</ol>'; open = false; } h += '<p class="acts-h">' + esc(a[1]) + (a[2] ? ' <b>★</b>' : '') + '</p>'; }
+    });
+    if (open) h += '</ol>';
+    return h + (U.check ? '<p class="small"><b>마무리 때 주의할 점</b> ' + esc(U.check) + '</p>' : '');
+  }
+  function hintHTML(p) {
+    var D = IM.all.filter(function (g) { return g[0][0] === 'D'; })[0];
+    return '<section class="hint"><h3>' + esc(unitName(p)) + ' 행동영역</h3>' + actHTML(IU[p.u]) +
+      (D ? '<h3>막혔을 때 (전범위 D)</h3><ol class="acts">' + D[1].map(function (x) { return '<li value="' + x[0] + '">' + esc(x[1]) + (x[2] ? ' <b>★</b>' : '') + '</li>'; }).join('') + '</ol>' : '') +
+      '<p class="help">미지수와 식의 개수를 세고 안 쓴 조건을 찾아봐. 그래도 막히면 5분만 더, 그다음 [모르겠어, 해설 보기].</p></section>';
+  }
+  function startN(u, from) {
+    var ids = IUIDS[u], i = from ? ids.indexOf(from) : ids.findIndex(function (id) { return !last(id); });
+    S = { k: 'run', im: 1, title: 'N제 ' + u, u: u, list: ids, i: Math.max(0, i), res: {} }; keepS();
+    ST.nlast = u; save();
+    location.replace('#p/' + ids[S.i]);
+  }
+  function nMixPool() {
+    return IUN.filter(function (u) { return nStat(u).n && nNext(u); }).map(nNext);
+  }
+  function startNMix() {
+    var list = shuffle(nMixPool()).slice(0, 6);
+    if (list.length < 2) { location.replace('#n'); return; }
+    S = { k: 'mix', im: 1, title: 'N제 섞어 풀기', list: list, i: 0, res: {} }; keepS();
+    location.replace('#p/' + list[0]);
+  }
+
+  /* N제 해설: 교재 '해설지 사용설명서'대로 한 조각씩. 맞으면 발상 정리부터, 틀리면 '먼저 문제를 정리해 보자'와 STEP 제목부터 */
+  var SOL = null;
+  function imSolHTML(p, right) {
+    var blk = function (b, k) { return '<div class="blk" data-k="' + k + '" hidden><img class="solimg" src="img/ma/im/s/' + p.id + '_' + (k + 1) + '.png" width="' + b[2] + '" height="' + b[3] + '" alt="' + esc(p.id + ' ' + b[1]) + '" loading="lazy"></div>'; };
+    var h = '<section class="sol explain im"><h3>해설</h3><p class="small" id="solguide">' +
+      (right ? '맞았으면 발상 정리만 보고 내 풀이와 같은지 확인해.' : '먼저 주어진 것을 하나씩 짚으며 내 풀이에서 안 쓴 조건이 있는지 찾아봐. 찾았으면 해설을 덮고 [다시 풀기]. 아니면 STEP 제목만 읽고 단계마다 할 일을 스스로 채운 뒤, 하나씩 열어.') + '</p>';
+    var steps = '';
+    p.s.forEach(function (b, k) {
+      if (b[0] === 'step') steps += '<li><span class="st">' + esc(b[1]) + '</span>' + blk(b, k) + '</li>';
+      else { if (steps) { h += '<ol class="steps"' + (right ? ' hidden' : '') + '>' + steps + '</ol>'; steps = ''; } h += (b[0] === 'sum' ? '' : '<h3 class="blk-h" data-k="' + k + '" hidden>' + esc(b[1]) + '</h3>') + blk(b, k); }
+    });
+    if (steps) h += '<ol class="steps">' + steps + '</ol>';
+    h += '<div class="row" id="solbtn" style="margin-top:12px">' + (right ? '' : '<button class="btn" data-a="step">다음 STEP 보기</button>') + '<button class="btn small quiet" data-a="solall">해설 전부 보기</button></div>' +
+      '<h3 style="margin-top:24px">발상 노트</h3><p class="small" style="margin-bottom:8px">발상 정리를 그대로 옮기지 말고, 다른 문제에서 꺼내 쓸 수 있게 내 말로 한 줄. 단원 행동영역 몇 번인지도 같이.</p>' +
+      '<textarea class="note" id="inote" rows="3" placeholder="예: 서로 다른 거듭제곱이 같으면 = k로 놓는다 (행동영역 2)">' + esc((ST.note || {})[p.id] || '') + '</textarea>' +
+      '<p class="src">' + esc(ICREDIT) + ', ' + p.id + '</p></section>';
+    return h;
+  }
+  function imSolBind(p, right) {
+    SOL = { p: p, order: [] };
+    p.s.forEach(function (b, k) { if (b[0] !== 'sum') SOL.order.push(k); });
+    var sc = Math.min($('.pwrap').clientWidth - 2, 560) / 945, max = $('.sol').clientWidth || 560;   /* 기출 해설(945px)과 같은 글자 크기 */
+    main.querySelectorAll('.sol.im .solimg').forEach(function (im) { im.style.width = Math.min(max, Math.round(+im.getAttribute('width') * sc)) + 'px'; });
+    if (right) showBlk(p.s.findIndex(function (b) { return b[0] === 'idea'; }));
+    else showBlk(0);
+    var t = $('#inote'), tm = 0;
+    if (t) t.oninput = function () { clearTimeout(tm); tm = setTimeout(function () { var n = ST.note || (ST.note = {}); if (t.value.trim()) n[p.id] = t.value; else delete n[p.id]; save(); }, 400); };
+  }
+  function showBlk(k) {
+    main.querySelectorAll('.sol.im [data-k="' + k + '"]').forEach(function (e) { e.hidden = false; });
+    var o = SOL.order.indexOf(k); if (o >= 0) SOL.order.splice(o, 1);
+    if (!SOL.order.length) { var r = $('#solbtn'); if (r) r.hidden = true; }
+  }
+  function solStep() { if (SOL && SOL.order.length) { var k = SOL.order[0]; showBlk(k); var e = main.querySelector('.sol.im .blk[data-k="' + k + '"]'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
+  function solAll() { main.querySelectorAll('.sol.im [hidden]').forEach(function (e) { e.hidden = false; }); if (SOL) SOL.order = []; var r = $('#solbtn'); if (r) r.hidden = true; }
 
   /* ── 실전: 평가원 시험지 한 세트를 시간 재고 처음부터 끝까지 (docs/LEARNING.md '한 과목의 모양' 5) ──
      ST.x[key] = { on: 1 푸는 중, used: 쓴 초, qt: { 번호: 그 문항에 쓴 초 }, ans: { 번호: 답 }, chk: { 번호: 1 다시 볼 문제 } }

@@ -57,6 +57,19 @@ table.sheet .src-c { font-size: var(--t4); color: var(--ink-2); }
 .sol .src { margin-top: 8px; }
 .meta { font-size: var(--t4); color: var(--ink-2); margin-bottom: 8px; }
 
+/* N제: 행동영역 (교재 단원 도입), 막혔을 때 펼치는 칸, 한 조각씩 여는 해설, 발상 노트 */
+.acts { margin: 0 0 12px; padding-left: 1.8em; font-size: var(--t4); line-height: 1.6; }
+.acts li { margin: 4px 0; }
+.acts-h { font-size: var(--t4); font-weight: 700; margin: 12px 0 4px; }
+.hint { margin: 8px 0 16px; padding: 12px 16px; border: 1px solid var(--line-2); }
+.hint h3 { margin-bottom: 4px; }
+.sol .steps { list-style: none; padding: 0; margin: 12px 0; border-bottom: 1px solid var(--line); }
+.sol .steps li { padding: 8px 0; border-top: 1px solid var(--line); }
+.sol .steps .st { font-size: var(--t4); font-weight: 600; }
+.sol .blk-h { margin-top: 16px; }
+textarea.note { display: block; width: 100%; padding: 8px 12px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); font-size: var(--t3); line-height: 1.5; resize: vertical; }
+textarea.note:focus { border-color: var(--pen); outline: none; box-shadow: inset 0 0 0 1.5px var(--pen); }
+
 /* 어두운 화면: 종이 그림을 뒤집어 눈부시지 않게 (그림은 회색 4단계라 색이 바뀌지 않음) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .qimg, :root:not([data-theme="light"]) .solimg { filter: invert(0.93); }
