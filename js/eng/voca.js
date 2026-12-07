@@ -232,8 +232,8 @@
   function detail(l, tab) { var w = typeof l === 'string' ? (wordObj(l) || { w: l, p: '', m: '', n: LEXN[l] || 0, f: [l].concat((SV.mine[l] || {}).f || []), ex: SV.mine[l] && SV.mine[l].s ? [[SV.mine[l].src || '내가 체크한 문장', SV.mine[l].s]] : [] }) : l;
     var x = SV.mine[w.w], c = SRS.card(wid(w)), custom = IDX[w.w] == null; hideBar();
     main.innerHTML = '<div class="word-line"><span class="word-big">' + esc(w.w) + '</span><span class="pos">' + w.p + '</span><button class="btn small quiet" data-say>발음 듣기</button></div>' +
-      (custom ? '<label class="help" for="mm">뜻 (사전에서 보고 적어)</label><div class="row" style="margin:4px 0 12px"><input id="mm" class="list-search" style="margin:0;flex:1" value="' + esc(w.m || '') + '" placeholder="예: 불확실한"><button class="btn primary" data-sv>뜻 저장</button>' +
-        '<a class="btn" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=' + encodeURIComponent(w.w) + '">사전에서 보기</a></div>' : '<p class="meaning">' + esc(w.m) + '</p>') +
+      (custom ? '<label class="help" for="mm">뜻 (사전에서 보고 적어)</label><input id="mm" class="list-search" style="margin:4px 0 8px" value="' + esc(w.m || '') + '" placeholder="예: 불확실한">' +
+        '<div class="row" style="margin-bottom:12px"><button class="btn primary" data-sv>뜻 저장</button><a class="btn" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=' + encodeURIComponent(w.w) + '">사전에서 보기</a></div>' : '<p class="meaning">' + esc(w.m) + '</p>') +
       '<p class="help" style="margin-bottom:12px">' + (w.n ? '기출 ' + w.n + '개 지문에 나옴. ' : '') + (x ? '내 단어장에 있음. ' : '') + (c ? '기억 강도 ' + Math.round(c.s) + '일, 다음 복습 ' + (c.due <= today() ? '오늘' : (c.due - today()) + '일 뒤') : '아직 안 배움') + '</p>' +
       '<div class="examples">' + w.ex.map(function (e) { return exHTML(w, e); }).join('') + '</div>' +
       '<div class="row" style="margin-top:16px"><button class="btn" data-b>단어장으로</button>' + (x ? '<button class="btn quiet" data-rm>내 단어장에서 빼기</button>' : '<button class="btn quiet" data-add>내 단어장에 넣기</button>') + '</div>';

@@ -42,7 +42,7 @@ for f in sorted(glob.glob(os.path.join(src, '*.txt'))):
     label = f"{int(yr)}학년도 " + ({'06': '6월 모평', '09': '9월 모평'}.get(mon, '수능'))
     for q, lines in questions(open(f, encoding='utf-8').read()).items():
         txt = ' '.join(lines); txt = re.sub(r'(\w)-\s+(\w)', r'\1\2', txt); txt = re.sub(r'\s+', ' ', txt)
-        txt = re.sub(r'[①②③④⑤]', '', txt)
+        txt = re.sub(r'\s+', ' ', re.sub(r'[①②③④⑤]', '', txt))
         sents = [x.strip() for x in re.split(r'(?<=[.!?”"])\s+(?=[A-Z“"(])', txt) if 25 < len(x.strip()) < 260]
         if not sents: continue
         passages += 1; pid = f"{label} {q}번"
