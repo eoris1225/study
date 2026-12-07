@@ -1,0 +1,63 @@
+/* 수학 (math.html) — base.css 토큰만 쓴다. 새 색, 새 글자 크기 없음 */
+.crumb { font-size: var(--t4); color: var(--ink-2); margin-bottom: 4px; }
+.crumb a { font-weight: 600; }
+h2.sec { margin: 32px 0 12px; }
+.lead { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.lead .what { font-size: var(--t2); font-weight: 600; line-height: 1.4; }
+.lead .what b { font-size: var(--t1); }
+.lead-sub { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 12px; font-size: var(--t4); color: var(--ink-2); }
+.lead-sub b { color: var(--ink); font-size: var(--t3); }
+.units td.sub { white-space: nowrap; color: var(--ink-2); font-size: var(--t4); }
+.units td.nm, .runs td.nm { font-weight: 600; }
+table.sheet td.res { white-space: nowrap; font-weight: 700; }
+table.sheet td.res.no, .no-ink { color: var(--red); }
+table.sheet .lv { white-space: nowrap; font-size: var(--t4); }
+table.sheet .src-c { font-size: var(--t4); color: var(--ink-2); }
+.toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 12px 0; font-size: var(--t4); color: var(--ink-2); }
+
+/* 풀이 화면 위 줄 */
+.sess-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.sess-top .count { font-size: var(--t4); color: var(--ink-2); flex: 1; }
+.sess-top .clock { font-size: var(--t4); color: var(--ink-2); }
+
+/* 문제 종이: 그림 + 풀이 칸. 펜은 쓰기, 손가락은 스크롤 (js/pen.js). 필기는 종이와 같이 움직인다 */
+.pwrap { overflow-x: auto; overflow-y: hidden; margin-bottom: 8px; }
+.paper { position: relative; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border: 1px solid var(--line-2); background: var(--paper); }
+.paper .qimg { display: block; height: auto; max-width: none; pointer-events: none; }
+.paper .work { border-top: 1px solid var(--line); padding: 4px 12px; font-size: var(--t5); color: var(--ink-3); }
+.paper canvas.ink { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tools { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-bottom: 12px; }
+.tools .help { flex: 1; min-width: 14em; }
+
+/* 답: 5지선다는 ①~⑤ 다섯 칸, 단답형은 숫자 칸 */
+.ans5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 4px 0 12px; }
+.ans5 .opt { justify-content: center; padding: 8px 0; min-height: 56px; }
+.ans5 .opt .n { min-width: 0; }
+.opt .mk, .short .mk { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.short { position: relative; display: inline-block; margin: 4px 0 12px; }
+.short input { width: 9em; min-height: 56px; padding: 8px 14px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); font-size: var(--t2); font-weight: 700; }
+.short input:focus { border-color: var(--pen); outline: none; box-shadow: inset 0 0 0 1.5px var(--pen); }
+.short input:disabled { color: var(--ink); opacity: 1; }
+.short .mk { left: auto; right: 8px; margin-left: 0; }
+.grade-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.grade-row .btn { flex: 1; min-width: 8em; }
+
+/* 해설 */
+.sol { margin-top: 16px; }
+.sol .solimg { display: block; height: auto; max-width: 100%; margin-top: 8px; }
+.sol .src { margin-top: 8px; }
+.meta { font-size: var(--t4); color: var(--ink-2); margin-bottom: 8px; }
+
+/* 어두운 화면: 종이 그림을 뒤집어 눈부시지 않게 (그림은 회색 4단계라 색이 바뀌지 않음) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .qimg, :root:not([data-theme="light"]) .solimg { filter: invert(0.93); }
+}
+:root[data-theme="dark"] .qimg, :root[data-theme="dark"] .solimg { filter: invert(0.93); }
+
+@media (max-width: 560px) {
+  .lead { grid-template-columns: 1fr; }
+  .lead .btn { width: 100%; }
+  .units td.sub { display: none; }
+  .runs th.hide-s, .runs td.hide-s { display: none; }
+  .ans5 .opt { min-height: 52px; }
+}
