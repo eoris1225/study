@@ -76,8 +76,9 @@ body { margin: 0; background: #fff; }
 .ct.full { padding-left: 0; }
 .ind { padding-left: 62px; }
 .fig { text-align: center; margin: 12px 0; }
-.fig svg { max-width: 100%; height: auto; }
-.fig text { font-family: 'Pretendard Variable', sans-serif; }
+.fig > svg { max-width: 100%; height: auto; }
+.fig .fl { font-size: 30px; line-height: 56px; white-space: nowrap; }
+.fig .fl .katex { font-size: 1.04em; }
 `;
 
 (async () => {
