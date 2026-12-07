@@ -12,8 +12,15 @@
 .quota { margin-top: 24px; }
 .quota .plan { display: block; font-size: var(--t4); color: var(--ink-3); }
 .quota .go-link { font-weight: 600; }
-.quota select { min-height: 44px; padding: 0 8px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); }
+.quota select, .lec-edit input, .lec-edit select { min-height: 44px; padding: 0 8px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); }
 .quota-note { margin-top: 8px; }
+.quota .lec-btns { margin-top: 8px; }
+.lec-edit { margin-top: 16px; }
+.lec-edit summary { min-height: 44px; display: flex; align-items: center; font-size: var(--t4); color: var(--ink-2); cursor: pointer; }
+.lec-edit > .row { margin: 8px 0 12px; }
+.lec-edit input[data-ln] { flex: 1; min-width: 10em; }
+.lec-edit input[data-lc] { width: 6em; }
+.lec-item { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
 .sec { margin-bottom: 12px; }
 .subjects td:first-child { font-weight: 700; white-space: nowrap; width: 5em; }
 .subjects .what-line { display: block; }

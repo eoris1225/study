@@ -1,6 +1,7 @@
 /* 첫 화면 */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var C = window.CONTENT || { en: {} };
 
   /* 수능까지: 2028학년도 수능은 2027년 11월. 날짜는 평가원 발표 전이라 지어내지 않는다 */
@@ -44,15 +45,28 @@
   var T = SRS.today(), NOWM = ym(new Date()), MS = [];
   for (var md = new Date(new Date().getFullYear(), new Date().getMonth(), 1); ym(md) <= '2027-10'; md.setMonth(md.getMonth() + 1)) MS.push(ym(md));
   if (!MS.length) MS.push(NOWM);
-  function quota(p) { var end = Math.max(monthEnd(PS[p.id] || p.end), monthEnd(NOWM)), days = Math.max(1, Math.round((end - T + 1) * 6 / 7)),
-      fr = SRS.fresh(p.id), left0 = Math.max(0, p.total - (SRS.count(p.id).seen - fr)), q = Math.min(left0, Math.ceil(left0 / days));
+  /* 남은 양 ÷ 남은 공부일. seen = 지금까지 한 것, fr = 오늘 한 것 (오늘 아침 기준으로 계산) */
+  function share(total, seen, fr, endM) { var end = Math.max(monthEnd(endM), monthEnd(NOWM)), days = Math.max(1, Math.round((end - T + 1) * 6 / 7)),
+      left0 = Math.max(0, total - (seen - fr)), q = Math.min(left0, Math.ceil(left0 / days));
     return { fr: fr, q: q, left: Math.max(0, q - fr), rest: Math.max(0, left0 - fr) }; }
+  function quota(p) { return share(p.total, SRS.count(p.id).seen, SRS.fresh(p.id), PS[p.id] || p.end); }
+
+  /* 강의 일정: 메가 앱에서 듣고 여기서 [다 들었어]. 여러 권(대수 → 미적분Ⅰ → 확통)은 한 줄로 이어서 듣는다.
+     저장: localStorage 'lec_v1' = { tracks: [{ id, name, parts: [[권 이름, 강 수]], end 끝낼 달, n 들은 강 수, log: {날짜: 강 수} }] } */
+  var LKEY = 'lec_v1', LEC = null; try { LEC = JSON.parse(localStorage.getItem(LKEY)); } catch (e) { }
+  if (!LEC || !LEC.tracks) LEC = { tracks: [{ id: 'hwj', name: '현우진 시발점', parts: [['대수', 69], ['미적분Ⅰ', 85], ['확률과 통계', 51]], end: '2027-03', n: 0, log: {} }] };
+  function lsave() { try { localStorage.setItem(LKEY, JSON.stringify(LEC)); } catch (e) { } }
+  function ltotal(t) { return t.parts.reduce(function (a, p) { return a + p[1]; }, 0); }
+  function lq(t) { return share(ltotal(t), t.n, t.log[T] || 0, t.end); }
+  function lnext(t) { var k = t.n; for (var i = 0; i < t.parts.length; i++) { if (k < t.parts[i][1]) return (t.parts.length > 1 ? t.parts[i][0] + ' ' : '') + (k + 1) + '강'; k -= t.parts[i][1]; } return ''; }
+  function monthSel(attr, cur, label) { return '<select ' + attr + ' aria-label="' + label + ' 끝낼 때">' + MS.map(function (m) { return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>' + m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월</option>'; }).join('') + '</select>'; }
 
   /* 복습은 과목마다 그 과목 화면으로. 많은 쪽이 주 단추 */
   var REV = { en: ['영어', 'voca.html#review', '장'], eb: ['영어 개념서', 'ebook.html#review', '문제'], ma: ['수학', 'math.html#review', '문제'], sc: ['통합과학', 'sci.html#review', '문항'] };
   function drawToday() {
     var done = SRS.doneToday(), ch = SRS.chain(), html, Q = {};
     PLAN.forEach(function (p) { Q[p.id] = quota(p); });
+    var LQ = {}; LEC.tracks.forEach(function (t) { LQ[t.id] = lq(t); });
     var revs = Object.keys(REV).filter(function (k) { return dueBy[k]; }).sort(function (a, b) { return dueBy[b] - dueBy[a]; });
     var due = revs.reduce(function (n, k) { return n + dueBy[k]; }, 0);
     if (due > 0) {
@@ -61,11 +75,13 @@
     } else if (SRS.count().seen === 0) {
       html = '<div class="todo-main"><p class="what">처음이면 영어 기출 단어부터.<br><span class="small">지문 단어의 95% 이상을 알아야 해석이 된다 (docs/LEARNING.md 10번)</span></p>' +
         '<a class="btn primary" href="voca.html#new">기출 단어 시작</a></div>';
-    } else {   /* 새로 배우기: 몫을 덜 채운 것이 주 단추. 몫을 다 했으면 더 하기 */
+    } else {   /* 새로 배우기: 몫을 덜 채운 것이 주 단추. 몫을 다 했으면 더 하기. 강의는 메가 앱에서 들으니 단추 없이 글로 */
       var todo = PLAN.filter(function (p) { return Q[p.id].left > 0; }).sort(function (a, b) { return Q[a.id].fr / Q[a.id].q - Q[b.id].fr / Q[b.id].q; });
       var sum = todo.reduce(function (n, p) { return n + Q[p.id].left; }, 0), more = todo.length ? todo : PLAN.filter(function (p) { return Q[p.id].rest > 0; });
-      html = '<div class="todo-main"><p class="what">' + (todo.length ? '오늘 복습은 끝났어.<br><span class="small">오늘 몫이 ' + sum + '개 남았어. 덜 한 것부터</span>' : '오늘 몫 끝.<br><span class="small">더 하면 내일 몫이 줄어</span>') + '</p>' +
-        '<div class="row">' + more.map(function (p, i) { return '<a class="btn' + (i ? '' : ' primary') + '" href="' + p.href + '">' + p.short + (todo.length ? ' ' + Q[p.id].left + p.unit + ' 더' : ' 더 하기') + '</a>'; }).join('') + '</div></div>';
+      var lsum = LEC.tracks.reduce(function (n, t) { return n + LQ[t.id].left; }, 0), left = [];
+      if (lsum) left.push('강의 ' + lsum + '강'); if (sum) left.push('문제 ' + sum + '개');
+      html = '<div class="todo-main"><p class="what">' + (left.length ? '오늘 복습은 끝났어.<br><span class="small">오늘 몫이 ' + left.join(', ') + ' 남았어.' + (sum ? ' 덜 한 것부터' : ' 메가 앱에서 듣고 아래 표에서 [다 들었어]') + '</span>' : '오늘 몫 끝.<br><span class="small">더 하면 내일 몫이 줄어</span>') + '</p>' +
+        (sum || !left.length ? '<div class="row">' + more.map(function (p, i) { return '<a class="btn' + (i ? '' : ' primary') + '" href="' + p.href + '">' + p.short + (todo.length ? ' ' + Q[p.id].left + p.unit + ' 더' : ' 더 하기') + '</a>'; }).join('') + '</div>' : '') + '</div>';
     }
     /* 연속 기록: 7일에 하루는 쉬어도 이어진다. 오늘 아직 안 했으면 오늘이, 했으면 내일이 쉴 수 있는 날인지 */
     var rest = '';
@@ -77,18 +93,44 @@
       '<span>내일 복습 <b>' + (SRS.forecast(null, 2)[1] || 0) + '</b>개</span></div>';
     html += '<table class="sheet quota"><thead><tr><th>오늘 몫</th><th class="num">오늘</th><th>끝낼 때</th></tr></thead><tbody>' +
       '<tr><td>복습<span class="plan">틀린 것, 잊을 때가 된 것</span></td><td class="num">' + (due ? '남은 <b>' + due + '</b>' : '<b>끝</b>') + '</td><td>매일</td></tr>' +
+      LEC.tracks.map(function (t) { var q = LQ[t.id], nx = lnext(t);
+        return '<tr><td><b>' + esc(t.name) + '</b><span class="plan">' + (nx ? '다음 ' + nx + ', 남은 ' + q.rest + '강' : '다 들었어') + '</span>' +
+          '<span class="row lec-btns">' + (nx ? '<button class="btn small" data-lec="' + t.id + '" data-d="1">' + nx + ' 다 들었어</button>' : '') +
+          (t.n ? '<button class="btn small quiet" data-lec="' + t.id + '" data-d="-1">하나 취소</button>' : '') + '</span></td>' +
+          '<td class="num">' + (!q.q && !q.rest ? '' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q + '강') + '</td><td>' + monthSel('data-lend="' + t.id + '"', t.end, t.name) + '</td></tr>';
+      }).join('') +
       PLAN.map(function (p) { var q = Q[p.id], cur = PS[p.id] || p.end;
         return '<tr class="go" data-href="' + p.href + '"><td><a class="go-link" href="' + p.href + '">' + p.name + '</a><span class="plan">남은 ' + q.rest.toLocaleString() + p.unit + (cur === p.end ? ', ' + p.why : '') + '</span></td>' +
           '<td class="num">' + (!q.q && !q.rest ? '<b>다 했어</b>' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q) + '</td>' +
-          '<td><select data-plan="' + p.id + '" aria-label="' + p.name + ' 끝낼 때">' + MS.map(function (m) { return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>' + m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월</option>'; }).join('') + '</select></td></tr>';
+          '<td>' + monthSel('data-plan="' + p.id + '"', cur, p.name) + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<p class="help quota-note">하루 몫은 끝낼 때까지 남은 양을 공부할 날로 나눈 것 (7일에 하루는 쉬는 날로 뺌). 연속 기록도 7일에 하루는 빠져도 안 끊겨.</p>';
+      '<p class="help quota-note">하루 몫은 끝낼 때까지 남은 양을 공부할 날로 나눈 것 (7일에 하루는 쉬는 날로 뺌). 강의 한 강도 공부한 날로 쳐. 연속 기록은 7일에 하루는 빠져도 안 끊겨.</p>' +
+      '<details class="lec-edit"><summary>강의 추가, 빼기</summary>' +
+        '<div class="row"><input data-ln placeholder="강의 이름" aria-label="강의 이름"><input data-lc type="number" min="1" inputmode="numeric" placeholder="강 수" aria-label="강 수">' + monthSel('data-le', MS[Math.min(2, MS.length - 1)], '새 강의') +
+        '<button class="btn small" data-ladd>추가</button></div>' +
+        LEC.tracks.map(function (t) { return '<div class="row lec-item"><span>' + esc(t.name) + ' <span class="help">' + t.parts.map(function (p) { return (t.parts.length > 1 ? p[0] + ' ' : '') + p[1] + '강'; }).join(', ') + '</span></span><button class="btn small quiet" data-ldel="' + t.id + '">빼기</button></div>'; }).join('') +
+      '</details>';
     $('#todo').innerHTML = html;
     $('#todo').querySelectorAll('tr.go').forEach(function (tr) { tr.onclick = function (e) { if (!e.target.closest('a, select')) location.href = tr.dataset.href; }; });
   }
   drawToday();
-  $('#todo').onchange = function (e) { var s = e.target.closest('[data-plan]'); if (!s) return; PS[s.dataset.plan] = s.value;
-    try { localStorage.setItem(PKEY, JSON.stringify(PS)); } catch (x) { } drawToday(); };
+  function track(id) { return LEC.tracks.filter(function (t) { return t.id === id; })[0]; }
+  $('#todo').onchange = function (e) {
+    var s = e.target.closest('[data-plan]'); if (s) { PS[s.dataset.plan] = s.value; try { localStorage.setItem(PKEY, JSON.stringify(PS)); } catch (x) { } drawToday(); }
+    var l = e.target.closest('[data-lend]'); if (l) { track(l.dataset.lend).end = l.value; lsave(); drawToday(); } };
+  $('#todo').onclick = function (e) {
+    var open = $('#todo .lec-edit') && $('#todo .lec-edit').open;
+    var b = e.target.closest('[data-lec]');
+    if (b) { var t = track(b.dataset.lec), d = +b.dataset.d;
+      if (d > 0 && t.n < ltotal(t)) { t.n++; t.log[T] = (t.log[T] || 0) + 1; SRS.tick('lec', 1); }
+      else if (d < 0 && t.n > 0) { t.n--; if (t.log[T]) { t.log[T]--; SRS.tick('lec', -1); } }
+      lsave(); drawToday(); return; }
+    if (e.target.closest('[data-ladd]')) { var nm = $('#todo [data-ln]').value.trim(), c = parseInt($('#todo [data-lc]').value, 10);
+      if (!nm || !(c > 0)) { $('#todo [data-ln]').focus(); return; }
+      LEC.tracks.push({ id: 't' + Date.now().toString(36), name: nm, parts: [[nm, c]], end: $('#todo [data-le]').value, n: 0, log: {} }); lsave(); drawToday(); $('#todo .lec-edit').open = open; return; }
+    var del = e.target.closest('[data-ldel]');
+    if (del) { var tt = track(del.dataset.ldel); if (!confirm(tt.name + '을(를) 빼면 들은 기록도 지워져. 뺄까?')) return;
+      LEC.tracks = LEC.tracks.filter(function (x) { return x !== tt; }); lsave(); drawToday(); $('#todo .lec-edit').open = open; } };
 
   /* 화면 밝기 */
   var cur = window.getTheme ? getTheme() : 'auto';
