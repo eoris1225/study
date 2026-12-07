@@ -11,9 +11,9 @@ let user = null, lastPull = 0, busy = false, state = '';
 const col = () => collection(db, 'users', user.uid, 'k'), id = k => encodeURIComponent(k).replace(/\./g, '%2E');
 
 async function flush() { if (!user || !C.dirty.size || busy) return; busy = true;
-  try { const b = writeBatch(db); let n = 0;
+  try { const b = writeBatch(db); let n = 0, bytes = 0;
     for (const k of [...C.dirty]) { const v = localStorage.getItem(k); if (v && v.length > 900000) { C.dirty.delete(k); continue; }
-      b.set(doc(col(), id(k)), { v: v == null ? null : v, t: C.meta[k] || Date.now() }); C.dirty.delete(k); if (++n >= 400) break; }
+      b.set(doc(col(), id(k)), { v: v == null ? null : v, t: C.meta[k] || Date.now() }); C.dirty.delete(k); bytes += v ? v.length : 0; if (++n >= 400 || bytes > 3e6) break; }
     if (n) await b.commit(); ui('saved'); } catch (e) { ui('err', e); } finally { busy = false; } if (C.dirty.size) setTimeout(flush, 500); }
 window.__cloudFlush = flush;
 
