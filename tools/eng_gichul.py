@@ -9,7 +9,7 @@ from lemminflect import getAllLemmas
 from wordfreq import zipf_frequency
 
 src, out = sys.argv[1], sys.argv[2]
-STOP_ZIPF = 5.0           # 이보다 흔한 단어(the, make, ask…)는 제외
+STOP_ZIPF = 6.0           # 이보다 흔한 단어(the, make, people…)는 제외. 5.0~6.0은 뜻을 달아 예문에서 누를 때 보이게
 MIN_ZIPF = 1.5            # 너무 희귀(오타·고유명사 조각) 제외
 
 JUNK = set('don isn doesn didn won couldn wouldn shouldn aren wasn weren haven hasn hadn ain mustn needn etc'.split())
