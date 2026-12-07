@@ -18,9 +18,9 @@ async function flush() { if (!user || !C.dirty.size || busy) return; busy = true
 window.__cloudFlush = flush;
 
 async function pull(soft) { if (!user || busy) return; if (soft && Date.now() - lastPull < 60000) return; lastPull = Date.now();
-  try { const snap = await getDocs(col()); let changed = false; const seen = new Set();
+  try { await C.ready; const snap = await getDocs(col()); let changed = false; const seen = new Set();
     snap.forEach(d => { const { v, t } = d.data(); const k = decodeURIComponent(d.id); seen.add(k); const lt = C.meta[k] || 0;
-      if (t > lt) { const cur = localStorage.getItem(k); if (cur !== v) { if (!lt && cur != null) C.raw('__sync_bak_' + k, cur); C.raw(k, v); changed = true; } C.meta[k] = t; }
+      if (t > lt) { const cur = localStorage.getItem(k); if (cur !== v) { if (!lt && cur != null) C.raw('__sync_bak_' + k, cur); if (!C.raw(k, v)) return; changed = true; } C.meta[k] = t; }
       else if (lt > t) C.dirty.add(k); });
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!C.SKIP.test(k) && !seen.has(k)) { if (!C.meta[k]) C.meta[k] = Date.now(); C.dirty.add(k); } }
     C.saveMeta(); await flush();
@@ -44,7 +44,8 @@ function ui(s, e) { state = s; if (e) console.warn('[cloud]', e);
   else if (s === 'err') chip.innerHTML = `☁️ 저장 오류 · ${why(e)} <button class="x">로그아웃</button>`;
   else chip.innerHTML = `☁️ 저장 중 · ${user && (user.displayName || '로그인됨')} <button class="x">로그아웃</button>`;
   const x = chip.querySelector('.x'); if (x) x.onclick = () => { if (confirm('로그아웃할까? (이 기기 기록은 그대로 남아)')) signOut(auth); }; }
-function why(e) { const c = (e && (e.code || e.message)) || '?';
+function why(e) { const c = String((e && (e.code || e.message)) || '?');
+  if (c === '22' || /quota/i.test(c)) return '기기 저장 공간 부족 (필기 그림이 많음)';
   if (/permission/.test(c)) return '권한 거부: Firestore 규칙을 게시했는지 확인 (' + c + ')';
   if (/not-found|NOT_FOUND|failed-precondition/.test(c)) return 'Firestore 데이터베이스가 아직 없음 (' + c + ')';
   if (/unavailable|network/.test(c)) return '인터넷 연결 확인 (' + c + ')'; return c; }
