@@ -19,5 +19,5 @@
   function bye() { window.__cloudFlush && window.__cloudFlush(true); }
   addEventListener('pagehide', bye); document.addEventListener('visibilitychange', function () { if (document.hidden) bye(); else window.__cloudPull && window.__cloudPull(true); });
   var me = document.currentScript && document.currentScript.src || 'js/sync.js';
-  var s = document.createElement('script'); s.type = 'module'; s.src = me.replace(/sync\.js.*$/, 'sync_fb.js?v=4'); document.head.appendChild(s);
+  var s = document.createElement('script'); s.type = 'module'; s.src = me.replace(/sync\.js.*$/, 'sync_fb.js?v=5'); document.head.appendChild(s);
 })();

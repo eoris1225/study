@@ -24,26 +24,23 @@ async function pull(soft) { if (!user || busy) return; if (soft && Date.now() - 
       else if (lt > t) C.dirty.add(k); });
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!C.SKIP.test(k) && !seen.has(k)) { if (!C.meta[k]) C.meta[k] = Date.now(); C.dirty.add(k); } }
     C.saveMeta(); await flush();
-    if (changed) { if (!soft && !sessionStorage.getItem('__sync_rl')) { sessionStorage.setItem('__sync_rl', '1'); location.reload(); return; } toast('☁️ 다른 기기 기록이 도착했어', '새로고침'); }
+    if (changed) { if (!soft && !sessionStorage.getItem('__sync_rl')) { sessionStorage.setItem('__sync_rl', '1'); location.reload(); return; } toast('다른 기기 기록이 도착했어.', '새로고침'); }
     else sessionStorage.removeItem('__sync_rl'); ui('saved'); } catch (e) { ui('err', e); } }
 window.__cloudPull = pull;
 
 onAuthStateChanged(auth, u => { user = u; ui(u ? 'saved' : 'out'); if (u) pull(false); });
 
-/* ── 화면: 첫 화면에는 로그인 칩, 다른 페이지는 오류/도착 알림만 ── */
-const css = `.cl-chip{position:fixed;right:12px;top:12px;z-index:400;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#1d1535e6;border:1.5px solid #ffffff40;color:#fff;font:14px 'Noto Sans KR',sans-serif;box-shadow:0 6px 20px #0006}
-.cl-chip button{border:0;border-radius:999px;padding:6px 12px;background:#fff;color:#2a2050;font:inherit;font-weight:700;cursor:pointer}.cl-chip .x{background:#ffffff22;color:#fff;font-weight:400}
-.cl-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:401;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:#1d1535f0;border:1.5px solid #ffd23f;color:#fff;font:15px 'Noto Sans KR',sans-serif}
-.cl-toast button{border:0;border-radius:10px;padding:6px 12px;background:#ffd23f;color:#2a2050;font:inherit;font-weight:700}`;
+/* ── 화면: 첫 화면 #cloud 칸에 상태와 단추, 다른 페이지는 오류·도착 알림만 (docs/DESIGN.md: 이모지·그라데이션 없음) ── */
+const css = `.cl-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:401;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);padding:12px 16px;background:#fff;color:#16191f;border:2px solid #16191f;font:500 15px/1.4 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.cl-toast button{min-height:40px;padding:0 14px;border:1.5px solid #1d3a6e;border-radius:4px;background:#1d3a6e;color:#fff;font:inherit;font-weight:600}`;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-let chip = null; const home = () => !!document.getElementById('pick');
-function ui(s, e) { state = s; if (e) console.warn('[cloud]', e);
-  if (!home()) { if (s === 'err' && !ui.warned) { ui.warned = 1; toast('☁️ 서버 저장 실패 (기기에는 저장됨) · ' + why(e)); } return; }
-  if (!chip) { chip = document.createElement('div'); chip.className = 'cl-chip'; document.body.appendChild(chip); }
-  if (s === 'out') { chip.innerHTML = `☁️ 기록이 이 기기에만 있어 <button>구글 로그인</button>`; chip.querySelector('button').onclick = login; }
-  else if (s === 'err') chip.innerHTML = `☁️ 저장 오류 · ${why(e)} <button class="x">로그아웃</button>`;
-  else chip.innerHTML = `☁️ 저장 중 · ${user && (user.displayName || '로그인됨')} <button class="x">로그아웃</button>`;
-  const x = chip.querySelector('.x'); if (x) x.onclick = () => { if (confirm('로그아웃할까? (이 기기 기록은 그대로 남아)')) signOut(auth); }; }
+const slot = () => document.getElementById('cloud');
+function ui(s, e) { state = s; if (e) console.warn('[cloud]', e); const el = slot();
+  if (!el) { if (s === 'err' && !ui.warned) { ui.warned = 1; toast('서버 저장 실패. 기기에는 저장됨. ' + why(e)); } return; }
+  if (s === 'out') { el.innerHTML = `이 기기에만 저장되는 중 <button class="btn small">구글로 로그인</button>`; el.querySelector('button').onclick = login; }
+  else if (s === 'err') el.innerHTML = `<span style="color:var(--red)">서버 저장 실패: ${why(e)}</span> <button class="btn small quiet x">로그아웃</button>`;
+  else el.innerHTML = `서버에 저장 중 (${user && (user.displayName || '로그인됨')}) <button class="btn small quiet x">로그아웃</button>`;
+  const x = el.querySelector('.x'); if (x) x.onclick = () => { if (confirm('로그아웃할까? 이 기기 기록은 그대로 남아.')) signOut(auth); }; }
 function why(e) { const c = String((e && (e.code || e.message)) || '?');
   if (c === '22' || /quota/i.test(c)) return '기기 저장 공간 부족 (필기 그림이 많음)';
   if (/permission/.test(c)) return '권한 거부: Firestore 규칙을 게시했는지 확인 (' + c + ')';
