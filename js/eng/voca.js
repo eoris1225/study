@@ -38,6 +38,9 @@ const exHTML = (w, e, blank) => `<div class="ex">${mark(w, e[1], blank)}<span cl
 function others(w, n, key) { const same = shuffle(W.filter(x => x !== w && x.p === w.p)), rest = shuffle(W.filter(x => x !== w && x.p !== w.p)); const out = [], seen = new Set([key(w)]); for (const x of [...same, ...rest]) { const k = key(x); if (seen.has(k)) continue; seen.add(k); out.push(x); if (out.length >= n) break; } return out; }
 
 /* ── 카드 하나: mode = mean(단어→뜻) / word(뜻→단어) / blank(기출 문장 빈칸) ── */
+function learn(w, prog) { return new Promise(res => { main.innerHTML = `<div class="card fade"><div class="bar"><i style="width:${prog * 100}%"></i></div><div class="meta"><span>🆕 새 단어 · 익히기</span><span>기출 <b>${w.n}</b>개 지문</span></div>
+  <div class="word">${w.w}<small>${w.p}</small><button class="spk" data-spk>🔊</button></div><div class="mean"><b>${w.p}</b> ${w.m}</div>${w.ex.map(e => exHTML(w, e)).join('')}<button class="nx" data-nx>외웠어 ▶</button></div>`;
+  if (SV.say) say(w.w); main.querySelector('[data-spk]').onclick = () => say(w.w); main.querySelector('[data-nx]').onclick = () => res(true); }); }
 function ask(w, mode, prog) { return new Promise(res => {
   const ex = w.ex[Math.floor(Math.random() * Math.min(2, w.ex.length))] || w.ex[0], fresh0 = !st(w);
   const opts = shuffle([w, ...others(w, 3, mode === 'mean' ? m1 : x => x.w)]);
@@ -59,13 +62,12 @@ async function session() { $('#home').hidden = false; combo = 0; HAM.feel('joy',
   const d = today(); if (SV.newDay !== d) { SV.newDay = d; SV.newToday = 0; }
   const rev = shuffle(due()), nw = fresh().slice(0, Math.max(0, SV.newPerDay - SV.newToday));
   const Q = []; for (const w of rev) Q.push([w, pick(['mean', 'mean', 'word', 'blank'])]);
-  for (let i = 0; i < nw.length; i += 10) { const ch = nw.slice(i, i + 10); for (const w of ch) Q.push([w, 'mean', 'new']); for (const w of shuffle(ch)) Q.push([w, 'word', 'check']); for (const w of shuffle(ch)) Q.push([w, 'blank', 'check']); }
+  for (let i = 0; i < nw.length; i += 10) { const ch = nw.slice(i, i + 10); for (const w of ch) Q.push([w, 'learn', 'new']); for (const w of shuffle(ch)) Q.push([w, 'mean', 'check']); for (const w of shuffle(ch)) Q.push([w, 'word', 'check']); for (const w of shuffle(ch)) Q.push([w, 'blank', 'check']); }
   if (!Q.length) return home('오늘 할 건 다 했어! 내일 복습이 기다려.');
-  const res = {}; let n = 0, total = Q.length;
-  while (Q.length) { const [w, mode, tag] = Q.shift(); const ok = await ask(w, mode, n++ / total);
-    if (tag === 'new') SV.newToday++;
+  const res = {}, tries = {}; let n = 0, total = Q.length;
+  while (Q.length) { const [w, mode, tag] = Q.shift(); if (mode === 'learn') { await learn(w, n++ / total); SV.newToday++; save(); continue; } const ok = await ask(w, mode, n++ / total);
     res[w.w] = res[w.w] === undefined ? ok : res[w.w] && ok;
-    if (!ok) { Q.splice(Math.min(Q.length, 3), 0, [w, mode === 'mean' ? 'word' : 'mean', 'retry']); total++; } }
+    if (!ok && (tries[w.w] = (tries[w.w] || 0) + 1) <= 2) { Q.splice(Math.min(Q.length, 3), 0, [w, mode === 'mean' ? 'word' : 'mean', 'retry']); total++; } }
   for (const [k, ok] of Object.entries(res)) grade(W[IDX[k]], ok);
   if (SV.doneDay !== d) { SV.streak = SV.last === d - 1 ? SV.streak + 1 : 1; SV.last = d; SV.doneDay = d; }
   save(); stat(); confetti(60); HAM.feel('joy', 2500); bubble('오늘 분량 클리어!');
