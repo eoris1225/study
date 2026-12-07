@@ -41,12 +41,14 @@
   } else if (SRS.count().seen === 0) {
     html = '<div class="todo-main"><p class="what">처음이면 영어 기출 단어부터.<br><span class="small">지문 단어의 95% 이상을 알아야 해석이 된다 (docs/LEARNING.md 10번)</span></p>' +
       '<a class="btn primary" href="voca.html#new">기출 단어 시작</a></div>';
-  } else {
-    html = '<div class="todo-main"><p class="what">오늘 복습은 끝났어.<br><span class="small">새로 배울 차례</span></p>' +
-      '<a class="btn primary" href="voca.html#new">영어 새 단어 배우기</a></div>';
+  } else {   /* 새로 배우기: 오늘 덜 한 과목이 주 단추 (영어·수학 둘 다 4등급) */
+    var NEW = { en: ['영어 새 단어 배우기', 'voca.html#new'], ma: ['수학 이어서 풀기', 'math.html'] };
+    var order = ['en', 'ma'].sort(function (a, b) { return SRS.doneToday(a) - SRS.doneToday(b); });
+    html = '<div class="todo-main"><p class="what">오늘 복습은 끝났어.<br><span class="small">새로 배울 차례. 오늘 덜 한 과목부터</span></p>' +
+      '<div class="row">' + order.map(function (k, i) { return '<a class="btn' + (i ? '' : ' primary') + '" href="' + NEW[k][1] + '">' + NEW[k][0] + '</a>'; }).join('') + '</div></div>';
   }
-  html += '<div class="todo-sub"><span>오늘 한 것 <b>' + done + '</b>장</span><span>연속 <b>' + streak + '</b>일</span>' +
-    '<span>내일 복습 <b>' + (SRS.forecast(null, 2)[1] || 0) + '</b>장</span></div>';
+  html += '<div class="todo-sub"><span>오늘 한 것 <b>' + done + '</b>개</span><span>연속 <b>' + streak + '</b>일</span>' +
+    '<span>내일 복습 <b>' + (SRS.forecast(null, 2)[1] || 0) + '</b>개</span></div>';
   $('#todo').innerHTML = html;
 
   /* 화면 밝기 */
