@@ -181,7 +181,8 @@ def ranges(T, idx):
 
 # ── 문장 구조 ──
 LINKING = set('be seem appear become remain look sound feel get grow stay prove turn keep'.split())
-ROLE = {'S': 0, 'V': 1, 'O': 2, 'C': 3, 'M': 4, 'J': 5}
+ROLE = {'S': 0, 'V': 1, 'O': 2, 'C': 3, 'M': 4, 'J': 5, 'G': 6, 'R': 7}
+SAY = set('say ask suggest reply add tell explain shout answer whisper cry exclaim respond think wonder write insist announce continue admit remark note comment declare mutter laugh sigh scream yell call murmur'.split())
 
 
 def structure(doc):
@@ -202,9 +203,24 @@ def structure(doc):
             kids = [c for c in h.children if c not in vg]
             has_obj = any(c.dep_ == 'dobj' for c in kids)
             there = any(c.dep_ == 'expl' and c.lower_ == 'there' for c in kids)
+            # 가주어 it … 진주어 (It is important to…, It is true that…, It is said that…, It seems that…)
+            it = next((c for c in kids if c.dep_ in ('nsubj', 'nsubjpass', 'expl') and c.lower_ == 'it'), None); real = None
+            if it is not None and (any(c.dep_ in ('acomp', 'attr') for c in kids) and h.lemma_ in LINKING
+                                   or any(c.dep_ == 'auxpass' for c in h.children) or h.lemma_ in ('seem', 'appear', 'happen')):
+                for c in kids:
+                    if c.dep_ in ('ccomp', 'xcomp', 'csubj', 'advcl') and c.i > h.i:
+                        f = next(iter(c.subtree)).lower_
+                        if f == 'to' and h.lemma_ in ('seem', 'appear', 'happen') and not any(x.dep_ in ('acomp', 'attr') for x in kids): continue  # it seems to be X는 가주어 아님
+                        if f in ('that', 'to', 'whether', 'what', 'how', 'why', 'who', 'when', 'where', 'if'): real = c; break
             for c in kids:
                 d = c.dep_
-                if d == 'punct': continue
+                if real is not None and c is it: add('G', list(c.subtree)); continue
+                if c is real: add('R', list(c.subtree)); continue
+                if d == 'punct':
+                    inner = [x for x in c.subtree if x.i != c.i]
+                    if any(not x.is_punct for x in inner):          # “Try adding…,” he suggested: 따옴표에 매달린 말
+                        add('O' if h.lemma_ in SAY else 'M', inner)
+                    continue
                 if d == 'conj' and c.pos_ in ('VERB', 'AUX'): clause(c); continue
                 if d in ('nsubj', 'nsubjpass', 'csubj', 'csubjpass'): r = 'S'
                 elif d == 'expl': r = 'V' if c.lower_ == 'there' else 'S'
@@ -217,6 +233,7 @@ def structure(doc):
                 else: r = 'M'
                 add(r, list(c.subtree))
         clause(root)
+        if any(not t.is_punct and t.i not in cons for t in sent): return None   # 분석이 이상하면 구조를 안 보여 줌
         # can easily see, does not really matter: 동사 사이의 부사 한 단어는 동사 덩어리에 넣음
         for cid, vi in vgs:
             for t in sent:
@@ -301,7 +318,8 @@ for pid, ss in corpus:
 for pi, ph in enumerate(PH):
     h = hits.get(pi, {})
     ph['n'] = len(h)
-    ph['ex'] = [[k, v] for k, v in sorted(h.items(), key=lambda kv: (bad(*kv), -int(kv[0][:4]), len(kv[1])))[:3]]
+    ex = sorted(h.items(), key=lambda kv: (bad(*kv), -int(kv[0][:4]), len(kv[1])))[:3]
+    ph['ex'] = [[k, v] for k, v in ([kv for kv in ex if bad(*kv) < 20] or ex[:1])]
 
 # 2) 앱에 나오는 모든 문장: 숙어 위치 + 구조
 order = sorted([i for i, ph in enumerate(PH) if ph['n']], key=lambda i: (-PH[i]['n'], i))
@@ -323,7 +341,7 @@ for k in SENT: SENT[k].pop()            # 충돌 검사용으로 넣은 문장�
 out = [{'id': PH[i]['id'], 'p': PH[i]['p'], 'm': PH[i]['m'], 'n': PH[i]['n'], **({'ez': 1} if PH[i]['ez'] else {}), 'ex': PH[i]['ex']} for i in order]
 js = ('/* 자동 생성: tools/eng_sent.py (spaCy ' + model + ') — 기출 숙어와 문장 구조. 고치려면 data/eng/phrases.txt를 고치고 다시 실행 */\n'
       'window.PHRASE = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
-      '/* 문장키 → [숙어 [번호, 시작, 끝, …], 덩어리 [시작, 끝, 성분(0 주어 1 동사 2 목적어 3 보어 4 수식어 5 연결)…], 꾸밈 괄호 [시작, 끝…], 진짜 동사 [시작, 끝…]] */\n'
+      '/* 문장키 → [숙어 [번호, 시작, 끝, …], 덩어리 [시작, 끝, 성분(0 주어 1 동사 2 목적어 3 보어 4 수식어 5 연결 6 가주어 7 진주어)…], 꾸밈 괄호 [시작, 끝…], 진짜 동사 [시작, 끝…]] */\n'
       'window.SENT = ' + json.dumps(SENT, ensure_ascii=False, separators=(',', ':')) + ';\n')
 open(os.path.join(ROOT, 'js/eng/phrase.js'), 'w', encoding='utf-8').write(js)
 print('phrases', len(out), 'study (n>=2, not easy)', sum(1 for p in out if p['n'] >= 2 and not p.get('ez')), '| sentences', len(SENT), 'with phrase', nph, 'with structure', nsx, '| bytes', len(js.encode()))

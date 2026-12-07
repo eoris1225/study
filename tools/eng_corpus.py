@@ -35,7 +35,8 @@ def passages(src):
 
 
 def bad(pid, x):
-    """예문으로 덜 좋은 정도: 깔끔한 논설문 문장 우선 (안내문·도표·괄호·숫자 감점)"""
+    """예문으로 덜 좋은 정도: 깔끔한 논설문 문장 우선 (안내문·도표·괄호·숫자 감점).
+    29번(어법)·30번·41~42번(어휘)은 일부러 틀린 말이 들어 있고, 31~34번 빈칸은 빠진 채 '…the way .'처럼 남아서 거의 안 씀"""
     q = int(re.search(r'(\d+)번', pid).group(1))
-    return (('∙' in x) * 5 + ('www' in x or '@' in x) * 5 + ('—' in x) * 2 + bool(re.search(r'\d', x)) + ('(' in x) + (25 <= q <= 28) * 4
+    return ((q in (29, 30, 41, 42)) * 20 + bool(re.search(r'\s[.,;:!?]', x)) * 20 + ('∙' in x) * 5 + ('www' in x or '@' in x) * 5 + ('—' in x) * 2 + bool(re.search(r'\d', x)) + ('(' in x) + (25 <= q <= 28) * 4
             + (len(x) < 45 or len(x) > 210) * 2 + (q >= 43) * 1)

@@ -37,6 +37,7 @@ words = []
 for d in data.values():
     n = len(d['src']); yrs = sorted({k.split('학년도')[0] for k in d['src']})
     ex = sorted(d['src'].items(), key=lambda kv: (bad(*kv), -int(kv[0][:4]), len(kv[1])))[:3]
+    ex = [kv for kv in ex if bad(*kv) < 20] or ex[:1]          # 틀린 말이 섞였을 수 있는 문장은 다른 예문이 없을 때 하나만
     words.append({'w': d['w'], 'n': n, 'yrs': len(yrs), 'z': d['z'], 'forms': sorted(d['forms']), 'ex': [[k, v] for k, v in ex]})
 words.sort(key=lambda x: (-x['n'], x['z']))
 json.dump({'passages': passages, 'words': words}, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
