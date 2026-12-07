@@ -399,3 +399,523 @@ invention	명	발명(품)
 detect	동	감지하다, 발견하다
 technological	형	기술의, 기술적인
 ethical	형	윤리적인
+assumption	명	가정, 추정, 전제
+attraction	명	끌림, 매력, 명소
+combine	동	결합하다
+acquire	동	얻다, 습득하다
+alike	형	비슷한 (부: 똑같이)
+creature	명	생물, 동물
+exhibit	동	보이다·드러내다, 전시하다 (명: 전시품)
+significance	명	중요성, 의미
+attract	동	끌다, 마음을 끌다
+clever	-
+interpretation	명	해석, 이해
+photograph	-
+discipline	명	규율, 훈련, 학문 분야
+psychology	명	심리학, 심리
+greatly	부	크게, 대단히
+ease	명	쉬움, 편안함 (동: 완화하다; with ease 쉽게)
+landscape	명	풍경, 경관, 지형
+merely	부	단지, 그저
+resident	명	주민, 거주자
+reduction	명	감소, 축소
+forth	부	앞으로, 밖으로 (and so forth 기타 등등)
+institution	명	기관, 제도
+rarely	부	좀처럼 ~하지 않는
+essentially	부	본질적으로, 근본적으로
+worker	-
+explanation	명	설명
+discovery	명	발견
+gap	명	차이, 격차, 틈
+technique	명	기법, 기술
+practical	형	실용적인, 실제적인
+ignore	동	무시하다
+earn	-
+vast	형	방대한, 거대한
+topic	-
+graduate	동	졸업하다 (명: 졸업생)
+engineer	-
+operate	동	작동하다, 운영하다, 수술하다
+valuable	형	귀중한, 가치 있는
+regularly	부	규칙적으로, 정기적으로
+client	명	고객, 의뢰인
+circle	-
+concert	-
+deliver	동	배달하다, 전달하다, (연설을) 하다
+accurate	형	정확한
+normally	부	보통, 정상적으로
+parent	-
+prefer	동	선호하다
+chemical	형	화학의 (명: 화학 물질)
+threat	명	위협
+largely	부	주로, 대체로
+unfortunately	부	불행히도
+novel	형	새로운, 참신한 (명: 소설)
+talent	명	재능
+numerous	형	수많은
+laugh	-
+internal	형	내부의
+restaurant	-
+crowd	명	군중, 무리 (동: 붐비다)
+industrial	형	산업의
+promise	명	약속, 가능성·장래성 (동: 약속하다)
+stress	명	스트레스, 강조 (동: 강조하다)
+prove	동	증명하다, ~임이 판명되다
+progress	명	진보, 진행 (동: 나아가다)
+impossible	형	불가능한
+negative	형	부정적인, 음의
+wild	-
+spread	동	퍼지다, 펼치다 (명: 확산)
+pull	-
+scale	명	규모, 척도, 저울, 비늘
+throw	-
+fresh	-
+investment	명	투자
+slow	-
+status	명	지위, 상태
+primary	형	주요한, 1차적인, 초등의
+advice	명	조언
+doubt	명	의심 (동: 의심하다)
+professor	-
+impact	명	영향, 충격 (동: 영향을 주다)
+direction	명	방향, 지시
+wonder	동	궁금해하다 (명: 경이)
+majority	명	대다수
+construction	명	건설, 구성
+safety	명	안전
+unless	접	~하지 않는다면
+immediately	부	즉시
+positive	형	긍정적인, 확신하는, 양의
+welcome	-
+exclaim	동	외치다
+amaze	-
+org	-
+unfamiliar	형	익숙하지 않은, 낯선
+reinforce	동	강화하다
+emphasize	동	강조하다
+predator	명	포식자
+thrill	명	전율, 흥분 (동: 열광시키다)
+utilize	동	이용하다, 활용하다
+insect	명	곤충
+desirable	형	바람직한
+autonomy	명	자율(성), 자치
+regulate	동	규제하다, 조절하다
+interfere	동	방해하다, 간섭하다 (with)
+inevitably	부	필연적으로, 불가피하게
+researcher	명	연구자
+painter	-
+locate	동	(위치를) 찾아내다, 위치시키다 (be located 위치하다)
+automobile	명	자동차
+dramatically	부	극적으로
+socially	부	사회적으로
+fossil	명	화석 (fossil fuel 화석 연료)
+propose	동	제안하다
+behave	동	행동하다
+inspire	동	영감을 주다, 고무하다
+precision	명	정확성, 정밀성
+strengthen	동	강화하다
+disappear	동	사라지다
+publish	동	출판하다, 발표하다
+availability	명	이용 가능성
+protective	형	보호하는
+farmer	-
+moreover	부	게다가
+yield	동	(결과를) 낳다, 산출하다, 굴복하다 (명: 수확량)
+react	동	반응하다
+acknowledge	동	인정하다
+excitement	명	흥분, 신남
+precisely	부	정확히
+swim	-
+continuous	형	계속되는, 지속적인
+motivation	명	동기 부여, 동기
+unexpected	형	예상치 못한
+overcome	동	극복하다
+submit	동	제출하다, 굴복하다
+crucial	형	결정적인, 매우 중요한
+alarm	명	경보, 불안
+succeed	동	성공하다 (in), 뒤를 잇다
+collective	형	집단의, 공동의
+dynamic	형	역동적인 (명: 역학 관계)
+diversity	명	다양성
+component	명	구성 요소, 부품
+virtual	형	가상의, 사실상의
+sufficient	형	충분한
+intention	명	의도
+composition	명	구성, 작곡, 작품
+achievement	명	성취, 업적
+exhibition	명	전시회
+commonly	부	흔히, 일반적으로
+narrow	형	좁은 (동: 좁히다)
+obtain	동	얻다
+repair	동	수리하다 (명: 수리)
+awareness	명	인식, 의식
+refer	동	언급하다, 참고하다, 가리키다 (to)
+package	명	꾸러미, 포장, 일괄
+atmosphere	명	대기, 분위기
+consistent	형	일관된, 일치하는
+primarily	부	주로
+contemporary	형	현대의, 동시대의
+fee	명	요금, 수수료
+drawn	-
+widely	부	널리
+baseball	-
+noise	-
+prepare	동	준비하다
+latter	형	후자의 (the latter 후자)
+fruit	-
+pleasure	명	즐거움
+attitude	명	태도
+prize	-
+extreme	형	극단적인, 극도의
+painting	-
+unable	형	~할 수 없는
+relevant	형	관련 있는, 적절한
+selection	명	선택, 선발, 선택된 것
+usual	형	평소의
+determine	동	결정하다, 알아내다
+lay	동	놓다, 낳다
+urban	형	도시의
+journey	명	여정, 여행
+equal	형	동등한, 같은 (동: ~와 같다)
+discuss	동	논의하다
+appropriate	형	적절한
+flow	명	흐름 (동: 흐르다)
+transport	동	수송하다 (명: 수송)
+hundred	-
+mix	-
+warm	-
+fuel	명	연료
+entirely	부	완전히, 전적으로
+sport	-
+shoot	동	쏘다, 촬영하다
+technical	형	기술적인, 전문적인
+fly	-
+stick	동	붙이다, 고수하다 (to), 찌르다 (명: 막대기)
+possibly	부	아마, 어쩌면
+rare	형	드문, 희귀한
+apart	부	떨어져, 따로 (apart from ~ 외에)
+aware	형	알고 있는, 인식하는 (of)
+firm	명	회사 (형: 단단한, 확고한)
+extremely	부	극도로, 매우
+bag	-
+healthy	-
+agent	명	대리인, 행위자, (작용) 물질
+generation	명	세대, 발생
+mouth	-
+critical	형	비판적인, 결정적인·중대한
+mental	형	정신의
+traditional	형	전통적인
+solution	명	해결책, 용액
+traffic	-
+wonderful	-
+library	-
+app	-
+weather	-
+fully	부	완전히, 충분히
+machine	-
+disease	명	질병
+analysis	명	분석
+protect	동	보호하다
+commercial	형	상업의, 상업적인 (명: 광고)
+multiple	형	다수의, 다양한
+independent	형	독립적인
+contract	명	계약 (동: 수축하다)
+sister	-
+fit	동	맞다, 적합하다 (형: 건강한, 알맞은)
+statement	명	진술, 성명, 명세서
+contact	명	접촉, 연락 (동: 연락하다)
+tour	-
+mislead	동	오해하게 하다, 잘못 이끌다
+guideline	명	지침
+refine	동	정제하다, 개선하다·다듬다
+biologist	명	생물학자
+familiarity	명	친숙함, 익숙함
+diminish	동	줄어들다, 약화시키다
+accumulate	동	축적하다, 모으다
+ancestor	명	조상
+disturb	동	방해하다, 어지럽히다
+adaptive	형	적응의, 적응력 있는
+maximize	동	극대화하다
+advertise	동	광고하다
+manipulate	동	조작하다, 다루다
+trait	명	특성, 특징
+limitation	명	한계, 제한
+philosopher	명	철학자
+spatial	형	공간의
+viewer	명	시청자, 보는 사람
+restrict	동	제한하다
+exhaust	동	고갈시키다, 지치게 하다 (명: 배기가스)
+endure	동	견디다, 지속되다
+evolutionary	형	진화의
+imply	동	암시하다, 의미하다
+analyze	동	분석하다
+fictional	형	허구의, 소설의
+consume	동	소비하다, 먹다
+arise	동	생기다, 발생하다
+impress	동	감명을 주다, 깊은 인상을 주다
+sustain	동	유지하다, 지탱하다
+consist	동	구성되다 (of), ~에 있다 (in)
+illusion	명	착각, 환상
+threaten	동	위협하다
+reservation	명	예약, 보류·의구심
+frustration	명	좌절감, 불만
+incentive	명	동기, 장려책
+colleague	명	동료
+spark	동	촉발하다, 불러일으키다 (명: 불꽃)
+facilitate	동	촉진하다, 용이하게 하다
+considerably	부	상당히
+preservation	명	보존
+possess	동	소유하다, 지니다
+flexibility	명	유연성
+harvest	명	수확 (동: 수확하다)
+workplace	명	직장
+mathematical	형	수학의
+enhance	동	향상시키다, 높이다
+assess	동	평가하다
+concentrate	동	집중하다 (on)
+beneficial	형	유익한, 이로운
+neighbor	-
+proportion	명	비율, 부분
+consciousness	명	의식, 자각
+productivity	명	생산성
+retain	동	유지하다, 보유하다
+identification	명	신원 확인, 식별, 동일시
+cancel	동	취소하다
+distant	형	먼, 거리가 먼
+ethics	명	윤리(학)
+implement	동	시행하다, 실행하다 (명: 도구)
+safely	-
+twist	동	비틀다 (명: 반전)
+furthermore	부	게다가, 더욱이
+actively	부	적극적으로
+suggestion	명	제안, 암시
+considerable	형	상당한
+arrangement	명	배열, 준비, 합의
+encounter	동	마주치다, 직면하다 (명: 만남)
+classical	형	고전의, 고전적인
+judgment	명	판단, 판결
+dependent	형	의존하는 (on)
+distinct	형	뚜렷한, 별개의, 구별되는
+praise	명	칭찬 (동: 칭찬하다)
+agricultural	형	농업의
+indicate	동	나타내다, 가리키다
+ought	동	~해야 한다 (ought to)
+remind	동	상기시키다 (remind A of B)
+settle	동	정착하다, 해결하다, 진정시키다
+monitor	동	감시하다, 관찰하다 (명: 모니터)
+regulation	명	규제, 규정, 조절
+efficiency	명	효율(성)
+potentially	부	잠재적으로
+equally	부	똑같이, 동등하게
+recall	동	회상하다, 기억해 내다, 리콜하다
+decline	명	감소, 쇠퇴 (동: 감소하다, 거절하다)
+root	명	뿌리, 근원 (동: 뿌리를 두다)
+assist	동	돕다
+pitch	명	음높이, 투구, 경사 (동: 던지다)
+helpful	형	도움이 되는
+fiction	명	소설, 허구
+silent	형	조용한, 말 없는
+unusual	형	특이한, 드문
+formal	형	공식적인, 형식적인
+thick	-
+naturally	부	자연스럽게, 당연히
+stable	형	안정된
+rush	동	서두르다, 급히 가다 (명: 쇄도)
+initially	부	처음에
+universal	형	보편적인
+extensive	형	광범위한, 대규모의
+effectively	부	효과적으로, 사실상
+document	명	문서 (동: 기록하다)
+aim	명	목표 (동: 목표로 하다, 겨냥하다)
+comparison	명	비교
+lock	-
+trend	명	경향, 추세
+breath	명	숨, 호흡
+immediate	형	즉각적인, 직접적인
+introduction	명	도입, 소개, 서론
+grab	동	붙잡다, (관심을) 끌다
+hardly	부	거의 ~ 않다
+print	-
+sight	명	시력, 광경, 시야
+ultimately	부	궁극적으로, 결국
+afford	동	~할 여유가 있다, 제공하다
+possibility	명	가능성
+affect	동	영향을 미치다
+register	동	등록하다, 기록하다
+danger	-
+entertainment	명	오락, 연예
+newspaper	-
+bright	-
+capable	형	~할 수 있는 (of), 유능한
+crisis	명	위기
+ourselves	-
+obvious	형	명백한, 분명한
+bird	-
+argument	명	주장, 논쟁
+temperature	-
+strike	동	치다, 떠오르다, (인상을) 주다 (명: 파업)
+lunch	-
+grant	동	주다, 인정하다 (take ~ for granted 당연하게 여기다; 명: 보조금)
+era	명	시대
+platform	명	플랫폼, 연단, 기반
+jump	-
+honor	명	명예, 영광 (동: 기리다, 존중하다)
+originally	부	원래, 처음에
+expensive	-
+yellow	-
+profit	명	이익, 수익
+intelligence	명	지능, 정보
+suit	동	적합하다, 어울리다 (명: 정장, 소송)
+terrible	-
+proper	형	적절한, 올바른
+initial	형	처음의, 초기의
+massive	형	거대한, 대규모의
+mountain	-
+description	명	묘사, 설명
+reaction	명	반응
+taste	-
+excellent	-
+appreciate	동	감상하다, 진가를 알다, 고마워하다
+reference	명	언급, 참고, 참조
+injury	명	부상
+raise	동	올리다, 기르다, (문제를) 제기하다, (돈을) 모으다
+map	-
+onto	전	~ 위로
+patient	명	환자 (형: 참을성 있는)
+labor	명	노동
+dear	-
+herself	-
+gift	-
+strength	명	힘, 강점
+winner	-
+waste	명	낭비, 쓰레기 (동: 낭비하다)
+count	동	세다, 중요하다 (count on 믿다·의지하다)
+bus	-
+brand	명	상표, 브랜드
+score	-
+whom	-
+ride	-
+freedom	명	자유
+meaning	-
+hall	-
+spot	동	발견하다, 알아채다 (명: 장소, 점)
+overall	형	전반적인 (부: 전반적으로)
+drink	-
+directly	부	직접, 곧바로
+operation	명	작동, 운영, 수술
+band	-
+master	동	숙달하다 (명: 대가, 주인)
+defense	명	방어
+annual	형	매년의, 연간의
+opinion	명	의견
+unit	명	단위, 구성 단위
+dad	-
+heavy	-
+sun	-
+drop	동	떨어지다, 떨어뜨리다, 그만두다 (명: 하락, 방울)
+respondent	명	응답자
+embody	동	구현하다, 담다
+enrich	동	풍부하게 하다
+recycle	동	재활용하다
+caterpillar	명	애벌레
+embarrass	동	당황하게 하다
+physicist	명	물리학자
+cultivate	동	경작하다, 기르다·함양하다
+brightly	-
+nutrient	명	영양소
+overlook	동	간과하다, 내려다보다
+devote	동	바치다, 헌신하다 (devote A to B)
+doctoral	형	박사의
+motivate	동	동기를 부여하다
+temporal	형	시간의, 시간적인
+reproduce	동	번식하다, 재생산하다, 복제하다
+accelerate	동	가속하다, 촉진하다
+confuse	동	혼란시키다, 혼동하다
+disappoint	동	실망시키다
+depart	동	출발하다, 벗어나다 (from)
+chaotic	형	혼란스러운
+partition	명	칸막이, 분할
+illustrate	동	설명하다, 예시하다, 삽화를 넣다
+integrate	동	통합하다
+ingredient	명	재료, 구성 요소
+conception	명	개념, 구상, 이해
+nineteenth	-
+ecological	형	생태의, 생태학적인
+reproduction	명	번식, 복제, 재생
+loudly	-
+cooperate	동	협력하다
+subjective	형	주관적인
+minimize	동	최소화하다
+accompany	동	동반하다, 수반하다
+interpret	동	해석하다, 통역하다
+coordinate	동	조정하다, 조화시키다
+exploit	동	이용하다, 착취하다, 개발하다
+favorable	형	호의적인, 유리한
+ant	-
+hypothesis	명	가설
+stressful	형	스트레스가 많은
+snack	-
+conclude	동	결론을 내리다, 끝내다
+historian	명	역사가
+gesture	명	몸짓, 표시
+pioneer	명	개척자 (동: 개척하다)
+sculpture	명	조각(품)
+competent	형	유능한, 능숙한
+bore	동	지루하게 하다
+translate	동	번역하다, 바꾸다 (into)
+consequently	부	결과적으로
+pencil	-
+scholar	명	학자
+harmful	형	해로운
+bicycle	-
+uncertain	형	불확실한
+institutional	형	제도적인, 기관의
+visitor	-
+seller	명	판매자
+complexity	명	복잡성
+machinery	명	기계(류), 조직
+accommodate	동	수용하다, 맞추다·적응시키다
+algorithm	명	알고리즘
+convenience	명	편리함
+uncertainty	명	불확실성
+alter	동	바꾸다, 변경하다
+interact	동	상호 작용하다
+rhythm	명	리듬
+cheer	-
+spectacular	형	장관인, 극적인
+quantity	명	양
+adjust	동	조정하다, 적응하다 (to)
+altogether	부	완전히, 전부 합쳐
+predict	동	예측하다
+inevitable	형	불가피한
+influential	형	영향력 있는
+bee	-
+intend	동	의도하다
+pour	동	붓다, 쏟아지다
+convert	동	전환하다, 바꾸다 (into)
+preference	명	선호
+pursuit	명	추구
+observation	명	관찰, 의견
+boundary	명	경계
+abstract	형	추상적인 (명: 요약)
+pile	명	더미 (동: 쌓다)
+intensity	명	강도, 세기
+barrier	명	장벽
+classroom	-
+shade	명	그늘, 색조
+genre	명	장르
+endless	형	끝없는
+bias	명	편견, 편향
+examine	동	조사하다, 검사하다
+conscious	형	의식하는, 의식적인
+scenario	명	시나리오, 상황
+preserve	동	보존하다
+transit	명	운송, 통과
+gradually	부	점차
+evaluation	명	평가
+manufacturer	명	제조업자
+magical	-
+permit	동	허용하다 (명: 허가증)
+imagination	명	상상(력)
+usage	명	사용(법), 어법
+maker	-
