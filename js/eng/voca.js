@@ -1,5 +1,5 @@
 /* 기출 단어: 수능·모평 기출 빈도순 · 실제 기출 문장으로 외우기 · 간격 반복(라이트너 상자) · 햄토리 리액션 */
-import * as HAM from '../chem/ham.js?v=4';
+import * as HAM from '../chem/ham.js?v=5';
 const $ = s => document.querySelector(s), main = $('#main');
 const G = window.GICHUL, W = G.words, IDX = Object.fromEntries(W.map((w, i) => [w.w, i]));
 const KEY = 'voca_v1';
