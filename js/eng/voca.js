@@ -49,14 +49,22 @@
     s.innerHTML = ok ? '<ellipse class="draw" pathLength="1" cx="20" cy="20" rx="17" ry="15" style="--len:1" transform="rotate(-8 20 20)"/>' : '<path class="draw" pathLength="1" d="M8 34 L32 6" style="--len:1"/>';
     el.appendChild(s); }
 
-  /* 문장 속 그 단어 표시 / 빈칸 */
-  function taps(text) { return text.replace(/[A-Za-z]+(?:[’'-][A-Za-z]+)*|[^A-Za-z]+/g, function (t) {
+  /* 문장 속 단어: 공부할 그 단어는 형광펜, 내가 모른다고 누른 단어는 남색 밑줄 + 밑에 작은 뜻.
+     밑줄과 뜻은 '그 문장에서 누른 것만' 보인다. 같은 단어라도 다른 문장에서는 안 누르면 안 나온다.
+     SV.chk = { 문장키: { 원형: 1 } } */
+  if (!SV.chk) SV.chk = {};
+  function skey(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>>0).toString(36); }
+  (function migrateChk() { if (SV.chkMig) return; for (var l in SV.mine) { var x = SV.mine[l]; if (x.s) { var k = skey(x.s); (SV.chk[k] = SV.chk[k] || {})[l] = 1; } } SV.chkMig = 1; save(); })();
+  function gloss(l) { var m = meaningOf(l); return m ? m.split(/[,(]/)[0].trim() : '뜻 없음'; }
+  function wdHTML(t, l, on) { return on ? '<ruby class="wd chk" data-l="' + esc(l) + '" data-t="' + esc(t) + '"><span class="b">' + esc(t) + '</span><rt>' + esc(gloss(l)) + '</rt></ruby>'
+    : '<span class="wd" data-l="' + esc(l) + '" data-t="' + esc(t) + '">' + esc(t) + '</span>'; }
+  function taps(text, key) { var on = SV.chk[key] || {}; return text.replace(/[A-Za-z]+(?:[’'-][A-Za-z]+)*|[^A-Za-z]+/g, function (t) {
       if (!/^[A-Za-z]/.test(t)) return esc(t); if (/[’'](t|re|ve|ll|d|m)$/i.test(t)) return esc(t);
-      var l = lemmaOf(t); return '<span class="wd' + (SV.mine[l] ? ' chk' : '') + '" data-l="' + esc(l) + '">' + esc(t) + '</span>'; }); }
-  function mark(w, sent, blank) { var forms = w.f.slice().sort(function (a, b) { return b.length - a.length; }).map(function (f) { return f.replace(/[-]/g, '\\\\-'); });
-    var m = sent.match(new RegExp('\\\\b(' + forms.join('|') + ')\\\\b', 'i')); if (!m) return taps(sent);
-    return taps(sent.slice(0, m.index)) + (blank ? '<span class="blank">' + m[0][0] + ' _ _ _</span>' : '<mark>' + esc(m[0]) + '</mark>') + taps(sent.slice(m.index + m[0].length)); }
-  function exHTML(w, e, blank) { return '<div class="passage" data-src="' + esc(e[0]) + '" data-s="' + esc(e[1]) + '">' + mark(w, e[1], blank) + '<span class="src">' + e[0] + '</span></div>'; }
+      var l = lemmaOf(t); return wdHTML(t, l, !!on[l]); }); }
+  function mark(w, sent, blank) { var key = skey(sent), forms = w.f.slice().sort(function (a, b) { return b.length - a.length; }).map(function (f) { return f.replace(/[-]/g, '\\-'); });
+    var m = sent.match(new RegExp('\\b(' + forms.join('|') + ')\\b', 'i')); if (!m) return taps(sent, key);
+    return taps(sent.slice(0, m.index), key) + (blank ? '<span class="blank">' + m[0][0] + ' _ _ _</span>' : '<mark>' + esc(m[0]) + '</mark>') + taps(sent.slice(m.index + m[0].length), key); }
+  function exHTML(w, e, blank) { return '<div class="passage" data-src="' + esc(e[0]) + '" data-s="' + esc(e[1]) + '" data-k="' + skey(e[1]) + '">' + mark(w, e[1], blank) + '<span class="src">' + e[0] + '</span></div>'; }
   function others(w, n, key) { var seen = {}, out = []; seen[key(w)] = 1;
     var pool = shuffle(W.filter(function (x) { return x !== w && x.p === w.p; })).concat(shuffle(W.filter(function (x) { return x !== w && x.p !== w.p; })));
     for (var i = 0; i < pool.length && out.length < n; i++) { var k = key(pool[i]); if (!seen[k]) { seen[k] = 1; out.push(pool[i]); } } return out; }
@@ -68,7 +76,7 @@
     var ex = w.ex[Math.floor(Math.random() * Math.min(2, w.ex.length))] || w.ex[0];
     var opts = shuffle([w].concat(others(w, 3, kind === 'mean' || kind === 'guess' ? first : function (x) { return x.w; })));
     var h = top + '<div class="card-meta"><span class="kind">' + LABEL[kind] + '</span><span>' + (w.mine && !w.n ? '내 단어장' : '기출 ' + w.n + '개 지문에 나옴') + '</span></div>';
-    if (kind === 'guess') h += exHTML(w, ex) + '<p class="note">처음 보는 단어야. 문장을 읽고 뜻을 추측해 봐. 틀려도 점수에 안 들어가고, 먼저 추측해 보면 더 잘 남아.</p>';
+    if (kind === 'guess') h += exHTML(w, ex) + '<p class="note">처음 보는 단어야. 문장을 읽고 형광펜 친 단어의 뜻을 추측해 봐. 문장 속 다른 모르는 단어는 누르면 밑에 뜻이 나와. 틀려도 점수에 안 들어가.</p>';
     if (kind === 'mean') h += '<div class="word-line"><span class="word-big">' + w.w + '</span><span class="pos">' + w.p + '</span><button class="btn small quiet" data-say>발음 듣기</button></div>' + (ex ? exHTML(w, ex) : '');
     if (kind === 'word') h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m) + '</p>';
     if (kind === 'blank') h += exHTML(w, ex, true) + '<p class="note">빈칸에 들어갈 단어. 뜻: ' + esc(first(w)) + '</p>';
@@ -132,7 +140,7 @@
           if (!ok || tr2) wrong++; var td = $('tr[data-r="' + k + '"] .ko'); td.textContent = g.c[k][1]; if (!ok) td.classList.add('no'); k++; next(); }; } }
     /* ④ 정리 */
     function step4() {
-      main.innerHTML = head(3) + '<div class="passage" data-src="' + esc(g.src) + '" data-s="' + esc(g.s) + '">' + g.c.map(function (c) { return taps(c[0]); }).join(' <span class="slash">/</span> ') + '<span class="src">' + g.src + '</span></div><p class="help" style="margin:-8px 0 12px">모르는 단어는 눌러서 내 단어장에 넣어.</p>' +
+      main.innerHTML = head(3) + '<div class="passage" data-src="' + esc(g.src) + '" data-s="' + esc(g.s) + '" data-k="' + skey(g.s) + '">' + g.c.map(function (c) { return taps(c[0], skey(g.s)); }).join(' <span class="slash">/</span> ') + '<span class="src">' + g.src + '</span></div><p class="help" style="margin:-8px 0 12px">모르는 단어를 누르면 밑에 뜻이 나오고 내 단어장에 들어가.</p>' +
         '<div class="explain"><h3>해석</h3><p>' + esc(g.ko) + '</p></div><div class="explain"><h3>' + esc(g.tag) + '</h3><p>' + esc(g.tip) + '</p></div>' +
         '<div class="row" style="margin-top:16px"><button class="btn primary grow" data-next>다음</button></div>';
       window.scrollTo(0, 0);
@@ -192,25 +200,27 @@
       var p = gumunOne(i, top); bindStop(); if (await p === null) break; SV.gmNext = i + 1; save(); }
     gumunList(); }
 
-  /* ── 예문 속 모르는 단어 체크 → 내 단어장. 아래 칸에 뜻 (DESIGN.md: 떠 있는 상자 대신 아래 괘선 칸) ── */
+  /* ── 예문 속 모르는 단어 체크 → 그 문장에서만 밑줄 + 밑에 작은 뜻, 그리고 내 단어장 ──
+     뜻이 없는 단어만 아래 칸을 띄워 사전 링크를 준다 (뜻이 있으면 밑에 바로 보이니까 칸은 안 띄움) */
   var bar = $('#wbar');
   function hideBar() { bar.hidden = true; document.body.classList.remove('has-bar'); }
-  function showBar(l, surface) { var m = meaningOf(l), on = !!SV.mine[l];
-    bar.innerHTML = '<div class="wbar-in"><div class="wbar-word"><span class="w-en">' + esc(l) + '</span>' + (surface && surface.toLowerCase() !== l ? '<span class="help">' + esc(surface) + '의 원형</span>' : '') + '</div>' +
-      '<div class="wbar-mean">' + (m ? esc(m) : '<span class="help">뜻이 아직 없어. 사전에서 보고 내 단어장에서 적을 수 있어.</span>') + '</div>' +
-      '<div class="row"><span class="help wbar-state">' + (on ? '내 단어장에 넣었어 (' + mineList().length + '개)' : '내 단어장에서 뺐어') + '</span>' +
-      '<a class="btn small" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=' + encodeURIComponent(l) + '">사전에서 보기</a>' +
-      '<button class="btn small" data-tg>' + (on ? '빼기' : '다시 넣기') + '</button><button class="btn small quiet" data-x>닫기</button></div></div>';
-    bar.hidden = false; document.body.classList.add('has-bar');
-    $('[data-tg]', bar).onclick = function () { toggle(l, null); }; $('[data-x]', bar).onclick = hideBar; }
-  function toggle(l, el) { var surface = el ? el.textContent : l;
-    if (SV.mine[l]) delete SV.mine[l];
-    else { var ps = el && el.closest('.passage'), sent = '';
-      if (ps) { sent = ps.dataset.s || Array.prototype.map.call(ps.childNodes, function (n) { return n.classList && n.classList.contains('src') ? '' : n.textContent; }).join('').replace(/\s*\/\s*/g, ' ').trim(); }
-      SV.mine[l] = { t: Date.now(), s: sent, src: ps ? ps.dataset.src : '', f: [surface.toLowerCase()] }; }
-    save(); document.querySelectorAll('.wd[data-l="' + l.replace(/"/g, '') + '"]').forEach(function (x) { x.classList.toggle('chk', !!SV.mine[l]); });
-    showBar(l, surface); }
-  document.addEventListener('click', function (e) { var el = e.target.closest('.wd'); if (!el) return; toggle(el.dataset.l, el); });
+  function showBar(l) {
+    bar.innerHTML = '<div class="wbar-in"><div class="wbar-word"><span class="w-en">' + esc(l) + '</span><span class="help">뜻이 아직 없어. 사전에서 보고 내 단어장에서 적으면 다음부터 밑에 나와.</span></div>' +
+      '<div class="row" style="margin-top:8px"><a class="btn small" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=' + encodeURIComponent(l) + '">사전에서 보기</a><button class="btn small quiet" data-x>닫기</button></div></div>';
+    bar.hidden = false; document.body.classList.add('has-bar'); $('[data-x]', bar).onclick = hideBar; }
+  function checkedAnywhere(l) { for (var k in SV.chk) if (SV.chk[k][l]) return true; return false; }
+  function toggle(el) { var l = el.dataset.l, surface = el.dataset.t || l, ps = el.closest('.passage'); if (!ps || !ps.dataset.k) return;
+    var key = ps.dataset.k, set = SV.chk[key] || (SV.chk[key] = {}), on = !set[l];
+    if (on) { set[l] = 1;
+      if (!SV.mine[l]) SV.mine[l] = { t: Date.now(), s: ps.dataset.s || '', src: ps.dataset.src || '', f: [surface.toLowerCase()] };
+      else if ((SV.mine[l].f || []).indexOf(surface.toLowerCase()) < 0) (SV.mine[l].f = SV.mine[l].f || []).push(surface.toLowerCase()); }
+    else { delete set[l]; if (!Object.keys(set).length) delete SV.chk[key];
+      var x = SV.mine[l]; if (x && !x.m && !x.manual && !checkedAnywhere(l)) delete SV.mine[l]; }
+    save();
+    /* 같은 문장이 화면에 두 번 있을 수 있어서(문제 칸, 풀이 칸) 그 문장의 그 단어만 다시 그림 */
+    document.querySelectorAll('.passage[data-k="' + key + '"] .wd[data-l="' + l.replace(/"/g, '') + '"]').forEach(function (x) { x.outerHTML = wdHTML(x.dataset.t || l, l, on); });
+    if (on && !meaningOf(l)) showBar(l); else hideBar(); }
+  document.addEventListener('click', function (e) { var el = e.target.closest('.wd'); if (!el) return; toggle(el); });
 
   /* ── 단어장 ── */
   function stateOf(w) { var c = SRS.card(wid(w)); if (!c) return '새 단어'; if (c.s >= 21) return '단단함'; return c.due <= today() ? '복습할 때' : (c.due - today()) + '일 뒤 복습'; }
@@ -239,8 +249,8 @@
       '<div class="row" style="margin-top:16px"><button class="btn" data-b>단어장으로</button>' + (x ? '<button class="btn quiet" data-rm>내 단어장에서 빼기</button>' : '<button class="btn quiet" data-add>내 단어장에 넣기</button>') + '</div>';
     $('[data-say]').onclick = function () { speak(w.w); }; $('[data-b]').onclick = function () { list(tab); };
     var sv = $('[data-sv]'); if (sv) sv.onclick = function () { var v = $('#mm').value.trim(); if (!SV.mine[w.w]) SV.mine[w.w] = { t: Date.now(), s: '', src: '', f: [w.w] }; SV.mine[w.w].m = v; save(); detail(w.w, tab); };
-    var rm = $('[data-rm]'); if (rm) rm.onclick = function () { delete SV.mine[w.w]; save(); detail(w.w, tab); };
-    var ad = $('[data-add]'); if (ad) ad.onclick = function () { SV.mine[w.w] = { t: Date.now(), s: '', src: '', f: [w.w] }; save(); detail(w.w, tab); };
+    var rm = $('[data-rm]'); if (rm) rm.onclick = function () { delete SV.mine[w.w]; for (var k in SV.chk) { delete SV.chk[k][w.w]; if (!Object.keys(SV.chk[k]).length) delete SV.chk[k]; } save(); detail(w.w, tab); };
+    var ad = $('[data-add]'); if (ad) ad.onclick = function () { SV.mine[w.w] = { t: Date.now(), s: '', src: '', f: [w.w], manual: 1 }; save(); detail(w.w, tab); };
     window.scrollTo(0, 0); }
 
   /* ── 영어 처음 화면 ── */

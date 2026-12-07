@@ -7,7 +7,7 @@
   --paper: #ffffff; --fill: #f2f4f7; --line: #d5dbe2; --line-2: #7d8794;
   --pen: #1d3a6e; --pen-ink: #ffffff;   /* 주색: 남색 볼펜. 화면에서 가장 중요한 단추 하나와 선택된 것 */
   --red: #c62f28;                       /* 빨간 펜: 채점 표시와 틀림만 */
-  --mark: #fff2a8;                      /* 형광펜: 지문 속 그 단어만 */
+  --mark: #fff2a8; --mark-ink: #16191f; /* 형광펜: 지문 속 공부할 그 단어만 */
   --r1: 4px;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --serif: "Times New Roman", "Noto Serif", "Nimbus Roman", Georgia, serif;
@@ -19,14 +19,14 @@
   :root:not([data-theme="light"]) {
     --ink: #e6e8ec; --ink-2: #b4bac4; --ink-3: #8c94a0;
     --paper: #121418; --fill: #1c1f25; --line: #2e333b; --line-2: #6b7380;
-    --pen: #8fb0ea; --pen-ink: #121418; --red: #f07068; --mark: #4a4316;
+    --pen: #8fb0ea; --pen-ink: #121418; --red: #f07068; --mark: #e2cd62; --mark-ink: #16191f;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ink: #e6e8ec; --ink-2: #b4bac4; --ink-3: #8c94a0;
   --paper: #121418; --fill: #1c1f25; --line: #2e333b; --line-2: #6b7380;
-  --pen: #8fb0ea; --pen-ink: #121418; --red: #f07068; --mark: #4a4316;
+  --pen: #8fb0ea; --pen-ink: #121418; --red: #f07068; --mark: #e2cd62; --mark-ink: #16191f;
   color-scheme: dark;
 }
 
@@ -88,7 +88,7 @@ table.sheet tr.go:active td { background: var(--fill); }
 .q { display: flex; gap: 8px; font-weight: 600; line-height: 1.6; margin-bottom: 16px; }
 .q .no { font-weight: 700; min-width: 2.2em; }
 .passage { font-family: var(--serif); font-size: var(--tx); line-height: 1.75; font-weight: 400; padding: 16px 20px; border: 1px solid var(--line-2); margin-bottom: 16px; }
-.passage mark, mark { background: var(--mark); color: inherit; padding: 0 2px; }
+.passage mark, mark { background: var(--mark); color: var(--mark-ink); padding: 0 2px; } /* 어두운 화면에서도 진짜 형광펜처럼 밝게 */
 .src { display: block; margin-top: 8px; font-family: var(--font); font-size: var(--t5); color: var(--ink-3); }
 
 /* 선택지: ①~⑤ + 글, 테두리 있는 줄 */
