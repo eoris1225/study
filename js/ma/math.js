@@ -47,7 +47,7 @@
   var pen = null;
   function route() {
     var h = decodeURIComponent(location.hash.slice(1)), m;
-    if (pen) { pen.detach(); pen = null; } stopClock(); cur = null; main.onclick = null; window.scrollTo(0, 0);
+    if (pen) { pen.detach(); pen = null; } stopClock(); xstop(); cur = null; main.onclick = null; window.scrollTo(0, 0);
     if ((m = h.match(/^u\/([A-I])$/))) return unitView(m[1]);
     if ((m = h.match(/^r\/([A-I])\/(\d+)$/)) && RUNS[m[1]][+m[2]]) return runView(RUNS[m[1]][+m[2]]);
     if ((m = h.match(/^go\/([A-I])\/(\d+)(?:\/([A-I]\d{3}))?$/)) && RUNS[m[1]][+m[2]]) return startRun(RUNS[m[1]][+m[2]], m[3]);
@@ -55,6 +55,7 @@
     if (h === 'review' || h === 'mix' || h === 'wrong-go') return startList(h);
     if (h === 'wrong') return wrongView();
     if (h === 'done' && S) return summary();
+    if ((m = h.match(/^x\/([^/]+)(?:\/(.+))?$/)) && XS[m[1]]) return examRoute(m[1], m[2] || '');
     home();
   }
   addEventListener('hashchange', route);
@@ -82,6 +83,13 @@
     html += hardToggle();
 
     var mix = mixPool().length, wr = wrongList();
+    var xk = Object.keys(XS);
+    if (xk.length) html += '<h2 class="sec">실전</h2><p class="small" style="margin-bottom:12px">평가원 시험지 한 세트를 시간 재고 처음부터 끝까지. 점수와 문항별 시간이 표로 남아.</p>' +
+      '<table class="sheet runs"><thead><tr><th>시험</th><th class="num">최근</th><th class="num">최고</th></tr></thead><tbody>' + xk.map(function (k) {
+        var r = xrecs(k), st = xs(k);
+        return '<tr class="go" data-href="#x/' + k + '"><td class="nm"><a href="#x/' + k + '">' + esc(XS[k].title) + '</a> <span class="help">' + XS[k].q.length + '문항 ' + XS[k].min + '분' + (st.on ? ', 푸는 중' : '') + '</span></td>' +
+          '<td class="num">' + (r.length ? r[r.length - 1].score + '점' : '') + '</td><td class="num">' + (r.length ? Math.max.apply(null, r.map(function (x) { return x.score; })) + '점' : '') + '</td></tr>';
+      }).join('') + '</tbody></table>';
     html += '<h2 class="sec">섞어 풀기</h2><p class="small" style="margin-bottom:12px">풀던 소주제들에서 안 푼 문제를 섞어서 10개. 무슨 단원인지 안 알려 줘서 시험처럼 풀이법을 스스로 골라야 해 (섞어 푼 쪽이 1주 뒤 점수가 높았다: docs/LEARNING.md 4번).</p>' +
       (mix >= 3 ? '<a class="btn" href="#mix">섞어서 ' + Math.min(10, mix) + '문제</a>' : '<p class="help">소주제를 두 개 이상 풀면 열려.</p>');
     html += '<h2 class="sec">오답노트</h2>' + (wr.length ? '<p class="small" style="margin-bottom:12px">아직 못 고친 문제 ' + wr.length + '개' + (wr.filter(function (id) { return lastWrong(id)[3] === 's'; }).length ? ', 그중 확실했는데 틀린 것 ' + wr.filter(function (id) { return lastWrong(id)[3] === 's'; }).length + '개' : '') + '.</p><a class="btn" href="#wrong">오답노트 보기</a>' : '<p class="help">틀린 문제가 생기면 여기 모여. 확실했는데 틀린 것이 맨 위.</p>');
@@ -189,17 +197,14 @@
     main.innerHTML = '<div class="sess-top"><span class="count">' + (S.list.length > 1 ? esc(S.title) + ' ' + (S.i + 1) + ' / ' + S.list.length : esc(S.title || '문제 ' + id)) + '</span>' +
       '<span class="clock" id="clock" aria-label="걸린 시간"></span><a class="btn small quiet" href="' + backHref() + '">그만하기</a></div>' +
       (mixed ? '' : '<p class="meta">' + esc(UNITS[p.id[0]][1]) + ' › ' + esc(p.tp) + '</p>') +
-      '<div class="pwrap"><div class="paper" id="paper"><img class="qimg" id="qimg" src="img/ma/q/' + id + '.png" width="' + p.w + '" height="' + p.h + '" alt="' + id + ' 문제 (' + esc(p.src) + ')" draggable="false"><div class="work" id="work">풀이</div></div></div>' +
-      '<div class="tools"><button class="btn small" data-a="undo">되돌리기</button><button class="btn small" data-a="clear">필기 지우기</button><button class="btn small" data-a="big">' + (ST.big ? '작게 보기' : '크게 보기') + '</button>' +
-      '<span class="help">S펜으로 쓰고 손가락으로 넘겨. 펜 옆 단추를 누른 채 그으면 지워져.</span></div>' +
+      paperHTML('img/ma/q/' + id + '.png', p.w, p.h, id + ' 문제 (' + p.src + ')') +
       (p.mc ? '<div class="ans5" role="group" aria-label="답 고르기">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="opt" data-n="' + n + '" aria-label="' + n + '번"><span class="n">' + NUM[n] + '</span></button>'; }).join('') + '</div>'
         : '<label class="help" for="ans" style="display:block">단답형: 답을 숫자로 적어</label><div class="short"><input id="ans" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="답"></div>') +
       '<div class="grade-row" id="grade"><button class="btn" data-c="s" disabled>확실해, 채점</button><button class="btn" data-c="u" disabled>애매해, 채점</button></div>' +
       '<div class="row" id="giveup"><button class="btn small quiet" data-c="x">모르겠어, 해설 보기</button>' +
       (S.i < S.list.length - 1 ? '<button class="btn small quiet" data-a="skip">넘어가기</button>' : '') + '</div>' +
       '<div id="after"></div>';
-    pen = Pen.attach($('#paper'), 'ma:' + id, { scale: function () { return K; }, change: grow });
-    layout(); startClock();
+    mountPaper('ma:' + id); startClock();
     var inp = $('#ans');
     if (inp) inp.oninput = function () { setReady(inp.value.trim() !== '' && !isNaN(num(inp.value))); };
     main.onclick = onClick;
@@ -212,7 +217,7 @@
   function layout() {
     var wrap = $('.pwrap'); if (!wrap || !cur) return;
     var cw = wrap.clientWidth, full = ST.big ? (cw >= 700 ? cw - 2 : Math.round(cw * 1.6)) : Math.min(cw - 2, 560);
-    K = full / 1080;
+    K = full / 1080; if (!ST.big) K = Math.min(K, (cw - 2) / cur.w);   /* 시험지 그림(1140~1173px)도 화면 안에 */
     var img = $('#qimg'), iw = Math.round(cur.w * K), ih = Math.round(cur.h * K);
     img.style.width = iw + 'px'; img.style.height = ih + 'px';
     $('#paper').style.width = Math.max(cw, iw + 2) + 'px';
@@ -229,13 +234,23 @@
     if (b.dataset.n && !done) { sel = +b.dataset.n; main.querySelectorAll('.ans5 .opt').forEach(function (o) { o.classList.toggle('sel', o === b); }); setReady(true); return; }
     if (b.dataset.c && !done) return grade(b.dataset.c);
     var a = b.dataset.a;
-    if (a === 'undo') pen && pen.undo();
-    else if (a === 'clear') { if (pen && pen.count() && confirm('이 문제의 필기를 모두 지울까?')) pen.clear(); }
-    else if (a === 'big') { ST.big = ST.big ? 0 : 1; save(); b.textContent = ST.big ? '작게 보기' : '크게 보기'; layout(); }
-    else if (a === 'skip') go(1);
+    if (toolAct(a, b)) return;
+    if (a === 'skip') go(1);
     else if (a === 'next') go(1);
     else if (a === 'again') route();
   }
+  function toolAct(a, b) {
+    if (a === 'undo') { if (pen) pen.undo(); return true; }
+    if (a === 'clear') { if (pen && pen.count() && confirm('이 문제의 필기를 모두 지울까?')) pen.clear(); return true; }
+    if (a === 'big') { ST.big = ST.big ? 0 : 1; save(); b.textContent = ST.big ? '작게 보기' : '크게 보기'; layout(); return true; }
+    return false;
+  }
+  function paperHTML(src, w, h, alt) {
+    return '<div class="pwrap"><div class="paper" id="paper"><img class="qimg" id="qimg" src="' + src + '" width="' + w + '" height="' + h + '" alt="' + esc(alt) + '" draggable="false"><div class="work" id="work">풀이</div></div></div>' +
+      '<div class="tools"><button class="btn small" data-a="undo">되돌리기</button><button class="btn small" data-a="clear">필기 지우기</button><button class="btn small" data-a="big">' + (ST.big ? '작게 보기' : '크게 보기') + '</button>' +
+      '<span class="help">S펜으로 쓰고 손가락으로 넘겨. 펜 옆 단추를 누른 채 그으면 지워져.</span></div>';
+  }
+  function mountPaper(key) { pen = Pen.attach($('#paper'), key, { scale: function () { return K; }, change: grow }); layout(); }
   function go(d) {
     var i = S.i + d;
     location.hash = i < S.list.length ? '#p/' + S.list[i] : '#done';
@@ -292,6 +307,153 @@
         '</tbody></table>' : '') +
       '<div class="row" style="margin-top:16px">' + (S.k === 'run' ? '<a class="btn" href="#r/' + S.u + '/' + S.n + '">소주제 문제 목록</a>' : '') + '<a class="btn quiet" href="#">수학 첫 화면</a></div>';
     rowLinks();
+  }
+
+  /* ── 실전: 평가원 시험지 한 세트를 시간 재고 처음부터 끝까지 (docs/LEARNING.md '한 과목의 모양' 5) ──
+     ST.x[key] = { on: 1 푸는 중, used: 쓴 초, qt: { 번호: 그 문항에 쓴 초 }, ans: { 번호: 답 }, chk: { 번호: 1 다시 볼 문제 } }
+     ST.xr[key] = [{ at, used, score, ans, chk, qt }] 지난 기록. 이동훈 기출에 같은 문제가 있으면 그 기록과 복습에도 넣는다 */
+  var XS = window.MEXAMS || {}, SRC = {};
+  BANK.forEach(function (p) { SRC[p.src] = p.id; });
+  function xs(key) { var x = ST.x || (ST.x = {}); return x[key] || (x[key] = { on: 0, used: 0, qt: {}, ans: {}, chk: {} }); }
+  function xrecs(key) { var r = ST.xr || (ST.xr = {}); return r[key] || (r[key] = []); }
+  function xbank(key, n) { var b = XS[key].bsrc; return b ? SRC[b + ' ' + n + '번'] || null : null; }
+  function xleft(key) { return XS[key].min * 60 - xs(key).used; }
+  function xright(q, a) { return a != null && a !== '' && (q.mc ? String(a) === q.a : num(a) === num(q.a)); }
+  function xscore(key, ans) { var s = 0; XS[key].q.forEach(function (q) { if (xright(q, ans[q.n])) s += q.pts; }); return s; }
+  function xsub(u) { for (var i = 0; i < SUBJ.length; i++) if (SUBJ[i][1].indexOf(u) >= 0) return SUBJ[i][0]; return ''; }
+  function ximg(key, n) { return 'img/kice/' + key + '/' + ('0' + n).slice(-2) + '.png'; }
+  var XCREDIT = '문제: 한국교육과정평가원';
+
+  /* 시험 시계: 화면을 보고 있을 때만 흐름. 문항마다 쓴 시간도 */
+  var xt = 0, xlast = 0, xkey = null, xn = 0, xcount = 0;
+  function xstart(key, n) { xstop(); xkey = key; xn = n || 0; xlast = Date.now(); xt = setInterval(xtick, 1000); xtick(); }
+  function xtick() {
+    var st = xs(xkey), now = Date.now(), d = Math.min(5, (now - xlast) / 1000); xlast = now;
+    if (!document.hidden && st.on) { st.used += d; if (xn) st.qt[xn] = (st.qt[xn] || 0) + d; }
+    var left = xleft(xkey), c = $('#xclock');
+    if (c) { c.textContent = left > 0 ? '남은 시간 ' + mmss(left) : '시간 끝 +' + mmss(-left); c.classList.toggle('no-ink', left <= 0); }
+    if (++xcount % 5 === 0) save();
+    if (left <= 0 && st.on && !st.over) { st.over = 1; save(); location.hash = '#x/' + xkey + '/sheet'; }
+  }
+  function xstop() { if (xt) { clearInterval(xt); xt = 0; save(); } }
+
+  function examRoute(key, sub) {
+    var st = xs(key), m;
+    if ((m = sub.match(/^r\/(\d+)$/))) return xReview(key, +m[1]);
+    if (sub === 'result') return xResult(key);
+    if (!st.on) return xIntro(key);
+    if (sub === 'sheet') return xSheet(key);
+    if (/^\d+$/.test(sub)) return xQuestion(key, +sub);
+    return xIntro(key);
+  }
+  function xFirstOpen(key) { var st = xs(key), q = XS[key].q; for (var i = 0; i < q.length; i++) if (st.ans[q[i].n] == null) return q[i].n; return 'sheet'; }
+
+  function xIntro(key) {
+    var X = XS[key], st = xs(key), recs = xrecs(key), html = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">' + esc(X.title) + '</h2>';
+    if (st.on) html += lead(X.q.length + '문항 중 <b>' + Object.keys(st.ans).length + '</b>문항 답함<br><span class="small">남은 시간 ' + mmss(Math.max(0, xleft(key))) + '</span>', '#x/' + key + '/' + xFirstOpen(key), '이어서 풀기');
+    else html += '<div class="lead"><p class="what">' + X.q.length + '문항, ' + X.min + '분<br><span class="small">실제 시험처럼 처음부터 끝까지. 시간은 이 화면을 보고 있을 때만 흘러서 나갔다 와도 이어져.</span></p><button class="btn primary" data-xgo>' + (recs.length ? '새로 풀기' : '시작') + '</button></div>';
+    html += '<p class="small" style="margin:12px 0">답은 고르는 즉시 저장돼. 헷갈리는 문제는 [다시 볼 문제로 표시]를 눌러 두면 답안지에서 한눈에 보여. 다 풀면 답안지에서 [제출하고 채점].</p>';
+    if (recs.length) html += '<h2 class="sec">지난 기록</h2><table class="sheet runs"><thead><tr><th>날짜</th><th class="num">점수</th><th class="num">걸린 시간</th><th class="num hide-s">틀린 문항</th></tr></thead><tbody>' +
+      recs.slice().reverse().map(function (r, i) { var d = new Date(r.at), wn = X.q.filter(function (q) { return !xright(q, r.ans[q.n]); }).length;
+        return '<tr' + (i ? '' : ' class="go" data-href="#x/' + key + '/result"') + '><td>' + (d.getMonth() + 1) + '/' + d.getDate() + (i ? '' : ' <a href="#x/' + key + '/result">결과표</a>') + '</td><td class="num"><b>' + r.score + '</b>점</td><td class="num">' + dur(r.used) + '</td><td class="num hide-s">' + wn + '개</td></tr>'; }).join('') + '</tbody></table>';
+    html += '<hr class="rule"><p class="help">' + XCREDIT + ' (' + esc(X.title) + '). 해설: 같은 문제가 이동훈 기출에 있으면 그 해설.</p>';
+    main.innerHTML = html; rowLinks();
+    main.onclick = function (e) {
+      if (!e.target.closest('[data-xgo]')) return;
+      if (recs.length && !confirm('새로 풀면 지난번 필기는 지워져. 점수 기록은 남아. 시작할까?')) return;
+      X.q.forEach(function (q) { try { localStorage.removeItem('pen:x:' + key + ':' + q.n); } catch (er) { } });
+      ST.x[key] = { on: 1, used: 0, qt: {}, ans: {}, chk: {} }; save();
+      location.hash = '#x/' + key + '/1';
+    };
+  }
+
+  function ans5(sel, attr) { return '<div class="ans5" role="group" aria-label="답 고르기">' + [1, 2, 3, 4, 5].map(function (k) { return '<button class="opt' + (String(k) === String(sel) ? ' sel' : '') + '" data-n="' + k + '"' + (attr || '') + ' aria-label="' + k + '번"><span class="n">' + NUM[k] + '</span></button>'; }).join('') + '</div>'; }
+
+  function xQuestion(key, n) {
+    var X = XS[key], st = xs(key), q = X.q[n - 1]; if (!q) { location.replace('#x/' + key + '/sheet'); return; }
+    cur = { w: q.w, h: q.h }; workH = 0;
+    main.innerHTML = '<div class="sess-top"><span class="count">실전 ' + n + ' / ' + X.q.length + '</span><span class="clock" id="xclock"></span><a class="btn small quiet" href="#x/' + key + '/sheet">답안지</a></div>' +
+      paperHTML(ximg(key, n), q.w, q.h, n + '번 문제') +
+      (q.mc ? ans5(st.ans[n]) : '<label class="help" for="ans" style="display:block">단답형: 답을 숫자로 적어</label><div class="short"><input id="ans" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="답" value="' + esc(st.ans[n] == null ? '' : st.ans[n]) + '"></div>') +
+      '<div class="row" style="margin-bottom:12px"><button class="btn small" data-xchk aria-pressed="' + !!st.chk[n] + '">' + (st.chk[n] ? '다시 볼 문제: 표시함' : '다시 볼 문제로 표시') + '</button></div>' +
+      '<div class="row">' + (n > 1 ? '<a class="btn" href="#x/' + key + '/' + (n - 1) + '">이전 문제</a>' : '') +
+      (n < X.q.length ? '<a class="btn primary grow" href="#x/' + key + '/' + (n + 1) + '">다음 문제</a>' : '<a class="btn primary grow" href="#x/' + key + '/sheet">답안지 보고 제출</a>') + '</div>' +
+      '<p class="help" style="margin-top:16px">' + XCREDIT + '</p>';
+    mountPaper('x:' + key + ':' + n); xstart(key, n);
+    var inp = $('#ans');
+    if (inp) inp.oninput = function () { var v = inp.value.trim(); if (v === '') delete st.ans[n]; else st.ans[n] = v; save(); };
+    main.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (toolAct(b.dataset.a, b)) return;
+      if (b.dataset.n) { var v = b.dataset.n; if (st.ans[n] === v) delete st.ans[n]; else st.ans[n] = v; save();
+        main.querySelectorAll('.ans5 .opt').forEach(function (o) { o.classList.toggle('sel', o.dataset.n === st.ans[n]); }); return; }
+      if (b.hasAttribute('data-xchk')) { if (st.chk[n]) delete st.chk[n]; else st.chk[n] = 1; save();
+        b.setAttribute('aria-pressed', !!st.chk[n]); b.textContent = st.chk[n] ? '다시 볼 문제: 표시함' : '다시 볼 문제로 표시'; }
+    };
+  }
+
+  function xSheet(key) {
+    var X = XS[key], st = xs(key), got = Object.keys(st.ans).length, chk = Object.keys(st.chk).length;
+    main.innerHTML = '<div class="sess-top"><span class="count">실전 답안지</span><span class="clock" id="xclock"></span><a class="btn small quiet" href="#x/' + key + '">나가기</a></div>' +
+      (xleft(key) <= 0 ? '<p class="verdict no">' + X.min + '분이 끝났어. 지금까지 쓴 답으로 채점해.</p>' : '') +
+      '<div class="lead"><p class="what">' + X.q.length + '문항 중 <b>' + got + '</b>문항 답함' + (chk ? '<br><span class="small">다시 볼 문제 ' + chk + '개</span>' : '') + '</p><button class="btn primary" data-xsubmit>제출하고 채점</button></div>' +
+      '<div class="omr">' + X.q.map(function (q) { var a = st.ans[q.n];
+        return '<a href="#x/' + key + '/' + q.n + '" class="' + (st.chk[q.n] ? 'chk' : '') + '"><b>' + q.n + '</b>' + (a == null ? '<span class="help">안 씀</span>' : '<span>' + (q.mc ? NUM[+a] : esc(a)) + '</span>') + (st.chk[q.n] ? '<span class="help">다시</span>' : '') + '</a>'; }).join('') + '</div>' +
+      '<p class="help">번호를 누르면 그 문제로. 굵은 테두리와 \'다시\'는 다시 볼 문제.</p>';
+    xstart(key, 0);
+    main.onclick = function (e) { if (e.target.closest('[data-xsubmit]')) xSubmit(key); };
+  }
+
+  function xSubmit(key) {
+    var X = XS[key], st = xs(key), miss = X.q.length - Object.keys(st.ans).length;
+    if (miss && !confirm('아직 안 쓴 문항이 ' + miss + '개야. 이대로 채점할까?')) return;
+    xstop();
+    var rec = { at: Date.now(), used: Math.round(st.used), ans: st.ans, chk: st.chk, qt: st.qt, score: xscore(key, st.ans) }, today = day(rec.at);
+    xrecs(key).push(rec);
+    X.q.forEach(function (q) {    /* 이동훈 기출에 같은 문제가 있으면 그 문제 기록과 복습에도 */
+      var id = xbank(key, q.n); if (!id) return;
+      var a = st.ans[q.n], ok = xright(q, a), log = ST.log[id] = ST.log[id] || [], again = log.some(function (x) { return day(x[0]) === today; });
+      log.push([rec.at, a == null ? '' : String(a), ok ? 1 : 0, a == null ? 'x' : st.chk[q.n] ? 'u' : 's', Math.round(st.qt[q.n] || 0)]);
+      if (!again) SRS.grade('ma:' + id, !ok ? 'again' : st.chk[q.n] ? 'hard' : 'good', 'ma');
+    });
+    ST.x[key] = { on: 0, used: 0, qt: {}, ans: {}, chk: {} }; save();
+    location.hash = '#x/' + key + '/result';
+  }
+
+  function xResult(key) {
+    var X = XS[key], recs = xrecs(key), r = recs[recs.length - 1]; if (!r) return xIntro(key);
+    var sub = {}, wrong = [];
+    X.q.forEach(function (q) { var k = xsub(q.u) || '기타', o = sub[k] || (sub[k] = [0, 0]), ok = xright(q, r.ans[q.n]); o[1] += q.pts; if (ok) o[0] += q.pts; else wrong.push(q.n); });
+    var best = Math.max.apply(null, recs.map(function (x) { return x.score; }));
+    main.innerHTML = '<p class="crumb"><a href="#">수학</a> › <a href="#x/' + key + '">' + esc(X.title) + '</a></p><h2 style="margin-bottom:16px">채점 결과</h2>' +
+      (wrong.length ? lead('<b>' + r.score + '</b>점 / 100<br><span class="small">걸린 시간 ' + dur(r.used) + ', 틀린 문항 ' + wrong.length + '개' + (recs.length > 1 ? ', 최고 ' + best + '점' : '') + '</span>', '#x/' + key + '/r/' + wrong[0], '틀린 문제 해설 보기')
+        : lead('<b>' + r.score + '</b>점 / 100<br><span class="small">걸린 시간 ' + dur(r.used) + '. 다 맞았어.</span>', '#x/' + key, '실전 첫 화면')) +
+      '<div class="lead-sub">' + Object.keys(sub).map(function (k) { return '<span>' + k + ' <b>' + sub[k][0] + '</b> / ' + sub[k][1] + '점</span>'; }).join('') + '</div>' +
+      '<table class="sheet runs" style="margin-top:16px"><thead><tr><th>번호</th><th class="hide-s">단원</th><th>내 답</th><th>정답</th><th class="num">결과</th><th class="num hide-s">시간</th></tr></thead><tbody>' +
+      X.q.map(function (q) { var a = r.ans[q.n], ok = xright(q, a);
+        return '<tr class="go" data-href="#x/' + key + '/r/' + q.n + '"><td class="nm"><a href="#x/' + key + '/r/' + q.n + '">' + q.n + '번</a> <span class="help">' + q.pts + '점</span></td><td class="hide-s">' + esc(q.u ? UNITS[q.u][1] : '') + '</td>' +
+          '<td>' + (a == null ? '<span class="help">안 씀</span>' : q.mc ? NUM[+a] : esc(a)) + (r.chk[q.n] ? ' <span class="help">다시</span>' : '') + '</td><td>' + (q.mc ? NUM[+q.a] : q.a) + '</td>' +
+          '<td class="num res' + (ok ? '' : ' no') + '">' + (ok ? '○' : '／') + '</td><td class="num hide-s">' + mmss(r.qt && r.qt[q.n] || 0) + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="help" style="margin-top:8px">번호를 누르면 그 문제와 해설. 이동훈 기출에 같은 문제가 있는 것은 수학 복습에도 들어가.</p>';
+    rowLinks();
+  }
+
+  function xReview(key, n) {
+    var X = XS[key], recs = xrecs(key), r = recs[recs.length - 1], q = X.q[n - 1]; if (!r || !q) return xIntro(key);
+    var a = r.ans[n], ok = xright(q, a), id = xbank(key, n), p = id && BY[id];
+    cur = { w: q.w, h: q.h }; workH = 0;
+    main.innerHTML = '<div class="sess-top"><span class="count">' + n + '번 해설</span><a class="btn small quiet" href="#x/' + key + '/result">결과표</a></div>' +
+      paperHTML(ximg(key, n), q.w, q.h, n + '번 문제') +
+      (q.mc ? ans5(a, ' disabled') : '<div class="short"><input id="ans" disabled value="' + esc(a == null ? '' : a) + '" placeholder="안 씀"></div>') +
+      '<p class="verdict' + (ok ? '' : ' no') + '">' + (ok ? '맞음' : a == null ? '안 씀 — 정답 ' + (q.mc ? NUM[+q.a] : q.a) : '틀림 — 정답 ' + (q.mc ? NUM[+q.a] : q.a)) + '</p>' +
+      '<div class="row" style="margin:12px 0 16px">' + (n > 1 ? '<a class="btn" href="#x/' + key + '/r/' + (n - 1) + '">이전 문항</a>' : '') + (n < X.q.length ? '<a class="btn primary grow" href="#x/' + key + '/r/' + (n + 1) + '">다음 문항</a>' : '<a class="btn primary grow" href="#x/' + key + '/result">결과표로</a>') + '</div>' +
+      '<section class="sol explain"><h3>해설</h3>' + (p && p.sw ? '<img class="solimg" src="img/ma/s/' + id + '.png" width="' + p.sw + '" height="' + p.sh + '" alt="' + n + '번 해설"><p class="src">' + CREDIT + ' (' + id + ')</p>'
+        : '<p class="small">이 문제는 이동훈 기출에 없어서 해설 그림이 없어. 정답을 보고 다시 풀어 봐.</p>') + '<p class="src">' + XCREDIT + ' (' + esc(X.title) + ' ' + n + '번)</p></section>';
+    mountPaper('x:' + key + ':' + n);
+    if (q.mc) main.querySelectorAll('.ans5 .opt').forEach(function (o) { if (o.dataset.n === String(a)) penMark(o, ok); else if (o.dataset.n === q.a) penMark(o, true); else o.classList.add('dim'); });
+    else if (a != null) penMark($('.short'), ok);
+    var si = $('.solimg'); if (si) si.style.width = Math.min(si.parentNode.clientWidth, Math.round(p.sw * (Math.min($('.pwrap').clientWidth - 2, 560) / 945))) + 'px';
+    main.onclick = function (e) { var b = e.target.closest('button'); if (b) toolAct(b.dataset.a, b); };
   }
 
   /* 걸린 시간: 화면을 보고 있는 동안만 잰다 */

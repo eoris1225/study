@@ -42,6 +42,14 @@ table.sheet .src-c { font-size: var(--t4); color: var(--ink-2); }
 .grade-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .grade-row .btn { flex: 1; min-width: 8em; }
 
+/* 실전: 답안지 (번호와 고른 답, 다시 볼 문제는 굵은 테두리 + '다시') */
+.omr { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 16px 0 8px; }
+.omr a { display: flex; gap: 8px; align-items: center; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--line-2); border-radius: var(--r1); color: var(--ink); text-decoration: none; font-weight: 600; }
+.omr a b { min-width: 1.6em; }
+.omr a .help { margin-left: auto; }
+.omr a.chk, .btn[aria-pressed="true"] { border-color: var(--pen); box-shadow: inset 0 0 0 1.5px var(--pen); }
+.omr a:active { background: var(--fill); }
+
 /* 해설 */
 .sol { margin-top: 16px; }
 .sol .solimg { display: block; height: auto; max-width: 100%; margin-top: 8px; }
