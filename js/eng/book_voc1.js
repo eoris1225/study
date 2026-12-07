@@ -17,7 +17,7 @@ window.EBOOK.voc.push(
     { m: '(~에게) 연설하다, 말을 걸다', why: '사람들 쪽으로 말을 향한다. 명사로는 "연설"(a public address).', ex: [
       { s: 'The principal addressed the students at the opening ceremony.', k: '교장 선생님이 개학식에서 학생들에게 **연설했다**.' },
       { s: 'She turned and addressed her question to the teacher.', k: '그녀는 돌아서서 선생님에게 질문을 **던졌다**.' }] },
-    { m: 'address oneself to: ~에 전념하다', why: '자기 자신을 그 일 쪽으로 똑바로 향한다.', ex: [
+    { m: '(address oneself to) ~에 전념하다', why: '자기 자신을 그 일 쪽으로 똑바로 향한다.', ex: [
       { s: 'After the break, he addressed himself to the final chapter.', k: '쉬는 시간 뒤 그는 마지막 장에 **매달렸다**.' }] }
   ],
   ch: [

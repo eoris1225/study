@@ -150,7 +150,7 @@
     var html = '<p class="help">' + tag + ' — 『괜찮아! 어휘편』 순서</p><div class="w-title"><span class="w-no">' + v.no + '.</span><span class="word-big">' + esc(v.title || v.w) + '</span></div>' +
       picHTML(v) + (v.core ? '<p class="core"><b>핵심</b> ' + md(v.core) + '</p>' : '');
     v.s.forEach(function (s, i) { html += '<h3 class="sense"><span class="sn">' + SN[i] + '</span>' + md(s.m) + '</h3>' + (s.why ? '<p class="help sw">' + md(s.why) + '</p>' : '') +
-      s.ex.map(function (x, k) { return '<div class="vex"><span class="vno">' + (k + 1) + ')</span><div class="vbody">' + Tap.box(x.src || '', x.s, null, { hl: hlOf(v, x.s, x) }) +
+      s.ex.map(function (x, k) { return '<div class="vex"><span class="vno">' + (k + 1) + ')</span><div class="vbody">' + Tap.box(x.src || '', x.s, null, { hl: hlOf(v, x.s, x), cls: 'bare' }) +
         '<details class="tr"><summary>해석 보기</summary><p class="ko">' + md(x.k) + '</p>' + (x.n ? '<p class="why">' + md(x.n) + '</p>' : '') + '</details></div></div>'; }).join(''); });
     if (v.ch && v.ch.length) html += '<h3 class="sec">도전 문장</h3><p class="help" style="margin-bottom:12px">위 뜻 가운데 어느 것인지 골라. 틀리면 내일 다시 나와.</p>' +
       v.ch.map(function (_, k) { return '<div class="item"><p class="ino">' + (k + 1) + '.</p><div class="ibody" data-v="' + k + '"></div></div>'; }).join('');
