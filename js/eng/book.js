@@ -51,7 +51,7 @@
   var ROLES = { C: ['보어', '목적어', '수식어'], O: ['목적어', '보어', '수식어'], OC: ['목적격 보어', '목적어', '수식어'], I: ['받는 대상', '목적어', '수식어'],
     M: ['수식어', '목적어', '보어'], S: ['주어', '목적어', '보어'], RS: ['진주어', '주어', '목적어'], RO: ['진목적어', '목적어', '수식어'], ES: ['가주어', '진주어', '목적어'], X: ['연결어', '주어', '수식어'] };
   function sentItem(el, it, cid, src, after) {
-    var st = Tap.parse(it.s), s = st.s, re = /[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g, m, out = '', last = 0;
+    var st = Tap.parse(it.s), s = st.s, re = /[A-Za-z0-9À-ÖØ-öø-ÿ]+(?:[’'-][A-Za-z0-9À-ÖØ-öø-ÿ]+)*/g, m, out = '', last = 0;
     while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + '<button class="tok" data-a="' + m.index + '" data-b="' + (m.index + m[0].length) + '">' + esc(m[0]) + '</button>'; last = m.index + m[0].length; }
     out += esc(s.slice(last));
     el.innerHTML = '<p class="qq">진짜 동사(이 문장 전체의 서술어)를 눌러.</p><div class="toks">' + out + '</div><div data-s2></div><div data-s3></div>';

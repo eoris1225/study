@@ -89,10 +89,10 @@
     return out; }
   /* text는 문장의 off번째 글자부터. 단어마다 누를 수 있는 칸으로 */
   function taps(text, key, off, hl) { off = off || 0;
-    var on = SV.chk[key] || {}, P = phrasesIn(key, hl), out = '', re = /[A-Za-z]+(?:[’'-][A-Za-z]+)*|[^A-Za-z]+/g, m, T = [];
+    var on = SV.chk[key] || {}, P = phrasesIn(key, hl), out = '', re = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿ]+)*|[^A-Za-zÀ-ÖØ-öø-ÿ]+/g, m, T = [];
     while ((m = re.exec(text))) T.push([m[0], off + m.index]);
     for (var i = 0; i < T.length; i++) { var t = T[i][0], a = T[i][1], b = a + t.length, hit = null;
-      if (!/^[A-Za-z]/.test(t)) { out += esc(t); continue; }
+      if (!/^[A-Za-zÀ-ÖØ-öø-ÿ]/.test(t)) { out += esc(t); continue; }
       P.some(function (x) { return x.parts.some(function (q) { if (overlap(q, [a, b])) { hit = { x: x, q: q }; return true; } return false; }); });
       if (hit) { var id = hit.x.id;
         if (on['p:' + id]) { var jj = i, end = b; while (jj + 1 < T.length && T[jj + 1][1] < hit.q[1]) { jj++; end = T[jj][1] + T[jj][0].length; }
