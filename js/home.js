@@ -47,7 +47,7 @@
   if (!MS.length) MS.push(NOWM);
   /* 남은 양 ÷ 남은 공부일. seen = 지금까지 한 것, fr = 오늘 한 것 (오늘 아침 기준으로 계산) */
   function share(total, seen, fr, endM) { var end = Math.max(monthEnd(endM), monthEnd(NOWM)), days = Math.max(1, Math.round((end - T + 1) * 6 / 7)),
-      left0 = Math.max(0, total - (seen - fr)), q = Math.min(left0, Math.ceil(left0 / days));
+      left0 = Math.max(0, total - (seen - fr)), q = left0 ? Math.min(left0, Math.max(1, Math.round(left0 / days))) : 0;   /* 반올림: 날마다 다시 나누니 밀린 만큼은 저절로 늘어난다 */
     return { fr: fr, q: q, left: Math.max(0, q - fr), rest: Math.max(0, left0 - fr) }; }
   function quota(p) { return share(p.total, SRS.count(p.id).seen, SRS.fresh(p.id), PS[p.id] || p.end); }
 
