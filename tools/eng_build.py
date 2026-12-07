@@ -1,0 +1,15 @@
+"""data/eng/gichul_words.json(기출 추출) + data/eng/meanings.txt(뜻) → js/eng/gichul.js"""
+import json, re
+W = json.load(open('data/eng/gichul_words.json', encoding='utf-8'))
+M = {}
+for ln in open('data/eng/meanings.txt', encoding='utf-8'):
+    if ln.startswith('#') or not ln.strip(): continue
+    p = ln.rstrip('\n').split('\t')
+    if len(p) >= 3 and p[1] != '-': M[p[0]] = (p[1], p[2])
+out = []
+for w in W['words']:
+    if w['w'] not in M: continue
+    pos, m = M[w['w']]
+    out.append({'w': w['w'], 'p': pos, 'm': m, 'n': w['n'], 'f': w['forms'], 'ex': w['ex']})
+open('js/eng/gichul.js', 'w', encoding='utf-8').write('/* 자동 생성: tools/eng_build.py — 수능·모평 기출 빈도순 */\nwindow.GICHUL = ' + json.dumps({'passages': W['passages'], 'words': out}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print(len(out), 'words')
