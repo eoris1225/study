@@ -138,10 +138,14 @@
     return out; }
   /* 예문 한 칸. 다시 그릴 수 있게 그리는 방법을 REN에 기억해 둔다 (누르면 같은 문장 칸을 전부 다시 그림) */
   var RN = 0, REN = {};
-  function srcRow(src, key, nosx) { var can = !nosx && SENT[key] && SENT[key][1];
-    return '<span class="src-row"><span class="src">' + esc(src) + '</span>' + (can ? '<button class="sx-btn" data-sx>' + (SV.sx ? '구조 끄기' : '구조 보기') + '</button>' : '') + '</span>'; }
-  function psg(src, s, inner, cls, nosx) { var n = ++RN, key = skey(s);
-    REN[n] = function () { return inner(key) + srcRow(src, key, nosx); };
+  /* 예문 해석 (js/eng/trans.js): 문제로 나온 문장(q)은 답이 보이니 버튼을 안 단다. 연 문장 번호는 TRON에 (다시 그려도 열린 채로) */
+  var TRON = {};
+  function trOf(key) { return window.TRANS && TRANS[key] || ''; }
+  function srcRow(src, key, nosx, n, q) { var can = !nosx && SENT[key] && SENT[key][1], tr = !nosx && !q && trOf(key);
+    return '<span class="src-row"><span class="src">' + esc(src) + '</span><span class="src-btns">' + (tr ? '<button class="sx-btn" data-tr>' + (TRON[n] ? '해석 닫기' : '해석 보기') + '</button>' : '') +
+      (can ? '<button class="sx-btn" data-sx>' + (SV.sx ? '구조 끄기' : '구조 보기') + '</button>' : '') + '</span></span>' + (tr && TRON[n] ? '<p class="tr">' + esc(tr) + '</p>' : ''); }
+  function psg(src, s, inner, cls, nosx, q) { var n = ++RN, key = skey(s);
+    REN[n] = function () { return inner(key) + srcRow(src, key, nosx, n, q); };
     return '<div class="passage' + (cls || '') + '" data-r="' + n + '" data-src="' + esc(src) + '" data-s="' + esc(s) + '" data-k="' + key + '">' + REN[n]() + '</div>'; }
   function rerender(sel) { document.querySelectorAll(sel).forEach(function (ps) { var f = REN[ps.dataset.r]; if (f) ps.innerHTML = f(); }); }
   /* 공부하는 말이 그 문장 어디에 있는지 */
@@ -151,9 +155,9 @@
       return out; }
     var forms = it.f.slice().sort(function (a, b) { return b.length - a.length; }).map(function (f) { return f.replace(/[-]/g, '\\-'); });
     var m = s.match(new RegExp('\\b(' + forms.join('|') + ')\\b', 'i')); return m ? [[m.index, m.index + m[0].length]] : []; }
-  function exHTML(it, e, blank) { var s = e[1], hl = hlOf(it, s);
+  function exHTML(it, e, blank, q) { var s = e[1], hl = hlOf(it, s);
     var bl = blank ? function () { return '<span class="blank">' + (it.t === 'p' ? '' : esc(s.charAt(hl[0][0])) + ' ') + '_ _ _</span>'; } : null;
-    return psg(e[0], s, function (key) { return sentHTML(s, key, hl, bl); }); }
+    return psg(e[0], s, function (key) { return sentHTML(s, key, hl, bl); }, '', 0, q); }
   function others(w, n, key) { var seen = {}, out = []; seen[key(w)] = 1;
     var pool = w.t === 'p'
       ? shuffle(PITEMS.filter(function (x) { return x !== w && x.w.split(' ')[0] === w.w.split(' ')[0]; })).slice(0, 2).concat(shuffle(PITEMS.filter(function (x) { return x !== w; })))   /* result in ↔ result from처럼 헷갈리는 것 먼저 */
@@ -170,13 +174,13 @@
     if (kind === 'guess' && !(ex && hlOf(w, ex[1]).length)) kind = 'mean';
     var byMean = kind === 'mean' || kind === 'guess', opts = shuffle([w].concat(others(w, 3, byMean ? first : function (x) { return x.w; })));
     var h = top + '<div class="card-meta"><span class="kind">' + (isP ? PLABEL : LABEL)[kind] + '</span><span>' + (w.mine && !w.n ? '내 단어장' : '기출 ' + w.n + '개 지문에 나옴') + '</span></div>';
-    if (kind === 'guess') h += exHTML(w, ex) + '<p class="note">' + (isP ? '처음 보는 숙어야. 형광펜 친 묶음이 무슨 뜻일지 문장으로 추측해 봐.' : '처음 보는 단어야. 문장을 읽고 형광펜 친 단어의 뜻을 추측해 봐.') + ' 문장 속 다른 모르는 단어나 숙어는 누르면 밑에 뜻이 나와. 틀려도 점수에 안 들어가.</p>';
-    if (kind === 'mean') h += '<div class="word-line"><span class="word-big' + (isP ? ' phr' : '') + '">' + esc(w.w) + '</span><span class="pos">' + w.p + '</span>' + (isP ? '' : '<button class="btn small quiet" data-say>발음 듣기</button>') + '</div>' + (ex ? exHTML(w, ex) : '');
+    if (kind === 'guess') h += exHTML(w, ex, false, 1) + '<p class="note">' + (isP ? '처음 보는 숙어야. 형광펜 친 묶음이 무슨 뜻일지 문장으로 추측해 봐.' : '처음 보는 단어야. 문장을 읽고 형광펜 친 단어의 뜻을 추측해 봐.') + ' 문장 속 다른 모르는 단어나 숙어는 누르면 밑에 뜻이 나와. 틀려도 점수에 안 들어가.</p>';
+    if (kind === 'mean') h += '<div class="word-line"><span class="word-big' + (isP ? ' phr' : '') + '">' + esc(w.w) + '</span><span class="pos">' + w.p + '</span>' + (isP ? '' : '<button class="btn small quiet" data-say>발음 듣기</button>') + '</div>' + (ex ? exHTML(w, ex, false, 1) : '');
     if (kind === 'word') h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m) + '</p>';
-    if (kind === 'blank') h += exHTML(w, ex, true) + '<p class="note">빈칸에 들어갈 ' + (isP ? '숙어' : '단어') + '. 뜻: ' + esc(first(w)) + '</p>';
+    if (kind === 'blank') h += exHTML(w, ex, true, 1) + '<p class="note">빈칸에 들어갈 ' + (isP ? '숙어' : '단어') + '. 뜻: ' + esc(first(w)) + '</p>';
     /* 철자 쓰기 (익숙해진 단어, 복습에서): 뜻과 기출 빈칸을 보고 직접 쓴다. 탭에서는 S펜으로 칸에 쓰면 기기가 글자로 바꿔 준다 */
     var spell = kind === 'spell' || kind === 'spellw', sf = spell && kind === 'spell' ? ex[1].slice(hlOf(w, ex[1])[0][0], hlOf(w, ex[1])[0][1]) : w.w;
-    if (spell) h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')) + '</p>'   /* 뜻풀이 괄호 속 영어(provide A with B)는 답이 보여서 뺌 */ + (kind === 'spell' ? exHTML(w, ex, true) : '') +
+    if (spell) h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')) + '</p>'   /* 뜻풀이 괄호 속 영어(provide A with B)는 답이 보여서 뺌 */ + (kind === 'spell' ? exHTML(w, ex, true, 1) : '') +
       '<div class="hw"><div class="hw-pad" data-hwp aria-label="펜으로 쓰는 칸"></div><div class="row hw-tools"><button type="button" class="btn small quiet" data-hwu>한 획 지우기</button>' +
       '<button type="button" class="btn small quiet" data-hwc>다 지우기</button><span class="help" data-hws>여기에 펜으로 써. 잠깐 멈추면 아래 칸에 글자로 바뀌어</span></div></div>' +
       '<form class="spell" data-sp><span class="spell-box"><input name="a" class="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어로 쓰기" placeholder="영어로 쓰기"></span>' +
@@ -197,7 +201,8 @@
       after(ok, (ok ? '맞음' : '틀림') + (ok && a !== norm(sf) ? '. 이 문장에서는 ' + esc(sf) : ''), ok ? '' : '<p class="spell-ans">' + (a ? '쓴 것 <s class="en">' + esc(v.trim()) + '</s>, ' : '') + '정답 <b class="en">' + esc(sf) + '</b></p>'); }
     function after(ok, verdict, extra) {
       var idk = $('[data-idk]'); if (idk) idk.hidden = true;
-      $('.after').innerHTML = '<p class="verdict' + (ok ? '' : ' no') + '">' + verdict + '</p>' + (extra || '') +
+      var tg = kind === 'guess' && trOf(skey(ex[1]));   /* 추측한 문장은 해석을 바로 */
+      $('.after').innerHTML = '<p class="verdict' + (ok ? '' : ' no') + '">' + verdict + '</p>' + (extra || '') + (tg ? '<p class="tr">' + esc(tg) + '</p>' : '') +
         '<div class="explain"><div class="word-line"><span class="word-big' + (isP ? ' phr' : '') + '">' + esc(w.w) + '</span><span class="pos">' + w.p + '</span>' + (isP ? '' : '<button class="btn small quiet" data-say2>발음 듣기</button>') + '</div>' +
         '<p class="meaning">' + esc(w.m) + '</p><div class="examples">' + w.ex.map(function (e) { return exHTML(w, e); }).join('') + '</div></div>' +
         '<div class="row"><button class="btn primary grow" data-next>다음 카드</button></div>';
@@ -360,6 +365,7 @@
     save(); rerender('.passage[data-k="' + key + '"]'); hideBar(); }
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-sx]')) { SV.sx = !SV.sx; save(); rerender('.passage[data-r]'); return; }
+    var tb = e.target.closest('[data-tr]'), tp = tb && tb.closest('.passage'); if (tp) { TRON[tp.dataset.r] = !TRON[tp.dataset.r]; rerender('.passage[data-r="' + tp.dataset.r + '"]'); return; }
     var el = e.target.closest('.wd'); if (!el) return; if (el.dataset.p) togglePh(el); else toggle(el); });
 
   /* ── 단어장 · 숙어 ── */

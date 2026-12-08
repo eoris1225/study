@@ -59,6 +59,9 @@ body.has-bar .page { padding-bottom: 200px; }
 /* 예문 아래 줄: 출처 + [구조 보기]. 단추는 글자처럼 작지만 누르는 칸은 44px */
 .src-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .src-row .src { margin-top: 0; }
+.src-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 12px; }
+.passage .tr, .after .tr { margin: 8px 0 0; font-family: var(--font); font-size: var(--t4); font-weight: 500; line-height: 1.6; color: var(--ink-2); }
+.after .tr { margin: 0 0 12px; }
 .sx-btn { min-height: 44px; margin: -8px -8px -14px 0; padding: 0 8px; border: 0; background: none; color: var(--ink-2); font-family: var(--font); font-size: var(--t5); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
 /* 구조 보기: 덩어리 사이 / , 덩어리 뒤 작은 성분 이름, 진짜 동사는 굵게, 앞말을 꾸미는 말은 ( ) 안에 조금 옅게. 색은 새로 안 씀 */
 .passage .sl { font-family: var(--font); font-weight: 600; color: var(--ink-3); }
