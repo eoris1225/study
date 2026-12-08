@@ -7,7 +7,18 @@
    연속 기록: 7일에 하루는 빠져도 이어진다 (docs/LEARNING.md 17번) */
 (function () {
   var KEY = 'srs_v1', DATA = { cards: {}, days: {} };
-  try { var j = JSON.parse(localStorage.getItem(KEY)); if (j && j.cards) DATA = j; if (!DATA.days) DATA.days = {}; } catch (e) { }
+  /* 바꾸기 직전에 저장된 것을 다시 읽는다: 다른 탭이나 다른 기기(동기화)가 그사이 저장한 기록을 덮어쓰지 않게 */
+  function load() { try { var j = JSON.parse(localStorage.getItem(KEY)); if (j && j.cards) { DATA = j; if (!DATA.days) DATA.days = {}; } } catch (e) { } }
+  load();
+  addEventListener('storage', function (e) { if (e.key === KEY) load(); });
+  /* 두 기록 합치기 (동기화가 씀): 카드마다 더 많이 푼 쪽(같으면 나중에 푼 쪽), 날마다 과목별 큰 수 */
+  function merge(a, b) { var A, B; try { A = JSON.parse(a); B = JSON.parse(b); } catch (e) { return b; } if (!A || !A.cards) return b; if (!B || !B.cards) return a;
+    var out = { cards: {}, days: {} }, id, d, k;
+    for (id in A.cards) out.cards[id] = A.cards[id];
+    for (id in B.cards) { var x = out.cards[id], y = B.cards[id]; if (!x || (y.reps || 0) > (x.reps || 0) || ((y.reps || 0) === (x.reps || 0) && (y.last || 0) > (x.last || 0))) out.cards[id] = y; }
+    [A.days || {}, B.days || {}].forEach(function (D) { for (d in D) { var o = out.days[d] || (out.days[d] = {}); for (k in D[d]) o[k] = Math.max(o[k] || 0, D[d][k]); } });
+    return JSON.stringify(out); }
+  (window.__cloudMerge = window.__cloudMerge || {})[KEY] = merge;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DATA)); } catch (e) { } }
   function today() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5); }
   function R(t, s) { return Math.pow(1 + t / (9 * s), -1); }
@@ -16,7 +27,7 @@
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 
   function grade(id, r, sub) {
-    var now = today(), c = DATA.cards[id];
+    load(); var now = today(), c = DATA.cards[id];
     if (!c) {
       c = DATA.cards[id] = { sub: sub || '', s: S0[r], d: D0[r], reps: 1, lapses: r === 'again' ? 1 : 0, last: now, f: now };
     } else {
@@ -49,13 +60,13 @@
     return { n: n, rest: n ? rest : null }; }
   function streak() { return chain().n; }
   /* 카드 없는 공부(강의 한 강 등)도 그날 공부한 것으로 센다 → 연속 기록에 들어감. d = +1 / -1 */
-  function tick(sub, d) { var t = today(), x = DATA.days[t] || (DATA.days[t] = {}); x[sub] = Math.max(0, (x[sub] || 0) + d);
+  function tick(sub, d) { load(); var t = today(), x = DATA.days[t] || (DATA.days[t] = {}); x[sub] = Math.max(0, (x[sub] || 0) + d);
     if (!x[sub]) delete x[sub]; if (!Object.keys(x).length) delete DATA.days[t]; save(); }
   function fresh(sub, day) { var t = day == null ? today() : day, n = 0; for (var id in DATA.cards) { var c = DATA.cards[id]; if (c.f === t && (!sub || c.sub === sub)) n++; } return n; }
   function forecast(sub, days) { var t = today(), out = []; for (var i = 0; i < days; i++) out.push(0);
     for (var id in DATA.cards) { var c = DATA.cards[id]; if (sub && c.sub !== sub) continue; var k = Math.max(0, c.due - t); if (k < days) out[k]++; } return out; }
   /* 예전 기록 옮기기: 상자 번호(라이트너) → 기억 강도 */
-  function importBox(id, sub, box, dueDay, ok, no) { if (DATA.cards[id]) return; var GAP = [0, 1, 2, 4, 7, 15, 30, 60], s = Math.max(0.4, GAP[box] || 1);
+  function importBox(id, sub, box, dueDay, ok, no) { load(); if (DATA.cards[id]) return; var GAP = [0, 1, 2, 4, 7, 15, 30, 60], s = Math.max(0.4, GAP[box] || 1);
     DATA.cards[id] = { sub: sub, s: s, d: clamp(5 + (no || 0) * 0.8 - (ok || 0) * 0.3, 1, 10), reps: (ok || 0) + (no || 0), lapses: no || 0, last: (dueDay || today()) - Math.round(s), due: dueDay || today() }; }
-  window.SRS = { grade: grade, card: card, due: due, count: count, doneToday: doneToday, streak: streak, chain: chain, fresh: fresh, tick: tick, forecast: forecast, today: today, retention: function (id) { var c = DATA.cards[id]; return c ? R(today() - c.last, c.s) : 0; }, importBox: importBox, save: save, data: function () { return DATA; } };
+  window.SRS = { grade: grade, card: card, due: due, count: count, doneToday: doneToday, streak: streak, chain: chain, fresh: fresh, tick: tick, forecast: forecast, today: today, retention: function (id) { var c = DATA.cards[id]; return c ? R(today() - c.last, c.s) : 0; }, importBox: importBox, save: save, merge: merge, reload: load, data: function () { return DATA; } };
 })();

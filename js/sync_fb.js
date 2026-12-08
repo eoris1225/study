@@ -19,8 +19,13 @@ window.__cloudFlush = flush;
 
 async function pull(soft) { if (!user || busy) return; if (soft && Date.now() - lastPull < 60000) return; lastPull = Date.now();
   try { await C.ready; const snap = await getDocs(col()); let changed = false; const seen = new Set();
-    snap.forEach(d => { const { v, t } = d.data(); const k = decodeURIComponent(d.id); seen.add(k); const lt = C.meta[k] || 0;
-      if (t > lt) { const cur = localStorage.getItem(k); if (cur !== v) { if (!lt && cur != null) C.raw('__sync_bak_' + k, cur); if (!C.raw(k, v)) return; changed = true; } C.meta[k] = t; }
+    /* 합칠 줄 아는 키(복습 기록 srs_v1 등, window.__cloudMerge)는 통째로 덮지 않고 두 기기 기록을 합친다 */
+    const M = window.__cloudMerge || {};
+    snap.forEach(d => { const { v, t } = d.data(); const k = decodeURIComponent(d.id); seen.add(k); const lt = C.meta[k] || 0, cur = localStorage.getItem(k);
+      let nv = v; if (M[k] && cur != null && v != null && cur !== v) { try { nv = M[k](cur, v); } catch (e) { nv = t > lt ? v : cur; } }
+      if (t > lt || (M[k] && nv !== cur)) {
+        if (cur !== nv) { if (!lt && cur != null && !M[k]) C.raw('__sync_bak_' + k, cur); if (!C.raw(k, nv)) return; changed = true; }
+        if (nv !== v) { C.meta[k] = Math.max(Date.now(), t + 1); C.dirty.add(k); } else C.meta[k] = t; }
       else if (lt > t) C.dirty.add(k); });
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!C.SKIP.test(k) && !seen.has(k)) { if (!C.meta[k]) C.meta[k] = Date.now(); C.dirty.add(k); } }
     C.saveMeta(); await flush();

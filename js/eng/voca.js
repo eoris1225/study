@@ -45,8 +45,14 @@
   var NUM = ['①', '②', '③', '④', '⑤'];
   function speak(t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
   function today() { return SRS.today(); }
-  function newLeft() { if (SV.newDay !== today()) { SV.newDay = today(); SV.newToday = 0; save(); } return Math.max(0, SV.newPerDay - SV.newToday); }
-  function phLeft() { if (SV.phDay !== today()) { SV.phDay = today(); SV.phToday = 0; save(); } return Math.max(0, SV.phPerDay - SV.phToday); }
+  /* 오늘 새로 배운 수 = 오늘 처음 생긴 복습 카드 수 (먼저 맞혀 보기만 하고 나간 단어는 안 셈 → 다음에 그 단어부터 다시) */
+  function madeToday(pfx) { var D = SRS.data().cards, t = today(), n = 0; for (var id in D) if (D[id].f === t && id.indexOf(pfx) === 0) n++; return n; }
+  function newLeft() { return Math.max(0, SV.newPerDay - madeToday('en:w:')); }
+  function phLeft() { return Math.max(0, SV.phPerDay - madeToday('en:p:')); }
+  /* 푼 결과는 한 장 풀 때마다 저장한다 (SV.pend). 그 단어가 세션에 더 안 나오면 바로 복습 일정에 넣고,
+     세션 도중에 나가서 남은 것은 다음에 단어장을 열 때 넣는다. 세션을 끝까지 안 풀어도 진도가 남는다 */
+  function gradeRes(id, r) { SRS.grade(id, r.every(Boolean) ? 'good' : r[r.length - 1] ? 'hard' : 'again', 'en'); }
+  (function flushPend() { var P = SV.pend; if (!P) return; for (var id in P) if (P[id] && P[id].length) gradeRes(id, P[id]); SV.pend = {}; save(); })();
   function mineList() { return Object.keys(SV.mine).sort(function (a, b) { return SV.mine[a].t - SV.mine[b].t; }); }
   function minepList() { return Object.keys(SV.minep).filter(function (id) { return PIX[id] != null; }).sort(function (a, b) { return SV.minep[a].t - SV.minep[b].t; }); }
   function fresh() { var out = [], seen = {};
@@ -240,7 +246,7 @@
 
   /* ── 공부 한 판 ── review: 복습(단어·숙어·구문 섞어서) / new: 새 단어 10개씩 / phr: 새 숙어 5개씩 */
   async function session(mode) {
-    var Q = [], res = {}, tries = {}, wrongs = [], items = {};
+    var Q = [], res = {}, tries = {}, wrongs = [], items = {}, graded = {};
     if (mode === 'review') shuffle(dueIds()).forEach(function (id) { var p = id.split(':'), o = null;
       if (p[1] === 'w') o = wordObj(p.slice(2).join(':')); else if (p[1] === 'p') o = phObj(p.slice(2).join(':'));
       if (o) Q.push({ w: o, kind: shuffle(o.ex.length ? ['mean', 'mean', 'word', 'blank'] : ['mean', 'word'])[0] });
@@ -258,11 +264,16 @@
       n++;
       if (it.gm != null) { var p = gumunOne(it.gm, top); bindStop(); if (await p === null) break; continue; }
       var pr = card(it.w, it.kind, top); bindStop(); var ok = await pr; if (ok === null) break;
-      if (it.kind === 'guess') { if (it.w.t === 'p') SV.phToday++; else SV.newToday++; save(); continue; }
+      if (it.kind === 'guess') continue;
       var key = itemId(it.w); items[key] = it.w; (res[key] = res[key] || []).push(ok);
       if (!ok) { if (wrongs.indexOf(it.w) < 0) wrongs.push(it.w); if ((tries[key] = (tries[key] || 0) + 1) <= 2) { Q.splice(Math.min(Q.length, 3), 0, { w: it.w, kind: it.kind === 'mean' ? 'word' : 'mean' }); total++; } }
+      SV.pend = SV.pend || {};
+      if (Q.some(function (x) { return x.w && itemId(x.w) === key; })) SV.pend[key] = res[key];
+      else { gradeRes(key, res[key]); graded[key] = 1; delete SV.pend[key]; }
+      save();
     }
-    for (var id in res) { var r = res[id], last = r[r.length - 1]; SRS.grade(id, r.every(Boolean) ? 'good' : last ? 'hard' : 'again', 'en'); }
+    for (var id in res) if (!graded[id]) { gradeRes(id, res[id]); if (SV.pend) delete SV.pend[id]; }
+    save();
     hideBar();
     var ids = Object.keys(res);
     summary(ids.filter(function (id) { return items[id].t !== 'p'; }).length, ids.filter(function (id) { return items[id].t === 'p'; }).length, ids.filter(function (id) { return res[id][0]; }).length, wrongs);
