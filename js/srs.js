@@ -13,10 +13,12 @@
   addEventListener('storage', function (e) { if (e.key === KEY) load(); });
   /* 두 기록 합치기 (동기화가 씀): 카드마다 더 많이 푼 쪽(같으면 나중에 푼 쪽), 날마다 과목별 큰 수 */
   function merge(a, b) { var A, B; try { A = JSON.parse(a); B = JSON.parse(b); } catch (e) { return b; } if (!A || !A.cards) return b; if (!B || !B.cards) return a;
-    var out = { cards: {}, days: {} }, id, d, k;
-    for (id in A.cards) out.cards[id] = A.cards[id];
-    for (id in B.cards) { var x = out.cards[id], y = B.cards[id]; if (!x || (y.reps || 0) > (x.reps || 0) || ((y.reps || 0) === (x.reps || 0) && (y.last || 0) > (x.last || 0))) out.cards[id] = y; }
-    [A.days || {}, B.days || {}].forEach(function (D) { for (d in D) { var o = out.days[d] || (out.days[d] = {}); for (k in D[d]) o[k] = Math.max(o[k] || 0, D[d][k]); } });
+    var out = { cards: {}, days: {} }, ids = {}, id, d, k;   /* 결과는 늘 같은 순서로 (같은 내용이면 같은 글자) */
+    for (id in A.cards) ids[id] = 1; for (id in B.cards) ids[id] = 1;
+    Object.keys(ids).sort().forEach(function (id) { var x = A.cards[id], y = B.cards[id];
+      out.cards[id] = !x ? y : !y ? x : (y.reps || 0) > (x.reps || 0) || ((y.reps || 0) === (x.reps || 0) && (y.last || 0) > (x.last || 0)) ? y : x; });
+    var days = {}; [A.days || {}, B.days || {}].forEach(function (D) { for (d in D) { var o = days[d] || (days[d] = {}); for (k in D[d]) o[k] = Math.max(o[k] || 0, D[d][k]); } });
+    for (d in days) { var o = {}; Object.keys(days[d]).sort().forEach(function (k) { o[k] = days[d][k]; }); out.days[d] = o; }
     return JSON.stringify(out); }
   (window.__cloudMerge = window.__cloudMerge || {})[KEY] = merge;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DATA)); } catch (e) { } }
