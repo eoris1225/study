@@ -39,4 +39,7 @@
   .subjects th:nth-child(4), .subjects td:nth-child(4) { display: none; }
   .head { flex-wrap: wrap; }
   .dday { text-align: left; width: 100%; }
+  .quota th, .quota td { padding-left: 4px; padding-right: 4px; }
+  .quota select { padding: 0 2px; font-size: var(--t4); }
+  .quota input[data-lpos] { width: 4.5em; }
 }

@@ -134,7 +134,7 @@
     var st = e.target.closest('[data-lset]');
     if (st) { var tk = track(st.dataset.lset), v = parseInt($('#todo [data-lpos="' + tk.id + '"]').value, 10); if (isNaN(v)) return;
       v = Math.max(0, Math.min(ltotal(tk), v)); var dd = v - tk.n, was = tk.log[T] || 0, now = Math.max(0, was + dd);
-      tk.n = v; tk.log[T] = now; if (now !== was) SRS.tick('lec', now - was); lsave(); drawToday(); return; }
+      tk.n = v; tk.log[T] = now; if ((now > 0) !== (was > 0)) SRS.tick('book', now > 0 ? 1 : -1); lsave(); drawToday(); return; }   /* 교재는 한 날 1개로 셈 (쪽 수만큼 '오늘 한 것'이 늘지 않게) */
     if (e.target.closest('[data-ladd]')) { var nm = $('#todo [data-ln]').value.trim(), c = parseInt($('#todo [data-lc]').value, 10);
       if (!nm || !(c > 0)) { $('#todo [data-ln]').focus(); return; }
       LEC.tracks.push({ id: 't' + Date.now().toString(36), name: nm, parts: [[nm, c]], u: $('#todo [data-lu]').value, end: $('#todo [data-le]').value, n: 0, log: {} }); lsave(); drawToday(); $('#todo .lec-edit').open = open; return; }
