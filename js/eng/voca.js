@@ -177,8 +177,10 @@
     /* 철자 쓰기 (익숙해진 단어, 복습에서): 뜻과 기출 빈칸을 보고 직접 쓴다. 탭에서는 S펜으로 칸에 쓰면 기기가 글자로 바꿔 준다 */
     var spell = kind === 'spell' || kind === 'spellw', sf = spell && kind === 'spell' ? ex[1].slice(hlOf(w, ex[1])[0][0], hlOf(w, ex[1])[0][1]) : w.w;
     if (spell) h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')) + '</p>'   /* 뜻풀이 괄호 속 영어(provide A with B)는 답이 보여서 뺌 */ + (kind === 'spell' ? exHTML(w, ex, true) : '') +
+      '<div class="hw"><div class="hw-pad" data-hwp aria-label="펜으로 쓰는 칸"></div><div class="row hw-tools"><button type="button" class="btn small quiet" data-hwu>한 획 지우기</button>' +
+      '<button type="button" class="btn small quiet" data-hwc>다 지우기</button><span class="help" data-hws>여기에 펜으로 써. 잠깐 멈추면 아래 칸에 글자로 바뀌어</span></div></div>' +
       '<form class="spell" data-sp><span class="spell-box"><input name="a" class="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어로 쓰기" placeholder="영어로 쓰기"></span>' +
-      '<button class="btn primary">채점</button></form><p class="help">' + (kind === 'spell' ? '빈칸에 들어갈 꼴 그대로 (첫 글자는 보여 줌). ' : '') + '탭에서는 S펜으로 칸에 바로 써도 돼.</p>';
+      '<button class="btn primary">채점</button></form><p class="help">' + (kind === 'spell' ? '빈칸에 들어갈 꼴 그대로 (첫 글자는 보여 줌). ' : '') + '키보드로 써도 돼.</p>';
     if (!spell) h += '<div class="opts">' + opts.map(function (x, i) { return '<button class="opt' + (byMean ? '' : ' en') + '" data-i="' + i + '"><span class="n">' + NUM[i] + '</span><span>' + esc(byMean ? x.m : x.w) + '</span></button>'; }).join('') + '</div>';
     h += (kind === 'guess' ? '' : '<button class="btn quiet" data-idk>모르겠어. 답 보기</button>') + '<div class="after"></div>';
     main.innerHTML = h; window.scrollTo(0, 0); hideBar();
@@ -191,6 +193,7 @@
     function norm(x) { return String(x || '').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' '); }
     function finSpell(v) { var a = norm(v), ok = !!a && [sf, w.w].concat(w.f || []).some(function (x) { return norm(x) === a; }), box = $('.spell-box');
       box.querySelector('input').disabled = true; $('.spell .btn').disabled = true; pen(box, ok);
+      if (hwp) { hwp.lock(); main.querySelectorAll('.hw-tools .btn').forEach(function (b) { b.disabled = true; }); }
       after(ok, (ok ? '맞음' : '틀림') + (ok && a !== norm(sf) ? '. 이 문장에서는 ' + esc(sf) : ''), ok ? '' : '<p class="spell-ans">' + (a ? '쓴 것 <s class="en">' + esc(v.trim()) + '</s>, ' : '') + '정답 <b class="en">' + esc(sf) + '</b></p>'); }
     function after(ok, verdict, extra) {
       var idk = $('[data-idk]'); if (idk) idk.hidden = true;
@@ -202,6 +205,13 @@
       var nx = $('[data-next]'); nx.focus({ preventScroll: true }); nx.onclick = function () { res(ok); }; }
     if (!spell) $('.opts').onclick = function (e) { var b = e.target.closest('.opt'); if (!b || b.disabled) return; b.classList.add('sel'); fin(+b.dataset.i); };
     var idk = $('[data-idk]'); if (idk) idk.onclick = function () { if (spell) finSpell(''); else fin(-1); };
+    /* 펜 칸 (js/eng/hw.js): 쓰고 멈추면 인식한 글자가 입력 칸에 들어간다. 채점은 입력 칸 글자로 */
+    var hwp = null, hws = $('[data-hws]');
+    if (spell && window.HW && $('[data-hwp]')) {
+      hwp = HW.pad($('[data-hwp]'), { onText: function (c) { $('[data-sp]').elements.a.value = c[0] || ''; if (c[0]) hws.textContent = '다르게 읽었으면 다시 쓰거나 칸에서 고쳐'; },
+        onBusy: function (b) { if (b) hws.textContent = '알아보는 중'; }, onError: function () { hws.textContent = '글씨 인식 서버에 연결이 안 돼. 키보드로 써 줘'; } });
+      $('[data-hwu]').onclick = function () { hwp.undo(); }; $('[data-hwc]').onclick = function () { hwp.clear(); };
+    }
     var sp = $('[data-sp]'); if (sp) { sp.onsubmit = function (e) { e.preventDefault(); var v = sp.elements.a.value; if (!v.trim()) { sp.elements.a.focus(); return; } finSpell(v); };
       if (matchMedia('(pointer: fine)').matches) sp.elements.a.focus(); }
   }); }
