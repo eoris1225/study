@@ -20,6 +20,7 @@
 .lec-edit > .row { margin: 8px 0 12px; }
 .lec-edit input[data-ln] { flex: 1; min-width: 10em; }
 .lec-edit input[data-lc] { width: 6em; }
+.quota input[data-lpos] { width: 5.5em; min-height: 44px; padding: 0 8px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); }
 .lec-item { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
 .sec { margin-bottom: 12px; }
 .subjects td:first-child { font-weight: 700; white-space: nowrap; width: 5em; }
