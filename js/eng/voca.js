@@ -161,12 +161,12 @@
     for (var i = 0; i < pool.length && out.length < n; i++) { var k = key(pool[i]); if (!seen[k]) { seen[k] = 1; out.push(pool[i]); } } return out; }
 
   /* ── 카드 하나 ── kind: guess(새 말 추측, 점수 없음) / mean(말→뜻) / word(뜻→말) / blank(기출 빈칸) */
-  var LABEL = { guess: '새 단어. 문맥으로 추측', mean: '뜻 고르기', word: '단어 고르기', blank: '기출 빈칸' };
+  var LABEL = { guess: '새 단어. 문맥으로 추측', mean: '뜻 고르기', word: '단어 고르기', blank: '기출 빈칸', spell: '철자 쓰기' };
   var PLABEL = { guess: '새 숙어. 문맥으로 추측', mean: '숙어 뜻 고르기', word: '숙어 고르기', blank: '기출 빈칸 (숙어)' };
   var curAbort = null, SESS = 0;
   function card(w, kind, top) { return new Promise(function (res) { curAbort = function () { res(null); };
     var isP = w.t === 'p', ex = w.ex[Math.floor(Math.random() * Math.min(2, w.ex.length))] || w.ex[0];
-    if (kind === 'blank' && !(ex && hlOf(w, ex[1]).length)) kind = 'word';
+    if ((kind === 'blank' || kind === 'spell') && !(ex && hlOf(w, ex[1]).length)) kind = kind === 'spell' && !isP ? 'spellw' : 'word';
     if (kind === 'guess' && !(ex && hlOf(w, ex[1]).length)) kind = 'mean';
     var byMean = kind === 'mean' || kind === 'guess', opts = shuffle([w].concat(others(w, 3, byMean ? first : function (x) { return x.w; })));
     var h = top + '<div class="card-meta"><span class="kind">' + (isP ? PLABEL : LABEL)[kind] + '</span><span>' + (w.mine && !w.n ? '내 단어장' : '기출 ' + w.n + '개 지문에 나옴') + '</span></div>';
@@ -174,22 +174,36 @@
     if (kind === 'mean') h += '<div class="word-line"><span class="word-big' + (isP ? ' phr' : '') + '">' + esc(w.w) + '</span><span class="pos">' + w.p + '</span>' + (isP ? '' : '<button class="btn small quiet" data-say>발음 듣기</button>') + '</div>' + (ex ? exHTML(w, ex) : '');
     if (kind === 'word') h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m) + '</p>';
     if (kind === 'blank') h += exHTML(w, ex, true) + '<p class="note">빈칸에 들어갈 ' + (isP ? '숙어' : '단어') + '. 뜻: ' + esc(first(w)) + '</p>';
-    h += '<div class="opts">' + opts.map(function (x, i) { return '<button class="opt' + (byMean ? '' : ' en') + '" data-i="' + i + '"><span class="n">' + NUM[i] + '</span><span>' + esc(byMean ? x.m : x.w) + '</span></button>'; }).join('') + '</div>' +
-      (kind === 'guess' ? '' : '<button class="btn quiet" data-idk>모르겠어. 답 보기</button>') + '<div class="after"></div>';
+    /* 철자 쓰기 (익숙해진 단어, 복습에서): 뜻과 기출 빈칸을 보고 직접 쓴다. 탭에서는 S펜으로 칸에 쓰면 기기가 글자로 바꿔 준다 */
+    var spell = kind === 'spell' || kind === 'spellw', sf = spell && kind === 'spell' ? ex[1].slice(hlOf(w, ex[1])[0][0], hlOf(w, ex[1])[0][1]) : w.w;
+    if (spell) h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m) + '</p>' + (kind === 'spell' ? exHTML(w, ex, true) : '') +
+      '<form class="spell" data-sp><span class="spell-box"><input name="a" class="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어로 쓰기" placeholder="영어로 쓰기"></span>' +
+      '<button class="btn primary">채점</button></form><p class="help">' + (kind === 'spell' ? '빈칸에 들어갈 꼴 그대로 (첫 글자는 보여 줌). ' : '') + '탭에서는 S펜으로 칸에 바로 써도 돼.</p>';
+    if (!spell) h += '<div class="opts">' + opts.map(function (x, i) { return '<button class="opt' + (byMean ? '' : ' en') + '" data-i="' + i + '"><span class="n">' + NUM[i] + '</span><span>' + esc(byMean ? x.m : x.w) + '</span></button>'; }).join('') + '</div>';
+    h += (kind === 'guess' ? '' : '<button class="btn quiet" data-idk>모르겠어. 답 보기</button>') + '<div class="after"></div>';
     main.innerHTML = h; window.scrollTo(0, 0); hideBar();
     if (SV.say && kind === 'mean' && !isP) speak(w.w);
     var sb = $('[data-say]'); if (sb) sb.onclick = function () { speak(w.w); };
     function fin(i) { var ok = i >= 0 && opts[i] === w;
       main.querySelectorAll('.opt').forEach(function (b, k) { b.disabled = true; if (opts[k] === w) pen(b, true); else if (k === i) pen(b, false); else b.classList.add('dim'); });
+      after(ok, kind === 'guess' ? (ok ? '추측 맞음' : '추측 틀림. 괜찮아, 이제 외우면 돼') : ok ? '맞음' : '틀림. 정답 ' + NUM[opts.indexOf(w)]); }
+    /* 철자 채점: 대소문자·앞뒤 빈칸·곧은/굽은 따옴표는 안 따진다. 문장 속 꼴, 기본형, 그 단어의 다른 꼴(f)은 맞음 */
+    function norm(x) { return String(x || '').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' '); }
+    function finSpell(v) { var a = norm(v), ok = !!a && [sf, w.w].concat(w.f || []).some(function (x) { return norm(x) === a; }), box = $('.spell-box');
+      box.querySelector('input').disabled = true; $('.spell .btn').disabled = true; pen(box, ok);
+      after(ok, (ok ? '맞음' : '틀림') + (ok && a !== norm(sf) ? '. 이 문장에서는 ' + esc(sf) : ''), ok ? '' : '<p class="spell-ans">' + (a ? '쓴 것 <s class="en">' + esc(v.trim()) + '</s>, ' : '') + '정답 <b class="en">' + esc(sf) + '</b></p>'); }
+    function after(ok, verdict, extra) {
       var idk = $('[data-idk]'); if (idk) idk.hidden = true;
-      $('.after').innerHTML = '<p class="verdict' + (ok ? '' : ' no') + '">' + (kind === 'guess' ? (ok ? '추측 맞음' : '추측 틀림. 괜찮아, 이제 외우면 돼') : ok ? '맞음' : '틀림. 정답 ' + NUM[opts.indexOf(w)]) + '</p>' +
+      $('.after').innerHTML = '<p class="verdict' + (ok ? '' : ' no') + '">' + verdict + '</p>' + (extra || '') +
         '<div class="explain"><div class="word-line"><span class="word-big' + (isP ? ' phr' : '') + '">' + esc(w.w) + '</span><span class="pos">' + w.p + '</span>' + (isP ? '' : '<button class="btn small quiet" data-say2>발음 듣기</button>') + '</div>' +
         '<p class="meaning">' + esc(w.m) + '</p><div class="examples">' + w.ex.map(function (e) { return exHTML(w, e); }).join('') + '</div></div>' +
         '<div class="row"><button class="btn primary grow" data-next>다음 카드</button></div>';
       var s2 = $('[data-say2]'); if (s2) s2.onclick = function () { speak(w.w); };
       var nx = $('[data-next]'); nx.focus({ preventScroll: true }); nx.onclick = function () { res(ok); }; }
-    $('.opts').onclick = function (e) { var b = e.target.closest('.opt'); if (!b || b.disabled) return; b.classList.add('sel'); fin(+b.dataset.i); };
-    var idk = $('[data-idk]'); if (idk) idk.onclick = function () { fin(-1); };
+    if (!spell) $('.opts').onclick = function (e) { var b = e.target.closest('.opt'); if (!b || b.disabled) return; b.classList.add('sel'); fin(+b.dataset.i); };
+    var idk = $('[data-idk]'); if (idk) idk.onclick = function () { if (spell) finSpell(''); else fin(-1); };
+    var sp = $('[data-sp]'); if (sp) { sp.onsubmit = function (e) { e.preventDefault(); var v = sp.elements.a.value; if (!v.trim()) { sp.elements.a.focus(); return; } finSpell(v); };
+      if (matchMedia('(pointer: fine)').matches) sp.elements.a.focus(); }
   }); }
 
   /* ── 구문 한 문장: ① 진짜 동사 ② 끊어 읽기 ③ 덩어리 해석 ④ 정리 ── */
@@ -250,7 +264,8 @@
     var Q = [], res = {}, tries = {}, wrongs = [], items = {}, graded = {}, my = ++SESS;
     if (mode === 'review') shuffle(dueIds()).forEach(function (id) { var p = id.split(':'), o = null;
       if (p[1] === 'w') o = wordObj(p.slice(2).join(':')); else if (p[1] === 'p') o = phObj(p.slice(2).join(':'));
-      if (o) Q.push({ w: o, kind: shuffle(o.ex.length ? ['mean', 'mean', 'word', 'blank'] : ['mean', 'word'])[0] });
+      var c = SRS.card(id);   /* 익숙해진 단어(기억 강도 4일 이상)는 절반쯤 철자 쓰기 */
+      if (o) Q.push({ w: o, kind: shuffle(o.t !== 'p' && c && c.s >= 4 ? ['spell', 'spell', 'mean', o.ex.length ? 'blank' : 'word'] : o.ex.length ? ['mean', 'mean', 'word', 'blank'] : ['mean', 'word'])[0] });
       else if (p[1] === 'g' && GM[+p[2]]) Q.push({ gm: +p[2] }); });
     function chunks(list, size) { for (var i = 0; i < list.length; i += size) { var ch = list.slice(i, i + size);
       ch.forEach(function (w) { if (!(SV.gs && SV.gs[itemId(w)])) Q.push({ w: w, kind: 'guess' }); });   /* 추측은 한 번만: 하다 나갔다 와도 다시 안 함 */
@@ -267,7 +282,7 @@
       var pr = card(it.w, it.kind, top); bindStop(); var ok = await pr; if (ok === null) break;
       if (it.kind === 'guess') { (SV.gs = SV.gs || {})[itemId(it.w)] = today(); save(); continue; }
       var key = itemId(it.w); items[key] = it.w; (res[key] = res[key] || []).push(ok);
-      if (!ok) { if (wrongs.indexOf(it.w) < 0) wrongs.push(it.w); if ((tries[key] = (tries[key] || 0) + 1) <= 2) { Q.splice(Math.min(Q.length, 3), 0, { w: it.w, kind: it.kind === 'mean' ? 'word' : 'mean' }); total++; } }
+      if (!ok) { if (wrongs.indexOf(it.w) < 0) wrongs.push(it.w); if ((tries[key] = (tries[key] || 0) + 1) <= 2) { Q.splice(Math.min(Q.length, 3), 0, { w: it.w, kind: it.kind === 'spell' ? 'spell' : it.kind === 'mean' ? 'word' : 'mean' }); total++; } }
       SV.pend = SV.pend || {};
       if (Q.some(function (x) { return x.w && itemId(x.w) === key; })) SV.pend[key] = res[key];
       else { gradeRes(key, res[key]); graded[key] = 1; delete SV.pend[key]; }

@@ -66,3 +66,13 @@ body.has-bar .page { padding-bottom: 200px; }
 .passage .vb { font-weight: 700; }
 .passage .md { color: var(--ink-2); }
 .passage .pa { font-family: var(--font); color: var(--ink-3); }
+
+/* 철자 쓰기: 칸 하나. 탭에서는 S펜으로 칸에 쓰면 기기가 글자로 바꾼다. 채점 표시는 칸 오른쪽 */
+.spell { display: flex; gap: 8px; align-items: stretch; margin: 16px 0 8px; }
+.spell-box { position: relative; flex: 1; }
+.spell input { width: 100%; min-height: 64px; padding: 0 56px 0 16px; border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); font-family: var(--serif); font-size: var(--tx); }
+.spell input:disabled { color: var(--ink); opacity: 1; }
+.spell .btn { min-height: 64px; }
+.spell-box .mk { position: absolute; right: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; }
+.spell-ans { margin-bottom: 12px; }
+.spell-ans .en { font-family: var(--serif); font-size: var(--tx); }
