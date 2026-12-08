@@ -176,7 +176,7 @@
     if (kind === 'blank') h += exHTML(w, ex, true) + '<p class="note">빈칸에 들어갈 ' + (isP ? '숙어' : '단어') + '. 뜻: ' + esc(first(w)) + '</p>';
     /* 철자 쓰기 (익숙해진 단어, 복습에서): 뜻과 기출 빈칸을 보고 직접 쓴다. 탭에서는 S펜으로 칸에 쓰면 기기가 글자로 바꿔 준다 */
     var spell = kind === 'spell' || kind === 'spellw', sf = spell && kind === 'spell' ? ex[1].slice(hlOf(w, ex[1])[0][0], hlOf(w, ex[1])[0][1]) : w.w;
-    if (spell) h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m) + '</p>' + (kind === 'spell' ? exHTML(w, ex, true) : '') +
+    if (spell) h += '<p class="meaning"><span class="pos">' + w.p + '</span>' + esc(w.m.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')) + '</p>'   /* 뜻풀이 괄호 속 영어(provide A with B)는 답이 보여서 뺌 */ + (kind === 'spell' ? exHTML(w, ex, true) : '') +
       '<form class="spell" data-sp><span class="spell-box"><input name="a" class="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어로 쓰기" placeholder="영어로 쓰기"></span>' +
       '<button class="btn primary">채점</button></form><p class="help">' + (kind === 'spell' ? '빈칸에 들어갈 꼴 그대로 (첫 글자는 보여 줌). ' : '') + '탭에서는 S펜으로 칸에 바로 써도 돼.</p>';
     if (!spell) h += '<div class="opts">' + opts.map(function (x, i) { return '<button class="opt' + (byMean ? '' : ' en') + '" data-i="' + i + '"><span class="n">' + NUM[i] + '</span><span>' + esc(byMean ? x.m : x.w) + '</span></button>'; }).join('') + '</div>';
