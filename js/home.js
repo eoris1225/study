@@ -33,7 +33,8 @@
   /* 오늘 몫 (docs/LEARNING.md 17번): 끝낼 달까지 남은 양 ÷ 남은 공부일 (7일에 하루는 쉬는 날로 뺌).
      오늘 아침 기준이라 하는 동안 줄지 않고, 오늘 더 하면 내일 몫이 준다.
      총량: 영어 = 기출 단어 + 숙어 299 (js/eng/phrase.js) + 구문, 개념서 = 문법 문제 258 + 어휘 도전 문장 147 (js/eng/book_*.js),
-     수학 = 이동훈 기출 중 비킬러(○ ~ ○○○) 888 (js/ma/bank.js). 준킬러·킬러와 N제는 켜야 나오는 것이라 몫에 안 넣는다 */
+     수학 = 이동훈 기출 중 비킬러(○ ~ ○○○) 888 (js/ma/bank.js). 준킬러·킬러와 N제는 켜야 나오는 것이라 몫에 안 넣는다.
+     수학은 시발점 들은 데까지만 열리니 (js/ma/gate.js) 몫도 열린 문제 수를 넘지 않는다 */
   var PLAN = [
     { id: 'en', name: '영어 기출 단어·숙어', short: '영어 단어', total: (C.en.words || 0) + 299 + (C.en.gumun || 0), end: '2027-05', why: '6월 모의평가 전', href: 'voca.html#new', unit: '개' },
     { id: 'eb', name: '영어 개념서', short: '영어 개념서', total: 405, end: '2027-01', why: '겨울방학 안에', href: 'ebook.html', unit: '문제' },
@@ -49,7 +50,14 @@
   function share(total, seen, fr, endM) { var end = Math.max(monthEnd(endM), monthEnd(NOWM)), days = Math.max(1, Math.round((end - T + 1) * 6 / 7)),
       left0 = Math.max(0, total - (seen - fr)), q = left0 ? Math.min(left0, Math.max(1, Math.round(left0 / days))) : 0;   /* 반올림: 날마다 다시 나누니 밀린 만큼은 저절로 늘어난다 */
     return { fr: fr, q: q, left: Math.max(0, q - fr), rest: Math.max(0, left0 - fr) }; }
-  function quota(p) { return share(p.total, SRS.count(p.id).seen, SRS.fresh(p.id), PS[p.id] || p.end); }
+  function quota(p) { var q = share(p.total, SRS.count(p.id).seen, SRS.fresh(p.id), PS[p.id] || p.end), a = p.id === 'ma' ? maOpen() : null;
+    if (a !== null && q.q > q.fr + a) { q.q = Math.max(q.fr, q.fr + a); q.left = Math.max(0, q.q - q.fr); q.lock = 1; }   /* 강의를 안 들어서 열린 문제가 모자라면 몫도 그만큼만 */
+    return q; }
+  /* 수학 기출은 시발점 들은 데까지만 (js/ma/gate.js). 열린 비킬러 중 아직 안 푼 수. 진도를 안 따르면 null */
+  function maOpen() { var MG = window.MGATE, n = MG && MG.done(), all = 0; try { all = (JSON.parse(localStorage.getItem('ma_v1')) || {}).all; } catch (e) { }
+    if (!MG || n === null || all) return null;
+    return MG.easy().filter(function (id) { return MG.gate(id) <= n && !SRS.card('ma:' + id); }).length; }
+  function maNew(n) { var MG = window.MGATE; return MG ? MG.easy().filter(function (id) { return MG.gate(id) === n; }).length : 0; }   /* 그 강을 들으면 새로 열리는 기출 */
 
   /* 강의 일정: 메가 앱에서 듣고 여기서 [다 들었어]. 여러 권(대수 → 미적분Ⅰ → 확통)은 한 줄로 이어서 듣는다.
      저장: localStorage 'lec_v1' = { tracks: [{ id, name, parts: [[권 이름, 강 수]], end 끝낼 달, n 들은 강 수, log: {날짜: 강 수} }] } */
@@ -101,12 +109,13 @@
           (t.n ? '<button class="btn small quiet" data-lec="' + t.id + '" data-d="-1">하나 취소</button>' : '');
         else btns = '<label class="small" for="lp-' + t.id + '">어디까지 했어</label><input id="lp-' + t.id + '" data-lpos="' + t.id + '" type="number" min="0" max="' + all + '" inputmode="numeric" value="' + t.n + '">' +
           '<span class="small">/ ' + all + u + '</span><button class="btn small" data-lset="' + t.id + '">적기</button>';
-        return '<tr><td><b>' + esc(t.name) + '</b><span class="plan">' + (t.n >= all ? '다 했어' : u === '강' ? '다음 ' + nx + ', 남은 ' + q.rest + '강' : '남은 ' + q.rest + u) + '</span>' +
+        var op = t.id === 'hwj' && t.n < all ? maNew(t.n + 1) : 0;
+        return '<tr><td><b>' + esc(t.name) + '</b><span class="plan">' + (t.n >= all ? '다 했어' : u === '강' ? '다음 ' + nx + ', 남은 ' + q.rest + '강' : '남은 ' + q.rest + u) + (op ? '. 다음 강을 들으면 수학 기출 ' + op + '문제가 열려' : '') + '</span>' +
           '<span class="row lec-btns">' + btns + '</span></td>' +
           '<td class="num">' + (!q.q && !q.rest ? '' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q + u) + '</td><td>' + monthSel('data-lend="' + t.id + '"', t.end, t.name) + '</td></tr>';
       }).join('') +
       PLAN.map(function (p) { var q = Q[p.id], cur = PS[p.id] || p.end;
-        return '<tr class="go" data-href="' + p.href + '"><td><a class="go-link" href="' + p.href + '">' + p.name + '</a><span class="plan">남은 ' + q.rest.toLocaleString() + p.unit + (cur === p.end ? ', ' + p.why : '') + '</span></td>' +
+        return '<tr class="go" data-href="' + p.href + '"><td><a class="go-link" href="' + p.href + '">' + p.name + '</a><span class="plan">남은 ' + q.rest.toLocaleString() + p.unit + (cur === p.end ? ', ' + p.why : '') + (q.lock ? '. 시발점 들은 데까지만 나와서 오늘은 ' + q.q + p.unit : '') + '</span></td>' +
           '<td class="num">' + (!q.q && !q.rest ? '<b>다 했어</b>' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q) + '</td>' +
           '<td>' + monthSel('data-plan="' + p.id + '"', cur, p.name) + '</td></tr>';
       }).join('') + '</tbody></table>' +

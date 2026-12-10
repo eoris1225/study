@@ -9,11 +9,14 @@ h2.sec { margin: 32px 0 12px; }
 .lead-sub b { color: var(--ink); font-size: var(--t3); }
 .units td.sub { white-space: nowrap; color: var(--ink-2); font-size: var(--t4); }
 .units td.nm, .runs td.nm { font-weight: 600; }
+.units td.nm .lock, .runs td.nm .lock { display: block; margin-top: 2px; font-weight: 500; }   /* 시발점 몇 강 듣고 열리는지 */
 table.sheet td.res { white-space: nowrap; font-weight: 700; }
 table.sheet td.res.no, .no-ink { color: var(--red); }
 table.sheet .lv { white-space: nowrap; font-size: var(--t4); }
 table.sheet .src-c { font-size: var(--t4); color: var(--ink-2); }
 .toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 12px 0; font-size: var(--t4); color: var(--ink-2); }
+.toggle.gate { flex-wrap: wrap; justify-content: space-between; margin-top: 0; }
+.toggle.gate b { color: var(--ink); }
 
 /* 풀이 화면 위 줄 */
 .sess-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }

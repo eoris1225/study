@@ -2,7 +2,9 @@
    원칙 (docs/LEARNING.md): 교재 순서로 소주제마다 쉬운 것부터(5), 답과 함께 확실/애매를 고르고(7),
    푼 문제는 간격을 두고 다시(2·3), 복습과 섞어 풀기는 단원 이름 없이 섞는다(4).
    기록: localStorage 'ma_v1' = { log: { A001: [[시각 ms, 낸 답, 맞음 1/0, 's' 확실 | 'u' 애매 | 'x' 모름, 걸린 초]] },
-                                 hard: 1이면 준킬러·킬러도, big: 1이면 크게 보기, last: { u, n } 마지막 소주제 }
+                                 hard: 1이면 준킬러·킬러도, big: 1이면 크게 보기, last: { u, n } 마지막 소주제, all: 1이면 시발점 진도 상관없이 전부 }
+   시발점 진도 (js/ma/gate.js): 첫 화면에서 [다 들었어]를 누른 강의까지만 기출이 나온다. 두 단원에 걸친 소주제는 뒤 단원 강의까지 들어야.
+     잠긴 문제는 이어서 풀기, 다음 소주제, 섞어 풀기, 오늘 몫에 안 나온다. 문제 목록에서 직접 누르면 풀 수는 있다
    필기: js/pen.js ('pen:ma:A001'). 복습 일정: js/srs.js ('ma:A001', 과목 'ma')
    N제: IMPROVE N제 S1 (js/ma/improve.js, 번호 'A1-01'). 기록·복습·오답노트는 기출과 같이 쓴다 ('ma:A1-01').
      교재 학습법대로 시간 재고 풀기 → 막히면 행동영역 → 해설은 한 조각씩 (맞으면 발상 정리부터, 틀리면 문제 정리부터) → 발상 노트.
@@ -41,12 +43,21 @@
   function topicOf(id) { var p = BY[id]; return p.im ? 'N제 ' + unitName(p) : runOf(id).t; }
 
   function last(id) { var l = ST.log[id]; return l && l.length ? l[l.length - 1] : null; }
-  function inPlay(id) { return ST.hard || BY[id].lv <= 3; }
+  var MG = window.MGATE, LN = null;   /* LN: 들은 시발점 강 수 (화면 그릴 때마다 다시 읽음). null이면 다 연다 */
+  function gated() { return !!MG && !ST.all && LN !== null; }
+  function opened(id) { return !gated() || MG.gate(id) <= LN; }
+  function lvOK(id) { return ST.hard || BY[id].lv <= 3; }
+  function inPlay(id) { return lvOK(id) && opened(id); }
+  function locked(ids) { return ids.filter(function (id) { return lvOK(id) && !opened(id); }); }
+  function lockNote(ids) { var g = Math.min.apply(null, ids.map(MG.gate)), w = MG.where(g); return '시발점 ' + MG.name(g) + (w ? ' (' + w.t + ')' : ''); }   /* 가장 먼저 열리는 강의 */
+  var RL = []; 'ABCDEFGHI'.split('').forEach(function (u) { RUNS[u].forEach(function (r) { RL.push(r); }); });
+  /* r 다음(inc면 r부터) 소주제 중 지금 풀 수 있는 문제가 있는 첫 소주제 */
+  function seekRun(r, inc) { for (var i = r ? RL.indexOf(r) + (inc ? 0 : 1) : 0; i < RL.length; i++) if (play(RL[i].ids).length) return RL[i]; return null; }
+  function firstLocked() { for (var i = 0; i < RL.length; i++) { var l = locked(RL[i].ids); if (l.length) return RL[i]; } return null; }
   function play(ids) { return ids.filter(inPlay); }
   function stat(ids) { var n = 0, ok = 0; ids.forEach(function (id) { var l = last(id); if (l) { n++; if (l[2]) ok++; } }); return { n: n, ok: ok }; }
   function pct(s) { return s.n ? Math.round(s.ok / s.n * 100) + '%' : ''; }
   function runOf(id) { var p = BY[id]; return RUNS[p.id[0]][p.r]; }
-  function nextRun(u, n) { var rs = RUNS[u]; if (n + 1 < rs.length) return rs[n + 1]; var k = 'ABCDEFGHI'.indexOf(u) + 1; return k < 9 ? RUNS['ABCDEFGHI'[k]][0] : null; }
   function firstOpenRun(u) { var rs = RUNS[u]; for (var i = 0; i < rs.length; i++) if (play(rs[i].ids).some(function (id) { return !last(id); })) return rs[i]; return rs[0]; }
   function dueIds() { return SRS.due('ma').map(function (k) { return k.slice(3); }).filter(function (id) { return BY[id]; }); }
 
@@ -59,6 +70,7 @@
   function route() {
     var h = decodeURIComponent(location.hash.slice(1)), m;
     if (pen) { pen.detach(); pen = null; } stopClock(); xstop(); cur = null; main.onclick = null; window.scrollTo(0, 0);
+    LN = MG ? MG.done() : null;
     if ((m = h.match(/^u\/([A-I])$/))) return unitView(m[1]);
     if ((m = h.match(/^r\/([A-I])\/(\d+)$/)) && RUNS[m[1]][+m[2]]) return runView(RUNS[m[1]][+m[2]]);
     if ((m = h.match(/^go\/([A-I])\/(\d+)(?:\/([A-I]\d{3}))?$/)) && RUNS[m[1]][+m[2]]) return startRun(RUNS[m[1]][+m[2]], m[3]);
@@ -80,19 +92,25 @@
     var due = dueIds().length, all = stat(Object.keys(ST.log)), html = '', lr = ST.last && RUNS[ST.last.u] && RUNS[ST.last.u][ST.last.n];
     if (due) html = lead('다시 풀 문제 <b>' + due + '</b>개<br><span class="small">전에 푼 문제를 날짜에 맞춰 섞어서 다시 (단원 이름은 안 보여 줌)</span>', '#review', '복습 ' + due + '문제 시작');
     else if (lr) {
-      var left = play(lr.ids).filter(function (id) { return !last(id); }).length, nx = left ? lr : nextRun(lr.u, lr.n);
+      var left = play(lr.ids).filter(function (id) { return !last(id); }).length, nx = left ? lr : seekRun(lr);
       html = nx ? lead((left ? '이어서: ' : '다음 소주제: ') + esc(UNITS[nx.u][1]) + ' › <b>' + esc(nx.t) + '</b><br><span class="small">' + stat(play(nx.ids)).n + ' / ' + play(nx.ids).length + '문제 풀었음</span>', '#go/' + nx.u + '/' + nx.n, left ? '이어서 풀기' : '다음 소주제 풀기')
+        : gated() && firstLocked() ? lead('강의 들은 데까지 다 풀었어.<br><span class="small">다음 기출은 ' + esc(lockNote(locked(firstLocked().ids))) + '을 들으면 열려. 그동안은 복습과 섞어 풀기.</span>', mixPool().length >= 3 ? '#mix' : 'index.html', mixPool().length >= 3 ? '섞어서 ' + Math.min(10, mixPool().length) + '문제' : '첫 화면')
         : lead('교재 끝까지 다 풀었어. 이제 복습과 섞어 풀기로 다지기.', '#mix', '섞어서 10문제');
-    } else html = lead('처음이면 대수 첫 단원부터 교재 순서대로.<br><span class="small">소주제마다 쉬운 문제부터 나와. 펜으로 풀고, 답을 고르고, 확실한지 골라.</span>', '#go/A/0', '지수함수와 로그함수 시작');
+    } else {
+      var f0 = seekRun(null, 1);
+      html = !f0 ? lead('시발점을 들으면 기출이 열려.<br><span class="small">첫 기출(' + esc(RL[0].t) + ')은 ' + esc(lockNote(locked(RL[0].ids))) + '까지 들으면 나와. 다 들은 강의는 첫 화면 오늘 몫에서 [다 들었어]를 눌러.</span>', 'index.html', '첫 화면')
+        : lead('처음이면 ' + (f0 === RL[0] ? '대수 첫 단원부터 ' : '') + '교재 순서대로.<br><span class="small">소주제마다 쉬운 문제부터 나와. 펜으로 풀고, 답을 고르고, 확실한지 골라.</span>', '#go/' + f0.u + '/' + f0.n, esc(f0.t) + ' 시작');
+    }
     html += '<div class="lead-sub"><span>오늘 푼 문제 <b>' + SRS.doneToday('ma') + '</b></span><span>지금까지 <b>' + all.n + '</b>문제</span>' +
       (all.n ? '<span>정답률 <b>' + pct(all) + '</b></span>' : '') + '<span>내일 복습 <b>' + (SRS.forecast('ma', 2)[1] || 0) + '</b></span></div>';
 
-    html += '<h2 class="sec">단원</h2><table class="sheet units"><thead><tr><th class="sub">과목</th><th>단원</th><th class="num">문제</th><th class="num">푼 것</th><th class="num">맞힘</th></tr></thead><tbody>' +
+    html += '<h2 class="sec">단원</h2>' + gateToggle() + '<table class="sheet units"><thead><tr><th class="sub">과목</th><th>단원</th><th class="num">문제</th><th class="num">푼 것</th><th class="num">맞힘</th></tr></thead><tbody>' +
       SUBJ.map(function (sj) {
         return sj[1].split('').map(function (u, k) {
-          var ids = play(BANK.filter(function (p) { return p.id[0] === u; }).map(function (p) { return p.id; })), s = stat(ids);
-          return '<tr class="go" data-href="#u/' + u + '"><td class="sub">' + (k ? '' : sj[0]) + '</td><td class="nm"><a href="#u/' + u + '">' + esc(UNITS[u][1]) + '</a></td>' +
-            '<td class="num">' + ids.length + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
+          var all = BANK.filter(function (p) { return p.id[0] === u; }).map(function (p) { return p.id; }), ids = play(all), s = stat(ids), lk = locked(all);
+          return '<tr class="go" data-href="#u/' + u + '"><td class="sub">' + (k ? '' : sj[0]) + '</td><td class="nm"><a href="#u/' + u + '">' + esc(UNITS[u][1]) + '</a>' +
+            (lk.length ? '<span class="help lock">' + (ids.length ? '나머지 ' + lk.length + '문제는 ' : '') + esc(MG.name(Math.min.apply(null, lk.map(MG.gate)))) + ' 듣고</span>' : '') + '</td>' +
+            '<td class="num">' + (ids.length || '') + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
         }).join('');
       }).join('') + '</tbody></table>';
     html += hardToggle();
@@ -112,12 +130,21 @@
         return '<tr class="go" data-href="#x/' + k + '"><td class="nm"><a href="#x/' + k + '">' + esc(XS[k].title) + '</a> <span class="help">' + XS[k].q.length + '문항 ' + XS[k].min + '분' + (st.on ? ', 푸는 중' : '') + '</span></td>' +
           '<td class="num">' + (r.length ? r[r.length - 1].score + '점' : '') + '</td><td class="num">' + (r.length ? Math.max.apply(null, r.map(function (x) { return x.score; })) + '점' : '') + '</td></tr>';
       }).join('') + '</tbody></table>';
-    html += '<h2 class="sec">섞어 풀기</h2><p class="small" style="margin-bottom:12px">풀던 소주제들에서 안 푼 문제를 섞어서 10개. 무슨 단원인지 안 알려 줘서 시험처럼 풀이법을 스스로 골라야 해 (섞어 푼 쪽이 1주 뒤 점수가 높았다: docs/LEARNING.md 4번).</p>' +
-      (mix >= 3 ? '<a class="btn" href="#mix">섞어서 ' + Math.min(10, mix) + '문제</a>' : '<p class="help">소주제를 두 개 이상 풀면 열려.</p>');
+    html += '<h2 class="sec">섞어 풀기</h2><p class="small" style="margin-bottom:12px">' + (gated() ? '강의 들은 데까지 열린 소주제들에서' : '풀던 소주제들에서') + ' 안 푼 문제를 섞어서 10개. 무슨 단원인지 안 알려 줘서 시험처럼 풀이법을 스스로 골라야 해 (섞어 푼 쪽이 1주 뒤 점수가 높았다: docs/LEARNING.md 4번).</p>' +
+      (mix >= 3 ? '<a class="btn" href="#mix">섞어서 ' + Math.min(10, mix) + '문제</a>' : '<p class="help">' + (gated() ? '열린 소주제가 두 개 이상이고 안 푼 문제가 있으면 열려.' : '소주제를 두 개 이상 풀면 열려.') + '</p>');
     html += '<h2 class="sec">오답노트</h2>' + (wr.length ? '<p class="small" style="margin-bottom:12px">아직 못 고친 문제 ' + wr.length + '개' + (wr.filter(function (id) { return lastWrong(id)[3] === 's'; }).length ? ', 그중 확실했는데 틀린 것 ' + wr.filter(function (id) { return lastWrong(id)[3] === 's'; }).length + '개' : '') + '.</p><a class="btn" href="#wrong">오답노트 보기</a>' : '<p class="help">틀린 문제가 생기면 여기 모여. 확실했는데 틀린 것이 맨 위.</p>');
     html += '<hr class="rule"><p class="help">' + CREDIT + '. 난이도 표시는 교재 그대로: ○ 교과서 예제, ○○ 연습문제, ○○○ 비킬러 상, ●●● 준킬러, ★★★ 킬러.</p>';
-    main.innerHTML = html; rowLinks(); bindHard();
+    main.innerHTML = html; rowLinks(); bindHard(); bindGate();
   }
+  /* 시발점 진도 줄: 들은 데까지만 / 전부 */
+  function gateToggle() {
+    if (!MG) return '';
+    if (LN === null) return '<p class="help" style="margin-bottom:12px">첫 화면에 시발점 일정이 없어서 기출이 전부 나와.</p>';
+    var w = LN ? MG.where(LN) : null, open = BANK.filter(function (p) { return lvOK(p.id) && MG.gate(p.id) <= LN; }).length;
+    return '<div class="toggle gate"><span>' + (ST.all ? '시발점 진도 상관없이 <b>전부</b> 나와' : '시발점 ' + (w ? '<b>' + esc(w.c) + ' ' + w.k + '강</b>까지 들었어. 기출은 들은 데까지만 나와 (' + open + '문제)' : '<b>아직 0강</b>. 기출은 강의를 들은 데까지만 나와')) + '</span>' +
+      '<button class="btn small" data-gate>' + (ST.all ? '들은 데까지만' : '진도 상관없이 전부') + '</button></div>';
+  }
+  function bindGate() { var b = $('[data-gate]'); if (b) b.onclick = function () { ST.all = ST.all ? 0 : 1; save(); route(); }; }
   function lead(what, href, label) { return '<div class="lead"><p class="what">' + what + '</p><a class="btn primary" href="' + href + '">' + label + '</a></div>'; }
   function rowLinks() { main.querySelectorAll('tr.go').forEach(function (tr) { tr.onclick = function (e) { if (!e.target.closest('a')) location.hash = tr.dataset.href; }; }); }
   function hardToggle() {
@@ -128,30 +155,32 @@
 
   /* ── 단원: 소주제 표 ── */
   function unitView(u) {
-    var rs = RUNS[u], open = firstOpenRun(u);
+    var rs = RUNS[u], open = firstOpenRun(u), allU = rs.reduce(function (a, r) { return a.concat(r.ids); }, []);
     main.innerHTML = '<p class="crumb"><a href="#">수학</a> › ' + UNITS[u][0] + '</p><h2 style="margin-bottom:16px">' + esc(UNITS[u][1]) + '</h2>' +
-      lead('소주제 ' + rs.length + '개를 교재 순서대로.<br><span class="small">다음: ' + esc(open.t) + '</span>', '#go/' + u + '/' + open.n, stat(rs.reduce(function (a, r) { return a.concat(r.ids); }, [])).n ? '이어서 풀기' : '첫 소주제부터 풀기') +
+      (!play(allU).length && locked(allU).length ? lead('이 단원은 ' + esc(lockNote(locked(allU))) + '을 들으면 열려.<br><span class="small">다 들은 강의는 첫 화면 오늘 몫에서 [다 들었어]를 눌러. 그래도 풀고 싶으면 소주제를 눌러서 문제 번호를 골라.</span>', 'index.html', '첫 화면')
+        : lead('소주제 ' + rs.length + '개를 교재 순서대로.<br><span class="small">다음: ' + esc(open.t) + '</span>', '#go/' + u + '/' + open.n, stat(allU).n ? '이어서 풀기' : '첫 소주제부터 풀기')) +
       '<table class="sheet runs" style="margin-top:16px"><thead><tr><th class="num hide-s">순서</th><th>소주제</th><th class="num">문제</th><th class="num">푼 것</th><th class="num">맞힘</th></tr></thead><tbody>' +
       rs.map(function (r) {
-        var ids = play(r.ids), s = stat(ids);
-        return '<tr class="go" data-href="#r/' + u + '/' + r.n + '"><td class="num hide-s">' + (r.n + 1) + '</td><td class="nm"><a href="#r/' + u + '/' + r.n + '">' + esc(r.t) + '</a></td>' +
+        var ids = play(r.ids), s = stat(ids), lk = locked(r.ids);
+        return '<tr class="go" data-href="#r/' + u + '/' + r.n + '"><td class="num hide-s">' + (r.n + 1) + '</td><td class="nm"><a href="#r/' + u + '/' + r.n + '">' + esc(r.t) + '</a>' +
+          (lk.length ? '<span class="help lock">' + (ids.length ? '나머지 ' + lk.length + '문제는 ' : '') + esc(MG.name(Math.min.apply(null, lk.map(MG.gate)))) + ' 듣고</span>' : '') + '</td>' +
           '<td class="num">' + ids.length + (ids.length < r.ids.length ? '<span class="help"> +' + (r.ids.length - ids.length) + '</span>' : '') + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
       }).join('') + '</tbody></table>' + hardToggle() +
-      '<p class="help">+ 숫자는 건너뛰는 준킬러·킬러 문제. 소주제를 누르면 문제 목록이 나오고, 아무 문제에서나 시작할 수 있어.</p>';
+      '<p class="help">+ 숫자는 아직 안 나오는 문제 (건너뛰는 준킬러·킬러, 아직 안 들은 강의). 소주제를 누르면 문제 목록이 나오고, 아무 문제에서나 시작할 수 있어.</p>';
     rowLinks(); bindHard();
   }
 
   /* ── 소주제: 문제 표 ── */
   function runView(r) {
-    var ids = r.ids, s = stat(play(ids)), open = play(ids).filter(function (id) { return !last(id); });
+    var ids = r.ids, s = stat(play(ids)), open = play(ids).filter(function (id) { return !last(id); }), lk = locked(ids);
     main.innerHTML = '<p class="crumb"><a href="#">수학</a> › <a href="#u/' + r.u + '">' + esc(UNITS[r.u][1]) + '</a></p><h2 style="margin-bottom:16px">' + esc(r.t) + '</h2>' +
-      lead(play(ids).length + '문제 중 <b>' + s.n + '</b>문제 풀었음' + (s.n ? ', 맞힘 ' + pct(s) : '') + '<br><span class="small">쉬운 문제부터 나와</span>',
-        '#go/' + r.u + '/' + r.n + (open.length ? '' : '/' + play(ids)[0]), open.length ? (s.n ? '안 푼 문제부터 이어서' : '첫 문제부터 풀기') : '처음부터 다시 풀기') +
+      (!play(ids).length && lk.length ? lead('이 소주제는 ' + esc(lockNote(lk)) + '을 들으면 열려.<br><span class="small">그래도 풀고 싶으면 아래에서 번호를 눌러.</span>', 'index.html', '첫 화면') : lead(play(ids).length + '문제 중 <b>' + s.n + '</b>문제 풀었음' + (s.n ? ', 맞힘 ' + pct(s) : '') + '<br><span class="small">쉬운 문제부터 나와</span>',
+        '#go/' + r.u + '/' + r.n + (open.length ? '' : '/' + play(ids)[0]), open.length ? (s.n ? '안 푼 문제부터 이어서' : '첫 문제부터 풀기') : '처음부터 다시 풀기')) +
       '<table class="sheet runs" style="margin-top:16px"><thead><tr><th>번호</th><th>난이도</th><th class="hide-s">출처</th><th class="num">결과</th></tr></thead><tbody>' +
       ids.map(function (id) {
-        var p = BY[id], l = last(id), on = inPlay(id);
+        var p = BY[id], l = last(id), on = inPlay(id), lt = lvOK(id) && !opened(id);
         return '<tr class="go" data-href="#go/' + r.u + '/' + r.n + '/' + id + '"><td class="nm"><a href="#go/' + r.u + '/' + r.n + '/' + id + '">' + id + '</a>' + (p.tp.indexOf(':') > 0 ? '<span class="help"> ' + esc(p.tp.split(':').slice(1).join(':').trim()) + '</span>' : '') + '</td>' +
-          '<td class="lv' + (on ? '' : ' help') + '">' + LV[p.lv] + (on ? '' : ' 건너뜀') + '</td><td class="src-c hide-s">' + esc(p.src) + '</td>' +
+          '<td class="lv' + (on ? '' : ' help') + '">' + LV[p.lv] + (on ? '' : lt ? ' ' + esc(MG.name(MG.gate(id))) + ' 듣고' : ' 건너뜀') + '</td><td class="src-c hide-s">' + esc(p.src) + '</td>' +
           '<td class="num res' + (l && !l[2] ? ' no' : '') + '">' + (l ? (l[2] ? '○' : '／') + ' <span class="help">' + mmss(l[4]) + '</span>' : '') + '</td></tr>';
       }).join('') + '</tbody></table><p class="help" style="margin-top:8px">○ 맞음, ／ 틀림 (마지막으로 푼 결과). 번호를 누르면 그 문제부터.</p>';
     rowLinks();
@@ -160,17 +189,20 @@
   /* ── 묶음 시작 ── */
   function startRun(r, from) {
     var ids = play(r.ids);
-    if (from && ids.indexOf(from) < 0) ids = r.ids.slice();     /* 건너뛰는 문제를 직접 눌렀으면 다 넣음 */
+    if (from && ids.indexOf(from) < 0) ids = r.ids.slice();     /* 건너뛰는(잠긴) 문제를 직접 눌렀으면 다 넣음 */
+    if (!ids.length) ids = r.ids.filter(lvOK).length ? r.ids.filter(lvOK) : r.ids.slice();
     var i = from ? ids.indexOf(from) : ids.findIndex(function (id) { return !last(id); });
     S = { k: 'run', title: r.t, u: r.u, n: r.n, list: ids, i: Math.max(0, i), res: {} }; keepS();
     ST.last = { u: r.u, n: r.n }; save();
     location.replace('#p/' + ids[S.i]);
   }
+  /* 섞어 풀기: 시발점 진도를 따를 때는 들은 강의까지 열린 소주제 전체에서, 아니면 풀던 소주제에서. 소주제가 두 개 이상이어야 */
   function mixPool() {
-    var started = {};
+    var started = {}, runs = {};
     Object.keys(ST.log).forEach(function (id) { if (BY[id] && !BY[id].im) started[id[0] + BY[id].r] = 1; });
-    if (Object.keys(started).length < 2) return [];
-    return BANK.filter(function (p) { return started[p.id[0] + p.r] && !last(p.id) && inPlay(p.id); }).map(function (p) { return p.id; });
+    var pool = BANK.filter(function (p) { return (gated() || started[p.id[0] + p.r]) && !last(p.id) && inPlay(p.id); }).map(function (p) { return p.id; });
+    pool.forEach(function (id) { runs[id[0] + BY[id].r] = 1; });
+    return Object.keys(runs).length < 2 ? [] : pool;
   }
   /* 오답노트: 마지막으로 틀린 뒤 '다른 날' 맞힌 적이 없는 문제 (해설 보고 바로 다시 맞힌 건 아직 고친 게 아님) */
   function day(ms) { var d = new Date(ms); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
@@ -186,7 +218,7 @@
   function startList(k) {
     var list = k === 'review' ? shuffle(dueIds()) : k === 'mix' ? shuffle(mixPool()).slice(0, 10) : wrongList();
     if (!list.length) {
-      main.innerHTML = '<p class="verdict" style="margin-bottom:16px">' + (k === 'review' ? '오늘 다시 풀 문제는 없어.' : k === 'mix' ? '섞을 문제가 아직 없어. 소주제를 두 개 이상 풀어 줘.' : '틀린 문제가 없어.') + '</p><a class="btn primary" href="#">수학 첫 화면</a>';
+      main.innerHTML = '<p class="verdict" style="margin-bottom:16px">' + (k === 'review' ? '오늘 다시 풀 문제는 없어.' : k === 'mix' ? (gated() ? '섞을 문제가 아직 없어. 강의를 더 듣거나 소주제를 끝까지 풀어 줘.' : '섞을 문제가 아직 없어. 소주제를 두 개 이상 풀어 줘.') : '틀린 문제가 없어.') + '</p><a class="btn primary" href="#">수학 첫 화면</a>';
       return;
     }
     S = { k: k === 'wrong-go' ? 'wrong' : k, title: k === 'review' ? '복습' : k === 'mix' ? '섞어 풀기' : '오답 다시 풀기', list: list, i: 0, res: {} }; keepS();
@@ -328,7 +360,7 @@
 
   /* 묶음 끝: 결과 표 */
   function summary() {
-    var ids = S.list.filter(function (id) { return id in S.res; }), ok = ids.filter(function (id) { return S.res[id]; }).length, nx = S.k === 'run' && !S.im ? nextRun(S.u, S.n) : null;
+    var ids = S.list.filter(function (id) { return id in S.res; }), ok = ids.filter(function (id) { return S.res[id]; }).length, nx = S.k === 'run' && !S.im && RUNS[S.u] ? seekRun(RUNS[S.u][S.n]) : null;
     main.innerHTML = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">' + esc(S.title || '풀이') + ' 끝</h2>' +
       (nx ? lead(ids.length + '문제 중 <b>' + ok + '</b>문제 맞음<br><span class="small">다음 소주제: ' + esc(nx.t) + '</span>', '#go/' + nx.u + '/' + nx.n, '다음 소주제 풀기')
         : lead(ids.length + '문제 중 <b>' + ok + '</b>문제 맞음', '#', '수학 첫 화면')) +
@@ -342,19 +374,22 @@
   /* ── N제 (IMPROVE N제 S1) ── */
   function nStat(u) { return stat(u ? IUIDS[u] : IM.bank.map(function (p) { return p.id; })); }
   function nNext(u) { var ids = IUIDS[u]; for (var i = 0; i < ids.length; i++) if (!last(ids[i])) return ids[i]; return null; }
+  function nOpen(u) { return opened(IUIDS[u][0]); }
   function nHome() {
     var lu = ST.nlast && IU[ST.nlast] ? ST.nlast : null, all = nStat(), html = '<p class="crumb"><a href="#">수학</a></p><h2 style="margin-bottom:16px">IMPROVE N제 Season 1</h2>';
     if (lu && nNext(lu)) html += lead('이어서: <b>' + esc(lu + ' ' + IU[lu].name) + '</b><br><span class="small">' + nStat(lu).n + ' / ' + IUIDS[lu].length + '문제 풀었음</span>', '#ngo/' + lu, '이어서 풀기');
     else {
-      var nu = IUN.filter(function (u) { return nNext(u); })[0];
+      var nu = IUN.filter(function (u) { return nNext(u) && nOpen(u); })[0];
       html += nu ? lead((lu ? '다음 단원: ' : '처음이면 대수 첫 단원부터.<br>') + '<b>' + esc(nu + ' ' + IU[nu].name) + '</b><br><span class="small">문제마다 시간을 재고, 막히면 해설 대신 행동영역부터 봐.</span>', '#ngo/' + nu, nu + ' ' + esc(IU[nu].name) + ' 시작')
+        : IUN.some(function (u) { return nNext(u) && !nOpen(u); }) ? lead('강의 들은 데까지 N제 단원이 없어.<br><span class="small">N제 단원은 시발점에서 그 단원을 다 들어야 열려. 표에 단원마다 적어 놨어.</span>', '#', '수학 첫 화면')
         : lead('N제를 다 풀었어. 복습과 오답노트로 다지기.', '#review', '복습 시작');
     }
     html += '<div class="lead-sub"><span>푼 문제 <b>' + all.n + '</b> / ' + IM.bank.length + '</span>' + (all.n ? '<span>정답률 <b>' + pct(all) + '</b></span>' : '') + '</div>';
     html += '<h2 class="sec">단원</h2><table class="sheet units"><thead><tr><th class="sub">과목</th><th>단원</th><th class="num">문제</th><th class="num">푼 것</th><th class="num">맞힘</th></tr></thead><tbody>' +
       IUN.map(function (u, k) {
         var s = nStat(u), first = !k || IU[IUN[k - 1]].part !== IU[u].part;
-        return '<tr class="go" data-href="#n/' + u + '"><td class="sub">' + (first ? esc(IU[u].part) : '') + '</td><td class="nm"><a href="#n/' + u + '">' + u + ' ' + esc(IU[u].name) + '</a></td>' +
+        return '<tr class="go" data-href="#n/' + u + '"><td class="sub">' + (first ? esc(IU[u].part) : '') + '</td><td class="nm"><a href="#n/' + u + '">' + u + ' ' + esc(IU[u].name) + '</a>' +
+          (nOpen(u) ? '' : '<span class="help lock">' + esc(MG.name(MG.gate(IUIDS[u][0]))) + ' 듣고</span>') + '</td>' +
           '<td class="num">' + IUIDS[u].length + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
       }).join('') + '</tbody></table>';
     var mx = nMixPool().length;
@@ -368,8 +403,9 @@
   function nUnit(u) {
     var U = IU[u], ids = IUIDS[u], s = nStat(u), nx = nNext(u);
     main.innerHTML = '<p class="crumb"><a href="#">수학</a> › <a href="#n">N제</a></p><h2 style="margin-bottom:16px">' + u + ' ' + esc(U.name) + '</h2>' +
-      lead(ids.length + '문제 중 <b>' + s.n + '</b>문제 풀었음' + (s.n ? ', 맞힘 ' + pct(s) : '') + '<br><span class="small">교재 순서 (Semi Killer → Killer → Killer+)</span>',
-        '#ngo/' + u + (nx ? '' : '/' + ids[0]), nx ? (s.n ? '안 푼 문제부터 이어서' : '첫 문제부터 풀기') : '처음부터 다시 풀기') +
+      (!nOpen(u) ? lead('이 단원은 ' + esc(lockNote([IUIDS[u][0]])) + '까지 들으면 열려.<br><span class="small">그래도 풀고 싶으면 아래에서 번호를 눌러.</span>', '#n', 'N제 단원') : '') +
+      (!nOpen(u) ? '' : lead(ids.length + '문제 중 <b>' + s.n + '</b>문제 풀었음' + (s.n ? ', 맞힘 ' + pct(s) : '') + '<br><span class="small">교재 순서 (Semi Killer → Killer → Killer+)</span>',
+        '#ngo/' + u + (nx ? '' : '/' + ids[0]), nx ? (s.n ? '안 푼 문제부터 이어서' : '첫 문제부터 풀기') : '처음부터 다시 풀기')) +
       '<h2 class="sec">행동영역</h2><p class="small" style="margin-bottom:8px">이 조건을 보면, 이렇게 한다. ★은 특히 중요.</p>' + actHTML(U) +
       '<h2 class="sec">문제</h2><table class="sheet runs"><thead><tr><th>번호</th><th>난이도</th><th class="num">결과</th></tr></thead><tbody>' +
       ids.map(function (id) {
@@ -401,7 +437,7 @@
     location.replace('#p/' + ids[S.i]);
   }
   function nMixPool() {
-    return IUN.filter(function (u) { return nStat(u).n && nNext(u); }).map(nNext);
+    return IUN.filter(function (u) { return nStat(u).n && nNext(u) && nOpen(u); }).map(nNext);
   }
   function startNMix() {
     var list = shuffle(nMixPool()).slice(0, 6);
