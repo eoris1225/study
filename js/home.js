@@ -57,6 +57,7 @@
   function maOpen() { var MG = window.MGATE, n = MG && MG.done(), all = 0; try { all = (JSON.parse(localStorage.getItem('ma_v1')) || {}).all; } catch (e) { }
     if (!MG || n === null || all) return null;
     return MG.easy().filter(function (id) { return MG.gate(id) <= n && !SRS.card('ma:' + id); }).length; }
+  function maNext() { var MG = window.MGATE, g = MG ? MG.next(MG.done() || 0) : 0; return g ? '시발점 ' + MG.name(g) : '시발점 다음 강'; }
   function maNew(n) { var MG = window.MGATE; return MG ? MG.easy().filter(function (id) { return MG.gate(id) === n; }).length : 0; }   /* 그 강을 들으면 새로 열리는 기출 */
 
   /* 강의 일정: 메가 앱에서 듣고 여기서 [다 들었어]. 여러 권(대수 → 미적분Ⅰ → 확통)은 한 줄로 이어서 듣는다.
@@ -115,8 +116,8 @@
           '<td class="num">' + (!q.q && !q.rest ? '' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q + u) + '</td><td>' + monthSel('data-lend="' + t.id + '"', t.end, t.name) + '</td></tr>';
       }).join('') +
       PLAN.map(function (p) { var q = Q[p.id], cur = PS[p.id] || p.end;
-        return '<tr class="go" data-href="' + p.href + '"><td><a class="go-link" href="' + p.href + '">' + p.name + '</a><span class="plan">남은 ' + q.rest.toLocaleString() + p.unit + (cur === p.end ? ', ' + p.why : '') + (q.lock ? '. 시발점 들은 데까지만 나와서 오늘은 ' + q.q + p.unit : '') + '</span></td>' +
-          '<td class="num">' + (!q.q && !q.rest ? '<b>다 했어</b>' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q) + '</td>' +
+        return '<tr class="go" data-href="' + p.href + '"><td><a class="go-link" href="' + p.href + '">' + p.name + '</a><span class="plan">남은 ' + q.rest.toLocaleString() + p.unit + (cur === p.end ? ', ' + p.why : '') + (q.lock ? (q.q ? '. 시발점 들은 데까지만 나와서 오늘은 ' + q.q + p.unit : '. ' + maNext() + ' 들으면 열려') : '') + '</span></td>' +
+          '<td class="num">' + (!q.q && !q.rest ? '<b>다 했어</b>' : q.lock && !q.q ? '강의 먼저' : (q.left ? '' : '<b>끝</b> ') + q.fr + ' / ' + q.q) + '</td>' +
           '<td>' + monthSel('data-plan="' + p.id + '"', cur, p.name) + '</td></tr>';
       }).join('') + '</tbody></table>' +
       '<p class="help quota-note">하루 몫은 끝낼 때까지 남은 양을 공부할 날로 나눈 것 (7일에 하루는 쉬는 날로 뺌). 강의 한 강도 공부한 날로 쳐. 연속 기록은 7일에 하루는 빠져도 안 끊겨.</p>' +

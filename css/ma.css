@@ -82,7 +82,7 @@ textarea.note:focus { border-color: var(--pen); outline: none; box-shadow: inset
 @media (max-width: 560px) {
   .lead { grid-template-columns: 1fr; }
   .lead .btn { width: 100%; }
-  .units td.sub { display: none; }
+  .units .sub { display: none; }   /* 제목 칸도 같이 (폰에서 칸이 밀리던 것) */
   .runs th.hide-s, .runs td.hide-s { display: none; }
   .ans5 .opt { min-height: 52px; }
 }

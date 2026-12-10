@@ -49,6 +49,8 @@
   function lvOK(id) { return ST.hard || BY[id].lv <= 3; }
   function inPlay(id) { return lvOK(id) && opened(id); }
   function locked(ids) { return ids.filter(function (id) { return lvOK(id) && !opened(id); }); }
+  function lockTag(ids, some) { var gs = ids.map(MG.gate), g = Math.min.apply(null, gs), one = gs.every(function (x) { return x === g; });   /* 표에 붙는 '대수 14강 듣고' */
+    return '<span class="help lock">' + (some ? '나머지 ' + ids.length + '문제는 ' : '') + esc(MG.name(g)) + (one ? ' 듣고' : '부터') + '</span>'; }
   function lockNote(ids) { var g = Math.min.apply(null, ids.map(MG.gate)), w = MG.where(g); return '시발점 ' + MG.name(g) + (w ? ' (' + w.t + ')' : ''); }   /* 가장 먼저 열리는 강의 */
   var RL = []; 'ABCDEFGHI'.split('').forEach(function (u) { RUNS[u].forEach(function (r) { RL.push(r); }); });
   /* r 다음(inc면 r부터) 소주제 중 지금 풀 수 있는 문제가 있는 첫 소주제 */
@@ -109,7 +111,7 @@
         return sj[1].split('').map(function (u, k) {
           var all = BANK.filter(function (p) { return p.id[0] === u; }).map(function (p) { return p.id; }), ids = play(all), s = stat(ids), lk = locked(all);
           return '<tr class="go" data-href="#u/' + u + '"><td class="sub">' + (k ? '' : sj[0]) + '</td><td class="nm"><a href="#u/' + u + '">' + esc(UNITS[u][1]) + '</a>' +
-            (lk.length ? '<span class="help lock">' + (ids.length ? '나머지 ' + lk.length + '문제는 ' : '') + esc(MG.name(Math.min.apply(null, lk.map(MG.gate)))) + ' 듣고</span>' : '') + '</td>' +
+            (lk.length ? lockTag(lk, ids.length) : '') + '</td>' +
             '<td class="num">' + (ids.length || '') + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
         }).join('');
       }).join('') + '</tbody></table>';
@@ -163,8 +165,8 @@
       rs.map(function (r) {
         var ids = play(r.ids), s = stat(ids), lk = locked(r.ids);
         return '<tr class="go" data-href="#r/' + u + '/' + r.n + '"><td class="num hide-s">' + (r.n + 1) + '</td><td class="nm"><a href="#r/' + u + '/' + r.n + '">' + esc(r.t) + '</a>' +
-          (lk.length ? '<span class="help lock">' + (ids.length ? '나머지 ' + lk.length + '문제는 ' : '') + esc(MG.name(Math.min.apply(null, lk.map(MG.gate)))) + ' 듣고</span>' : '') + '</td>' +
-          '<td class="num">' + ids.length + (ids.length < r.ids.length ? '<span class="help"> +' + (r.ids.length - ids.length) + '</span>' : '') + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
+          (lk.length ? lockTag(lk, ids.length) : '') + '</td>' +
+          '<td class="num">' + (ids.length || '') + (ids.length < r.ids.length ? '<span class="help"> +' + (r.ids.length - ids.length) + '</span>' : '') + '</td><td class="num">' + s.n + '</td><td class="num">' + pct(s) + '</td></tr>';
       }).join('') + '</tbody></table>' + hardToggle() +
       '<p class="help">+ 숫자는 아직 안 나오는 문제 (건너뛰는 준킬러·킬러, 아직 안 들은 강의). 소주제를 누르면 문제 목록이 나오고, 아무 문제에서나 시작할 수 있어.</p>';
     rowLinks(); bindHard();

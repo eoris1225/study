@@ -66,7 +66,9 @@ window.MGATE = (function () {
   function name(g) { var w = where(g); return w ? w.c + ' ' + w.k + '강' : ''; }
   /* 비킬러(○ ~ ○○○) 기출만: 첫 화면 오늘 몫에서 센다 */
   function easy() { return Object.keys(G).filter(function (id) { return !HD[id]; }); }
-  return { done: done, gate: gate, where: where, name: name, easy: easy, hard: function (id) { return !!HD[id]; } };
+  /* n강 뒤에 처음으로 비킬러 기출이 열리는 강 (없으면 0) */
+  function next(n) { var m = 0; for (var id in G) if (!HD[id] && G[id] > n && (!m || G[id] < m)) m = G[id]; return m; }
+  return { done: done, gate: gate, where: where, name: name, easy: easy, next: next, hard: function (id) { return !!HD[id]; } };
 })();
 `;
 fs.writeFileSync(__dirname + '/../js/ma/gate.js', out);
