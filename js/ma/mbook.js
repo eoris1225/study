@@ -16,9 +16,9 @@
   var shuffle = function (a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
   function tex(s, d) { try { return katex.renderToString(s, { displayMode: !!d, throwOnError: false }); } catch (e) { return esc(s); } }
   /* 글: $수식$, $$가운데 수식$$, **굵게** */
-  function md(t) { return String(t).split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/).map(function (x, i) {
-    if (i % 2) return x.charAt(1) === '$' ? tex(x.slice(2, -2), true) : tex(x.slice(1, -1));
-    return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }).join(''); }
+  function md(t) { var mx = [], s = esc(String(t).replace(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g, function (x) { mx.push(x); return '\u0001' + (mx.length - 1) + '\u0002'; }));
+    return s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\u0001(\d+)\u0002/g, function (_, i) { var x = mx[+i];
+      return x.charAt(1) === '$' ? tex(x.slice(2, -2), true) : tex(x.slice(1, -1)); }); }
 
   /* ── 강의 목록 (js/ma/gate.js 가 시발점 강의 제목을 갖고 있다) → 과목별 Theme ── */
   var L = window.MGATE && MGATE.list ? MGATE.list() : { C: [['대수', 0], ['미적분Ⅰ', 0], ['확률과 통계', 0]], OFF: [0, 0, 0], T: [[], [], []] };
@@ -104,7 +104,7 @@
         s += '<line class="th" x1="0" y1="' + sy(0) + '" x2="' + W + '" y2="' + sy(0) + '"/><line class="th" x1="' + sx(0) + '" y1="0" x2="' + sx(0) + '" y2="' + H + '"/>';
         s += '<text class="tx" x="' + (W - 12) + '" y="' + (sy(0) - 6) + '">x</text><text class="tx" x="' + (sx(0) + 6) + '" y="14">y</text>';
         s += '<path class="ln" d="' + P.d + '"/><line class="ds" x1="0" y1="' + sy(N) + '" x2="' + W + '" y2="' + sy(N) + '"/>';
-        s += '<text class="tx" x="' + (W - 64) + '" y="' + (sy(N) + (N > 8 ? 16 : -6)) + '">y = ' + N + '</text>';
+        s += '<text class="tx" x="6" y="' + (sy(N) + (N > 7 ? 16 : -6)) + '">y = ' + N + '</text>';
         if (N > 0) { var x = Math.log(N) / Math.LN2; s += '<line class="th" x1="' + sx(x) + '" y1="' + sy(N) + '" x2="' + sx(x) + '" y2="' + sy(0) + '" stroke-dasharray="3 4"/><circle class="fi" cx="' + sx(x) + '" cy="' + sy(N) + '" r="5"/><circle class="fi" cx="' + sx(x) + '" cy="' + sy(0) + '" r="3.5"/>'; }
         svg.innerHTML = s; $('[data-al]', el).innerHTML = md('$N = ' + N + '$');
         var out = N <= 0 ? '$2^x$는 언제나 양수라 $y = ' + N + '$와 만나지 않는다. 그래서 $\\log_2 (' + N + ')$은 없다. 진수는 양수여야 한다.'
@@ -123,6 +123,7 @@
     if (b.p) { el.outerHTML = '<p class="bp">' + md(b.p) + '</p>'; return; }
     if (b.li) { el.outerHTML = '<ul class="bl">' + b.li.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>'; return; }
     if (b.m) { el.className = 'mm'; el.innerHTML = lines(b.m); return; }
+    if (b.ml) { el.outerHTML = '<ol class="mlist">' + b.ml.map(function (x, i) { return '<li><span class="n">' + NUM[i] + '</span><span class="ml">' + tex('\\displaystyle ' + x) + '</span></li>'; }).join('') + '</ol>'; return; }
     if (b.tb) { el.outerHTML = '<div class="tbw"><table class="sheet tb"><thead><tr>' + b.tb.h.map(function (x) { return '<th>' + md(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       b.tb.r.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + md(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; return; }
     if (b.box) { el.className = 'mbox'; el.innerHTML = '<p class="mbox-t">' + md(b.box.t) + '</p>'; b.box.b.forEach(function (x) { var d = document.createElement('div'); el.appendChild(d); draw(x, d, ctx); }); return; }

@@ -9,6 +9,10 @@
 .mbox .bp, .mbox .bl { margin-bottom: 8px; }
 .mm { margin: 4px 0 12px; }
 .mm .ml { padding: 2px 0; }
+.mlist { list-style: none; margin: 4px 0 12px; padding: 0; }
+.mlist li { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; }
+.mlist .n { font-weight: 700; min-width: 1.4em; }
+.mlist .ml { flex: 1; min-width: 0; }
 .tbw { overflow-x: auto; }
 .tbw table.sheet.tb td, .tbw table.sheet.tb th { white-space: nowrap; }
 
@@ -53,7 +57,7 @@ ol.steps > li::marker { font-weight: 700; color: var(--ink-3); }
 .mfig { max-width: 420px; margin: 0; }
 .mfig .fi { fill: var(--ink); }
 .slide { display: flex; align-items: center; gap: 12px; max-width: 420px; min-height: 44px; }
-.slide span { min-width: 4.5em; }
+.slide > span { min-width: 4.5em; }
 .slide input { flex: 1; min-width: 0; height: 44px; accent-color: var(--pen); }
 .fig-out { margin-top: 4px; }
 

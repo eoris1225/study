@@ -1,5 +1,5 @@
 /* 수학 개념서 — 대수 Ⅰ. 지수함수와 로그함수, Theme 1~4 (시발점 대수 3~9강과 같은 범위). 설명과 문제는 새로 썼다.
-   블록: sec, p, li, m(가운데 수식 줄), tb, box{t,b}, fig{k,cap}, pre(먼저 해 보기), qk(잠깐 확인),
+   블록: sec, p, li, m(가운데 수식 줄), ml(번호 붙은 수식 줄 — 성질 목록), tb, box{t,b}, fig{k,cap}, pre(먼저 해 보기), qk(잠깐 확인),
    ex{q,s:[{m,ask}],end}(풀이 예제), fade{q,s,b,o,a,why}(빈 줄 채우기), cmp{q,a,b,ask}(두 풀이 비교), err{q,s,bad,why}(틀린 곳 찾기), chk(확인 문제, SRS)
    고르기의 정답은 늘 a(없으면 0번). 화면에서 섞인다. 수식은 String.raw 라 \ 를 한 번만 쓴다 */
 (function () {
@@ -23,8 +23,8 @@
       { qk: { q: R`$-27$의 세제곱근 중 실수인 것은?`, o: ['$-3$', '$3$', R`$\pm 3$`, '없다'],
         why: R`$(-3)^3 = -27$. 3은 홀수라 음수에도 실수인 세제곱근이 하나 있어: $\sqrt[3]{-27} = -3$.` } },
       { box: { t: R`성질 ($a > 0$, $b > 0$이고 $m$, $n$은 2 이상의 자연수)`, b: [
-        { m: [R`\text{①}\ \sqrt[n]{a}\,\sqrt[n]{b} = \sqrt[n]{ab}`, R`\text{②}\ \dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}`, R`\text{③}\ \left(\sqrt[n]{a}\right)^m = \sqrt[n]{a^m}`,
-          R`\text{④}\ \sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a}`, R`\text{⑤}\ \sqrt[np]{a^{mp}} = \sqrt[n]{a^m} \ (p\text{는 자연수})`].map(function (x) { return '$$' + x + '$$'; }) }] } },
+        { ml: [R`\sqrt[n]{a}\,\sqrt[n]{b} = \sqrt[n]{ab}`, R`\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}`, R`\left(\sqrt[n]{a}\right)^m = \sqrt[n]{a^m}`,
+          R`\sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a}`, R`\sqrt[np]{a^{mp}} = \sqrt[n]{a^m} \ (p\text{는 자연수})`] }] } },
       { p: R`외울 필요 없이 확인하는 법이 하나 있어: **양변을 $n$제곱해 본다.** ①이면 $\left(\sqrt[n]{a}\sqrt[n]{b}\right)^n = \left(\sqrt[n]{a}\right)^n\left(\sqrt[n]{b}\right)^n = ab$이고 $\sqrt[n]{a}\sqrt[n]{b}$는 양수니까, $ab$의 양의 $n$제곱근 $\sqrt[n]{ab}$와 같다.` },
       { p: R`조건 $a > 0$, $b > 0$이 중요해. 음수가 끼면 짝수 제곱근이 실수가 아니거나 부호가 틀어진다. 특히 $\sqrt[n]{a^n}$은 $n$이 홀수면 $a$, $n$이 짝수면 $|a|$야. 짝수 제곱근은 늘 0 이상이니까.` },
       { sec: '2. 풀이 예제' },
@@ -63,7 +63,7 @@
         { p: R`밑이 **양수**여야 한다. 왜인지는 아래 '틀린 곳 찾기'에서 직접 보자.` }] } },
       { qk: { q: R`$27^{\frac13}$의 값은?`, o: ['$3$', '$9$', '$81$', R`$\frac{1}{3}$`], why: R`$27^{\frac13} = \sqrt[3]{27} = 3$.` } },
       { box: { t: R`지수법칙 ($a > 0$, $b > 0$이고 $x$, $y$는 실수)`, b: [
-        { m: [R`\text{①}\ a^x a^y = a^{x+y}`, R`\text{②}\ a^x \div a^y = a^{x-y}`, R`\text{③}\ \left(a^x\right)^y = a^{xy}`, R`\text{④}\ (ab)^x = a^x b^x`].map(function (x) { return '$$' + x + '$$'; }) }] } },
+        { ml: [R`a^x a^y = a^{x+y}`, R`a^x \div a^y = a^{x-y}`, R`\left(a^x\right)^y = a^{xy}`, R`(ab)^x = a^x b^x`] }] } },
       { p: R`자연수 지수에서 맞던 법칙 그대로다. 그렇게 되도록 0, 음수, 유리수 지수의 뜻을 정했으니까. $2^{\sqrt2}$ 같은 무리수 지수는 $2^{1.4}$, $2^{1.41}$, $2^{1.414}$, …가 가까이 가는 값으로 정하고, 법칙은 그대로 맞는다.` },
       { sec: '2. 풀이 예제' },
       { ex: { q: R`$4^{\frac32} \times 8^{-\frac13}$의 값`,
@@ -106,7 +106,7 @@
         R`**밑 $a > 0$**: 음수 밑에는 유리수 지수를 정하지 않았다 (Theme 2).`] },
       { qk: { q: R`$\log_3 81$의 값은?`, o: ['$4$', '$27$', '$3$', R`$\frac14$`], why: R`$3^4 = 81$이니까 $\log_3 81 = 4$.` } },
       { box: { t: R`성질 ($a > 0$, $a \ne 1$, $M > 0$, $N > 0$)`, b: [
-        { m: [R`\text{①}\ \log_a 1 = 0, \quad \log_a a = 1`, R`\text{②}\ \log_a MN = \log_a M + \log_a N`, R`\text{③}\ \log_a \frac{M}{N} = \log_a M - \log_a N`, R`\text{④}\ \log_a M^k = k\log_a M \ (k\text{는 실수})`].map(function (x) { return '$$' + x + '$$'; }) }] } },
+        { ml: [R`\log_a 1 = 0, \quad \log_a a = 1`, R`\log_a MN = \log_a M + \log_a N`, R`\log_a \frac{M}{N} = \log_a M - \log_a N`, R`\log_a M^k = k\log_a M \ (k\text{는 실수})`] }] } },
       { p: R`로그는 지수니까, 이건 지수법칙을 로그 말로 옮긴 것뿐이야. $M = a^p$, $N = a^q$로 두면 $\log_a M = p$, $\log_a N = q$이고, $MN = a^{p+q}$이니 $\log_a MN = p + q$. **곱이 덧셈이 된다.**` },
       { box: { t: R`밑변환 ($c > 0$, $c \ne 1$, $b > 0$)`, b: [
         { m: [R`$$\log_a b = \frac{\log_c b}{\log_c a}$$`] },
