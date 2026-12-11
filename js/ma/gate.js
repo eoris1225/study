@@ -19,5 +19,6 @@ window.MGATE = (function () {
   function easy() { return Object.keys(G).filter(function (id) { return !HD[id]; }); }
   /* n강 뒤에 처음으로 비킬러 기출이 열리는 강 (없으면 0) */
   function next(n) { var m = 0; for (var id in G) if (!HD[id] && G[id] > n && (!m || G[id] < m)) m = G[id]; return m; }
-  return { done: done, gate: gate, where: where, name: name, easy: easy, next: next, hard: function (id) { return !!HD[id]; } };
+  return { done: done, gate: gate, where: where, name: name, easy: easy, next: next, hard: function (id) { return !!HD[id]; },
+    /* 강의 목록: 개념서 목차가 Theme 이름을 여기서 읽는다 */ list: function () { return { C: C, OFF: OFF, T: T }; } };
 })();

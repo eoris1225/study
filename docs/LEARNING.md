@@ -24,6 +24,11 @@
 | 15 | **다의어·전치사는 핵심 그림 하나에서 뜻을 넓혀 가며 배운다** | Verspoor & Lowie (2003, *Language Learning*): 핵심 뜻과 이어서 배운 학생이 처음 보는 비유적 뜻을 더 잘 맞히고 2주 뒤에도 더 기억. Tyler, Mueller & Ho (2010, *AILA Review*): to·for·at을 공간 그림으로 설명받은 집단이 더 많이 늘었다. Boers & Demecheleer (1998, *ELT Journal*), Morimoto & Loewen (2007, *LTR*): 전치사·구동사의 공간 그림 설명이 효과. Boers 외 (2009, *LTR*): 그림을 곁들이면 기억에 남지만 그림이 글을 가리면 안 된다. Paivio 이중 부호화 | 영어 개념서 어휘편: 단어마다 핵심 한 줄과 직접 그린 도식 그림 하나 → 뜻 ❶❷❸마다 그 그림에서 어떻게 나왔는지(why) → 예문(기출 우선) → 뜻 고르기 도전 문장. 그림은 장식 없이 선과 점만 |
 | 16 | **문법은 규칙을 직접 가르치고 바로 써 보게 한다** | Norris & Ortega (2000, *Language Learning*) 메타분석: 명시적 문법 지도가 암시적 지도보다 효과 크고 오래감. Spada & Tomita (2010, *Language Learning*) 메타분석: 쉬운 규칙·어려운 규칙 모두 명시적 지도가 효과 | 영어 개념서 문법편: 단원마다 개념(대조 문장, 표, 덩어리 만들기 그림) → 잠깐 확인 → 예문에서 진짜 동사 찾기와 역할 고르기 → 실제 기출 도전 문장. 틀린 문항은 내일 섞어서 다시 (4번, 6번과 같은 복습 목록) |
 | 17 | **하루 몫을 정하고, 하루 빠져도 기록이 안 끊기게** | Bandura & Schunk (1981, *JPSP*): 먼 목표만 받은 아이들보다 날마다 가까운 목표를 받은 아이들이 뺄셈을 더 빨리 익히고 자신감과 흥미도 높았다. Sharif & Shu (2021, *OBHDP*): 빠져도 되는 날(비상 여유분)이 있는 목표가 한 번 실패한 뒤에도 더 이어 가게 한다. Silverman & Barasch (2023, *JCR*): 끊긴 연속 기록을 보면 그 행동을 덜 하게 된다 | 첫 화면 [오늘 몫]: 끝낼 달까지 남은 양 ÷ 남은 공부일 (7일에 하루 뺌), 끝낼 달은 직접 고름. 연속 기록은 7일에 하루 빠져도 이어짐 (`js/srs.js` chain) |
+| 18 | **설명 전에 먼저 풀어 보기** | Sinha & Kapur (2021, *Review of Educational Research*) 메타분석: 먼저 문제를 풀어 보고(대개 실패) 설명을 들은 쪽이 개념 이해에서 앞섰다. 설명을 먼저 들은 쪽보다 낫고, 충실하게 설계할수록 효과가 컸다 | 수학 개념서 Theme마다 '먼저 해 보기' 한 문제. 점수에 넣지 않고 '모르겠어'도 있다 |
+| 19 | **풀이 예제의 줄마다 이유를 대게 하기** | Aleven & Koedinger (2002, *Cognitive Science*): 기하 풀이 줄마다 쓴 정리를 용어집에서 고르게 한 학생이 처음 보는 문제를 더 잘 풀었다. Bisra 외 (2018, *Educational Psychology Review*) 자기 설명 메타분석 g = 0.55 | 수학 예제는 한 줄씩 나오고 "이 줄에서 쓴 것은?"을 골라야 다음 줄이 열린다. 빈칸 글쓰기 대신 고르기라 폰에서도 된다 |
+| 20 | **두 풀이를 나란히 비교** | Rittle-Johnson & Star (2007, *Journal of Educational Psychology*): 같은 문제의 두 풀이를 나란히 비교한 학생이 따로 본 학생보다 절차 지식과 유연성이 높았다 | 수학 개념서 '두 풀이 비교': 지수로 푼 것과 근호로 푼 것, 밑변환과 뜻으로 푼 것 |
+| 21 | **틀린 풀이에서 틀린 곳 찾기** | Booth 외 (2013, *Learning and Instruction*): 맞는 예제와 틀린 예제를 같이 본 학생이 개념 이해가 더 높았다. Große & Renkl (2007, *Learning and Instruction*) | 자주 하는 실수(음수 밑에 지수법칙, 로그 진수끼리 더하기, 자릿수 하나 차이)를 넣은 풀이에서 처음 틀린 줄을 누른다 |
+| 22 | **그림은 원리가 보일 때만, 움직여 볼 수 있게** | Ainsworth (2006, *Learning and Instruction*) 여러 표현의 역할(DeFT), Rau (2017, *Educational Psychology Review*): 그림이 원리와 이어질 때만 도움이 되고 아니면 부담만 늘린다 | $y = x^n$과 $y = a$(실근 개수), $y = 2^x$와 $y = N$(로그는 지수, 진수 조건)처럼 조작하면 규칙이 보이는 곳에만 |
 
 ## 한 과목의 모양
 
@@ -41,6 +46,15 @@
 - 점수와 효과음으로만 버티게 하는 재미
 
 ## 참고 문헌
+
+- Ainsworth, S. (2006). DeFT: A conceptual framework for considering learning with multiple representations. *Learning and Instruction*, 16(3), 183–198.
+- Aleven, V., & Koedinger, K. R. (2002). An effective metacognitive strategy: Learning by doing and explaining with a computer-based Cognitive Tutor. *Cognitive Science*, 26(2), 147–179.
+- Bisra, K., Liu, Q., Nesbit, J. C., Salimi, F., & Winne, P. H. (2018). Inducing self-explanation: A meta-analysis. *Educational Psychology Review*, 30, 703–725.
+- Booth, J. L., Lange, K. E., Koedinger, K. R., & Newton, K. J. (2013). Using example problems to improve student learning in algebra: Differentiating between correct and incorrect examples. *Learning and Instruction*, 25, 24–34.
+- Große, C. S., & Renkl, A. (2007). Finding and fixing errors in worked examples: Can this foster learning outcomes? *Learning and Instruction*, 17(6), 612–634.
+- Rau, M. A. (2017). Conditions for the effectiveness of multiple visual representations in enhancing STEM learning. *Educational Psychology Review*, 29, 717–761.
+- Rittle-Johnson, B., & Star, J. R. (2007). Does comparing solution methods facilitate conceptual and procedural knowledge? *Journal of Educational Psychology*, 99(3), 561–574.
+- Sinha, T., & Kapur, M. (2021). When problem solving followed by instruction works: Evidence for productive failure. *Review of Educational Research*, 91(5), 761–798.
 
 - Bandura, A., & Schunk, D. H. (1981). Cultivating competence, self-efficacy, and intrinsic interest through proximal self-motivation. *Journal of Personality and Social Psychology*, 41(3).
 - Boers, F., & Demecheleer, M. (1998). A cognitive semantic approach to teaching prepositions. *ELT Journal*, 52(3).

@@ -11,7 +11,7 @@
   /* 과목: 내용이 있는 것만 연결, 없는 것은 숨기지 않고 '준비 중'과 다음 계획 */
   var SUBS = [
     { id: 'en', name: '영어', href: 'voca.html', lines: ['기출 단어 ' + (C.en.words || 0) + '개', '구문 ' + (C.en.gumun || 0) + '문장'], extra: '<a href="ebook.html">영어 개념서</a> 문법 35단원, 다의어·전치사 64개' },
-    { id: 'ma', name: '수학', href: 'math.html', lines: ['이동훈 기출 (평가원 편) 1,159문제', 'IMPROVE N제 대수·미적분Ⅰ 200문제', '대수, 미적분Ⅰ, 확률과 통계 교재 순서대로'] },
+    { id: 'ma', name: '수학', href: 'math.html', lines: ['이동훈 기출 (평가원 편) 1,159문제', 'IMPROVE N제 대수·미적분Ⅰ 200문제', '대수, 미적분Ⅰ, 확률과 통계 교재 순서대로'], extra: '<a href="mbook.html">수학 개념서</a> 시발점 Theme 순서, 지금은 대수 Theme 1~4' },
     { id: 'ko', name: '국어', lines: ['독서, 문학, 화법과 언어, 독서와 작문'], plan: '준비 중' },
     { id: 'hi', name: '한국사', lines: ['절대평가'], plan: '준비 중. 연표와 사건 순서 맞추기로 만들 예정' },
     { id: 'so', name: '통합사회', lines: [], plan: '준비 중' },
@@ -25,7 +25,7 @@
       '<td>' + (live ? '<a class="go-link" href="' + s.href + '">' + s.name + '</a>' : s.name) + '</td>' +
       '<td>' + s.lines.map(function (l) { return '<span class="what-line">' + l + '</span>'; }).join('') +
         (s.plan ? '<span class="plan">' + s.plan + '</span>' : '') + (s.extra ? '<span class="plan">' + s.extra + '</span>' : '') + '</td>' +
-      '<td class="num">' + (live ? (dueBy[s.id] || 0) + (s.id === 'en' ? dueBy.eb || 0 : 0) + ({ ma: '문제', sc: '문항' }[s.id] || '장') : '') + '</td>' +
+      '<td class="num">' + (live ? (dueBy[s.id] || 0) + (s.id === 'en' ? dueBy.eb || 0 : s.id === 'ma' ? dueBy.mk || 0 : 0) + ({ ma: '문제', sc: '문항' }[s.id] || '장') : '') + '</td>' +
       '<td class="num">' + (live ? cnt.seen : '') + '</td></tr>';
   }).join('');
   document.querySelectorAll('tr.go').forEach(function (tr) { tr.onclick = function (e) { if (!e.target.closest('a')) location.href = tr.dataset.href; }; });
@@ -74,7 +74,7 @@
   function monthSel(attr, cur, label) { return '<select ' + attr + ' aria-label="' + label + ' 끝낼 때">' + MS.map(function (m) { return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>' + m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월</option>'; }).join('') + '</select>'; }
 
   /* 복습은 과목마다 그 과목 화면으로. 많은 쪽이 주 단추 */
-  var REV = { en: ['영어', 'voca.html#review', '장'], eb: ['영어 개념서', 'ebook.html#review', '문제'], ma: ['수학', 'math.html#review', '문제'], sc: ['통합과학', 'sci.html#review', '문항'] };
+  var REV = { en: ['영어', 'voca.html#review', '장'], eb: ['영어 개념서', 'ebook.html#review', '문제'], ma: ['수학', 'math.html#review', '문제'], mk: ['수학 개념', 'mbook.html#review', '문제'], sc: ['통합과학', 'sci.html#review', '문항'] };
   function drawToday() {
     var done = SRS.doneToday(), ch = SRS.chain(), html, Q = {};
     PLAN.forEach(function (p) { Q[p.id] = quota(p); });

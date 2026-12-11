@@ -1,0 +1,67 @@
+/* 수학 개념서 (mbook.html) — base.css 토큰만. book.css(목차, 단원 제목, .item, .why, .pic 그림 선)를 같이 쓴다 */
+.katex { font-size: 1.08em; }
+.katex-display { margin: 4px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.ml { overflow-x: auto; overflow-y: hidden; }
+
+/* 정의·성질 상자: 괘선 하나. 칠하지 않는다 */
+.mbox { margin: 8px 0 20px; padding: 12px 20px 4px; border: 1px solid var(--line-2); }
+.mbox-t { font-size: var(--t4); font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.mbox .bp, .mbox .bl { margin-bottom: 8px; }
+.mm { margin: 4px 0 12px; }
+.mm .ml { padding: 2px 0; }
+.tbw { overflow-x: auto; }
+.tbw table.sheet.tb td, .tbw table.sheet.tb th { white-space: nowrap; }
+
+/* 블록: 이름 한 줄 + 위 가는 괘선 */
+.blk { margin: 16px 0 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.blk-t { font-weight: 700; margin-bottom: 4px; }
+.blk > .help { margin-bottom: 8px; }
+.wq { margin-bottom: 8px; }
+.wend { margin-top: 8px; }
+.opt .ot { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.opt .mk { position: absolute; left: 4px; top: 50%; width: 40px; height: 40px; margin-top: -20px; }
+
+/* 풀이 줄: 번호 붙은 줄, 물음은 그 줄 밑에 들여서 */
+ol.steps { margin: 0 0 8px; padding-left: 28px; }
+ol.steps > li { margin-bottom: 8px; }
+ol.steps > li::marker { font-weight: 700; color: var(--ink-3); }
+.ask { margin: 8px 0 4px; }
+.ask .qq { font-size: var(--t4); color: var(--ink-2); }
+.gap { display: inline-block; min-width: 6em; padding: 0 8px; border: 1.5px dashed var(--line-2); color: var(--ink-3); text-align: center; }
+
+/* 두 풀이: 넓으면 나란히, 폰에서는 위아래 */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; }
+.way { min-width: 0; padding: 12px 16px 4px; border: 1px solid var(--line-2); }
+.way-t { font-weight: 700; font-size: var(--t4); margin-bottom: 4px; }
+.way ol.steps { padding-left: 24px; }
+
+/* 틀린 곳 찾기: 줄 하나가 단추 */
+.elines { display: grid; gap: 8px; margin: 8px 0 12px; }
+.eline { position: relative; display: flex; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 8px 16px;
+  border: 1.5px solid var(--line-2); border-radius: var(--r1); background: var(--paper); text-align: left; cursor: pointer; touch-action: manipulation; }
+.eline .n { font-weight: 700; min-width: 1.4em; font-size: 1.25em; line-height: 1.2; }
+.eline .ml { flex: 1; min-width: 0; }
+.eline:active { background: var(--fill); }
+.eline:disabled { cursor: default; color: var(--ink); }
+.eline.sel { border-color: var(--pen); box-shadow: inset 0 0 0 1.5px var(--pen); }
+.eline .mk { position: absolute; left: 4px; top: 50%; width: 40px; height: 40px; margin-top: -20px; }
+
+/* 움직이는 그림 */
+.fig { margin: 8px 0 20px; }
+.fig-cap { margin-bottom: 8px; }
+.fig-ctl { margin-bottom: 8px; }
+.mfig { max-width: 420px; margin: 0; }
+.mfig .fi { fill: var(--ink); }
+.slide { display: flex; align-items: center; gap: 12px; max-width: 420px; min-height: 44px; }
+.slide span { min-width: 4.5em; }
+.slide input { flex: 1; min-width: 0; height: 44px; accent-color: var(--pen); }
+.fig-out { margin-top: 4px; }
+
+.sess-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sess-top .count { font-weight: 700; }
+
+@media (max-width: 560px) {
+  .two { grid-template-columns: 1fr; }
+  .mbox { padding: 12px 14px 4px; }
+  .way { padding: 12px 12px 4px; }
+}
