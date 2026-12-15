@@ -14,7 +14,7 @@ async function flush() { if (!user || !C.dirty.size || busy) return; busy = true
   try { const b = writeBatch(db); let n = 0, bytes = 0;
     for (const k of [...C.dirty]) { const v = localStorage.getItem(k); if (v && v.length > 900000) { C.dirty.delete(k); continue; }
       b.set(doc(col(), id(k)), { v: v == null ? null : v, t: C.meta[k] || Date.now() }); C.dirty.delete(k); bytes += v ? v.length : 0; if (++n >= 400 || bytes > 3e6) break; }
-    if (n) await b.commit(); ui('saved'); } catch (e) { ui('err', e); } finally { busy = false; } if (C.dirty.size) setTimeout(flush, 500); }
+    if (n) { await b.commit(); localStorage.setItem('__sync_at', String(Date.now())); } ui('saved'); } catch (e) { ui('err', e); } finally { busy = false; } if (C.dirty.size) setTimeout(flush, 500); }
 window.__cloudFlush = flush;
 
 async function pull(soft) { if (!user || busy) return; if (soft && Date.now() - lastPull < 60000) return; lastPull = Date.now();
@@ -42,10 +42,14 @@ const css = `.cl-toast{position:fixed;left:50%;bottom:16px;transform:translateX(
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const slot = () => document.getElementById('cloud');
 function ui(s, e) { state = s; if (e) console.warn('[cloud]', e); const el = slot();
-  if (!el) { if (s === 'err' && !ui.warned) { ui.warned = 1; toast('서버 저장 실패. 기기에는 저장됨. ' + why(e)); } return; }
+  if (!el) { if (s === 'err' && !ui.warned) { ui.warned = 1; toast('서버 저장 실패. 기기에는 저장됨. ' + why(e)); }
+    /* 로그인 안 돼 있으면 과목 화면에서도 한 번 알려 줌 (세션마다 한 번) */
+    if (s === 'out' && !sessionStorage.getItem('__sync_outmsg')) { sessionStorage.setItem('__sync_outmsg', '1'); toast('로그인 안 돼 있어서 이 기기에만 저장되는 중.', '구글로 로그인', login); }
+    return; }
   if (s === 'out') { el.innerHTML = `이 기기에만 저장되는 중 <button class="btn small">구글로 로그인</button>`; el.querySelector('button').onclick = login; }
   else if (s === 'err') el.innerHTML = `<span style="color:var(--red)">서버 저장 실패: ${why(e)}</span> <button class="btn small quiet x">로그아웃</button>`;
-  else el.innerHTML = `서버에 저장 중 (${user && (user.displayName || '로그인됨')}) <button class="btn small quiet x">로그아웃</button>`;
+  else { const at = +localStorage.getItem('__sync_at') || 0, d = at ? new Date(at) : null;
+    el.innerHTML = `계정에 저장 중 (${user && (user.displayName || user.email || '로그인됨')})${d ? `, 마지막으로 올린 때 ${d.getMonth() + 1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` : ''} <button class="btn small quiet x">로그아웃</button>`; }
   const x = el.querySelector('.x'); if (x) x.onclick = () => { if (confirm('로그아웃할까? 이 기기 기록은 그대로 남아.')) signOut(auth); }; }
 function why(e) { const c = String((e && (e.code || e.message)) || '?');
   if (c === '22' || /quota/i.test(c)) return '기기 저장 공간 부족 (필기 그림이 많음)';
@@ -53,5 +57,5 @@ function why(e) { const c = String((e && (e.code || e.message)) || '?');
   if (/not-found|NOT_FOUND|failed-precondition/.test(c)) return 'Firestore 데이터베이스가 아직 없음 (' + c + ')';
   if (/unavailable|network/.test(c)) return '인터넷 연결 확인 (' + c + ')'; return c; }
 async function login() { const p = new GoogleAuthProvider(); try { await signInWithPopup(auth, p); } catch (e) { if (/popup/.test(e.code || '')) signInWithRedirect(auth, p); else { console.warn(e); toast('로그인 실패: ' + (e.code || e.message)); } } }
-function toast(t, btn) { const d = document.createElement('div'); d.className = 'cl-toast'; d.innerHTML = `<span>${t}</span>${btn ? `<button>${btn}</button>` : ''}`; document.body.appendChild(d);
-  if (btn) d.querySelector('button').onclick = () => location.reload(); setTimeout(() => d.remove(), btn ? 12000 : 5000); }
+function toast(t, btn, fn) { const d = document.createElement('div'); d.className = 'cl-toast'; d.innerHTML = `<span>${t}</span>${btn ? `<button>${btn}</button>` : ''}`; document.body.appendChild(d);
+  if (btn) d.querySelector('button').onclick = fn ? () => { d.remove(); fn(); } : () => location.reload(); setTimeout(() => d.remove(), btn ? 12000 : 5000); }
