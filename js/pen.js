@@ -87,6 +87,10 @@
     try { idx = JSON.parse(LS('pen_idx') || '{}') || {}; } catch (e) { }
     if (!cur.strokes.length) { RM(k); delete idx[cur.key]; SS('pen_idx', JSON.stringify(idx)); if (cur.opt.change) cur.opt.change(0); return; }
     idx[cur.key] = Date.now(); var v = JSON.stringify(cur.strokes), n = 0;
+    /* 필기는 다 합쳐 150만 글자까지만 (저장 공간을 남겨 둬야 푼 기록이 써진다). 넘으면 오래된 필기부터 */
+    var keys = Object.keys(idx).filter(function (x) { return x !== cur.key; }).sort(function (a, b) { return idx[a] - idx[b]; }), tot = v.length;
+    keys.forEach(function (x) { tot += (LS('pen:' + x) || '').length; });
+    while (tot > 1.5e6 && keys.length) { var o = keys.shift(); tot -= (LS('pen:' + o) || '').length; RM('pen:' + o); delete idx[o]; }
     while (!SS(k, v) && n++ < 20) {   /* 저장 공간이 꽉 참: 가장 오래된 필기부터 지움 */
       var old = Object.keys(idx).filter(function (x) { return x !== cur.key; }).sort(function (a, b) { return idx[a] - idx[b]; })[0];
       if (!old) break; RM('pen:' + old); delete idx[old];

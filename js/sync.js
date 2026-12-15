@@ -12,7 +12,25 @@
   var ready = idb().then(function (db) { return new Promise(function (res) { if (!db) return res(); try { var q = db.transaction('kv').objectStore('kv').get('meta'); q.onsuccess = function () { var m = q.result || {}; for (var k in m) if (!(k in meta) || m[k] > meta[k]) meta[k] = m[k]; res(); }; q.onerror = function () { res(); }; } catch (e) { res(); } }); });
   function mark(k) { if (SKIP.test(k)) return; meta[k] = Date.now(); saveMeta(); dirty.add(k);
     clearTimeout(timer); timer = setTimeout(function () { window.__cloudFlush && window.__cloudFlush(); }, 1500); }
-  Storage.prototype.setItem = function (k, v) { set0.call(this, k, v); if (this === LS) try { mark(String(k)); } catch (e) { } };
+  /* 저장 공간이 꽉 차서 기록(푼 문제·복습)이 안 써지면: 예전 백업, 그다음 가장 오래된 필기부터 지우고 다시 쓴다.
+     필기 그림 때문에 푼 기록이 조용히 날아가던 것 (2026-12-15) */
+  function room(k) {
+    var i, x, del = [];
+    for (i = 0; i < LS.length; i++) { x = LS.key(i); if (/^__sync_bak_/.test(x)) del.push(x); }
+    if (del.length) { del.forEach(function (x) { rm0.call(LS, x); }); return true; }
+    if (/^pen:/.test(k)) return false;   /* 필기는 pen.js가 알아서 오래된 것부터 지운다 */
+    var idx = {}; try { idx = JSON.parse(LS.getItem('pen_idx') || '{}') || {}; } catch (e) { }
+    var old = Object.keys(idx).filter(function (x) { return LS.getItem('pen:' + x) != null; }).sort(function (a, b) { return idx[a] - idx[b]; }).slice(0, 5);
+    if (!old.length) for (i = 0; i < LS.length; i++) { x = LS.key(i); if (/^pen:/.test(x)) { old.push(x.slice(4)); if (old.length >= 5) break; } }
+    if (!old.length) return false;
+    old.forEach(function (x) { rm0.call(LS, 'pen:' + x); delete idx[x]; });
+    try { set0.call(LS, 'pen_idx', JSON.stringify(idx)); } catch (e) { }
+    return true;
+  }
+  Storage.prototype.setItem = function (k, v) {
+    if (this !== LS) return set0.call(this, k, v);
+    for (var n = 0; ; n++) { try { set0.call(this, k, v); break; } catch (e) { if (n > 200 || !room(String(k))) throw e; } }
+    try { mark(String(k)); } catch (e) { } };
   Storage.prototype.removeItem = function (k) { rm0.call(this, k); if (this === LS) try { mark(String(k)); } catch (e) { } };
   window.__cloud = { meta: meta, dirty: dirty, SKIP: SKIP, ready: ready, saveMeta: saveMeta,
     raw: function (k, v) { try { if (v == null) rm0.call(LS, k); else set0.call(LS, k, v); return true; } catch (e) { return false; } } };
