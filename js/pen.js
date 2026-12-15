@@ -40,6 +40,7 @@
         if (op.add) c.strokes.splice(c.strokes.indexOf(op.add), 1); if (op.del) c.strokes.push.apply(c.strokes, op.del); redraw(); store(); },
       clear: function () { if (cur !== c || !c.strokes.length) return; c.undo.push({ del: c.strokes.slice() }); c.strokes = []; redraw(); store(); },
       count: function () { return c.strokes.length; },
+      eraser: function (on) { if (on !== undefined) c.er = !!on; return !!c.er; },   /* 지우개 단추: 켜 두면 펜으로 그은 자리가 지워짐 */
       bottom: function () { var m = 0; c.strokes.forEach(function (s) { for (var i = 1; i < s.p.length; i += 2) if (s.p[i] > m) m = s.p[i]; }); return m; },
       fit: function () { if (cur === c) fit(true); },
       detach: function () { if (cur === c) detach(); }
@@ -111,7 +112,7 @@
     e.preventDefault(); try { cur.paper.setPointerCapture(e.pointerId); } catch (er) { }
     cancelAnimationFrame(raf);
     var p = pt(e), s = cur.s || 1;
-    drawing = { id: e.pointerId, er: eraseBtn(e), gone: [], x0: e.clientX, y0: e.clientY, moved: false, col: inkColor(), wset: e.pointerType !== 'pen', s: { w: Math.round(2.2 / s * 10) / 10, p: [p[0], p[1]] } };
+    drawing = { id: e.pointerId, er: eraseBtn(e) || !!cur.er, gone: [], x0: e.clientX, y0: e.clientY, moved: false, col: inkColor(), wset: e.pointerType !== 'pen', s: { w: Math.round(2.2 / s * 10) / 10, p: [p[0], p[1]] } };
     if (drawing.er) eraseAt(p);
   }
   function move(e) {

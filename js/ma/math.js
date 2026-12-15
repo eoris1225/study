@@ -303,14 +303,15 @@
   }
   function toolAct(a, b) {
     if (a === 'undo') { if (pen) pen.undo(); return true; }
+    if (a === 'eraser') { if (pen) b.setAttribute('aria-pressed', String(pen.eraser(!pen.eraser()))); return true; }
     if (a === 'clear') { if (pen && pen.count() && confirm('이 문제의 필기를 모두 지울까?')) pen.clear(); return true; }
     if (a === 'big') { ST.big = ST.big ? 0 : 1; save(); b.textContent = ST.big ? '작게 보기' : '크게 보기'; layout(); return true; }
     return false;
   }
   function paperHTML(src, w, h, alt) {
     return '<div class="pwrap"><div class="paper" id="paper"><img class="qimg" id="qimg" src="' + src + '" width="' + w + '" height="' + h + '" alt="' + esc(alt) + '" draggable="false"><div class="work" id="work">풀이</div></div></div>' +
-      '<div class="tools"><button class="btn small" data-a="undo">되돌리기</button><button class="btn small" data-a="clear">필기 지우기</button><button class="btn small" data-a="big">' + (ST.big ? '작게 보기' : '크게 보기') + '</button>' +
-      '<span class="help">S펜으로 쓰고 손가락으로 넘겨. 펜 옆 단추를 누른 채 그으면 지워져.</span></div>';
+      '<div class="tools"><button class="btn small" data-a="undo">되돌리기</button><button class="btn small" data-a="eraser" aria-pressed="false">지우개</button><button class="btn small" data-a="clear">필기 지우기</button><button class="btn small" data-a="big">' + (ST.big ? '작게 보기' : '크게 보기') + '</button>' +
+      '<span class="help">S펜으로 쓰고 손가락으로 넘겨. [지우개]를 켜거나 펜 옆 단추를 누른 채 그으면 지워져.</span></div>';
   }
   function mountPaper(key) { pen = Pen.attach($('#paper'), key, { scale: function () { return K; }, change: grow }); layout(); }
   function go(d) {

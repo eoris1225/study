@@ -29,7 +29,7 @@ table.sheet .src-c { font-size: var(--t4); color: var(--ink-2); }
 .paper .qimg { display: block; height: auto; max-width: none; pointer-events: none; }
 .paper .work { border-top: 1px solid var(--line); padding: 4px 12px; font-size: var(--t5); color: var(--ink-3); }
 .paper canvas.ink { position: absolute; left: 0; top: 0; pointer-events: none; }
-.tools { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-bottom: 12px; }
+.tools { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-bottom: 12px; position: sticky; bottom: 0; z-index: 3; padding: 8px 0; background: var(--paper); }   /* 아래로 길게 써도 도구가 늘 보이게 */
 .tools .help { flex: 1; min-width: 14em; }
 
 /* 답: 5지선다는 ①~⑤ 다섯 칸, 단답형은 숫자 칸 */
