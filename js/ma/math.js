@@ -248,7 +248,7 @@
     var p = BY[id];
     if (!S || S.list.indexOf(id) < 0) { S = { k: 'one', title: '', list: [id], i: 0, res: {} }; keepS(); }
     S.i = S.list.indexOf(id); keepS();
-    cur = p; sel = 0; done = false; workH = 0; hinted = false;
+    cur = p; sel = 0; done = false; workH = 0; hinted = false; seen = 0;
     var mixed = S.k === 'review' || S.k === 'mix';   /* 섞어 풀 때는 단원 이름을 안 보여 줌 */
     main.innerHTML = '<div class="sess-top"><span class="count">' + (S.list.length > 1 ? esc(S.title) + ' ' + (S.i + 1) + ' / ' + S.list.length : esc(S.title || '문제 ' + id)) + '</span>' +
       '<span class="clock" id="clock" aria-label="걸린 시간"></span><a class="btn small quiet" href="' + backHref() + '">그만하기</a></div>' +
@@ -258,7 +258,7 @@
       (p.mc ? '<div class="ans5" role="group" aria-label="답 고르기">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="opt" data-n="' + n + '" aria-label="' + n + '번"><span class="n">' + NUM[n] + '</span></button>'; }).join('') + '</div>'
         : '<label class="help" for="ans" style="display:block">단답형: 답을 숫자로 적어</label><div class="short"><input id="ans" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="답"></div>') +
       '<div class="grade-row" id="grade"><button class="btn" data-c="s" disabled>확실해, 채점</button><button class="btn" data-c="u" disabled>애매해, 채점</button></div>' +
-      '<div class="row" id="giveup">' + (p.im ? '<button class="btn small" data-a="hint">막혔어, 행동영역 보기</button>' : '') + '<button class="btn small quiet" data-c="x">모르겠어, 해설 보기</button>' +
+      '<div class="row" id="giveup">' + (p.im ? '<button class="btn small" data-a="hint">막혔어, 행동영역 보기</button>' : p.sw && CUT[p.id] ? '<button class="btn small" data-a="stuck">막혔어</button>' : '') + '<button class="btn small quiet" data-c="x">모르겠어, 해설 보기</button>' +
       (S.i < S.list.length - 1 ? '<button class="btn small quiet" data-a="skip">넘어가기</button>' : '') + '</div>' +
       '<div id="hint"></div><div id="after"></div>';
     mountPaper('ma:' + id); startClock();
@@ -296,6 +296,8 @@
     else if (a === 'next') go(1);
     else if (a === 'again') route();
     else if (a === 'hint') { hinted = true; b.hidden = true; $('#hint').innerHTML = hintHTML(cur); }
+    else if (a === 'stuck') { b.hidden = true; $('#hint').innerHTML = stuckHTML(cur); seen = 0; }
+    else if (a === 'line') lineMore();
     else if (a === 'step') solStep();
     else if (a === 'solall') solAll();
   }
@@ -342,7 +344,7 @@
     var html = '<p class="verdict' + (right ? '' : ' no') + '">' + (right ? '맞음' : c === 'x' ? '정답 ' + ans : '틀림 — 정답 ' + ans) + '</p>' +
       '<p class="meta">걸린 시간 ' + dur(secs) + (p.im ? ' (' + LVI[p.lv] + ' 목표 ' + dur(goal) + ')' : GOAL[p.pts] ? ' (' + p.pts + '점 문제 목표 ' + dur(GOAL[p.pts]) + ')' : '') + '. ' + (gap <= 1 ? '내일' : gap + '일 뒤에') + ' 다시 나와.</p>' +
       (!right && c === 's' ? '<p class="small">확실했는데 틀린 문제야. 오답노트 맨 위에 둘게.</p>' : !right && !p.im ? '<p class="small">해설을 보고 어디서 막혔는지 필기에 표시해 둬.</p>' : '') +
-      (right && hinted ? '<p class="small">행동영역을 보고 풀어서 복습은 조금 일찍 나와.</p>' : '');
+      (right && hinted ? '<p class="small">' + (p.im ? '행동영역' : '해설 ' + seen + '줄') + '을 보고 풀어서 복습은 조금 일찍 나와.</p>' : '');
     if (S.k === 'review' || S.k === 'mix') html += '<p class="meta">' + esc(p.im ? 'N제 ' + unitName(p) : UNITS[p.id[0]][1] + ' › ' + p.tp) + '</p>';
     html += '<div class="row" style="margin:12px 0 16px">' + (S.i < S.list.length - 1 ? '<button class="btn primary grow" data-a="next">다음 문제</button>' : '<button class="btn primary grow" data-a="next">결과 보기</button>') +
       '<button class="btn" data-a="again">다시 풀기</button></div>' +
@@ -425,6 +427,34 @@
     });
     if (open) h += '</ol>';
     return h + (U.check ? '<p class="small"><b>마무리 때 주의할 점</b> ' + esc(U.check) + '</p>' : '');
+  }
+  /* 기출 막혔을 때 (docs/LEARNING.md 23번): 먼저 내가 지금 뭘 하는지 세 줄로 적게 하고(메타인지 질문),
+     그래도 막히면 해설을 한 줄씩. 한 줄 보고 다시 내 풀이로 돌아간다. 줄 자리는 js/ma/solcut.js (tools/ma_solcut.py) */
+  var CUT = window.MSCUT || {}, seen = 0;
+  function themeOf(p) {
+    var go = '#r/' + p.id[0] + '/' + p.r;
+    return ((window.MBOOK || {}).units || []).filter(function (u) { return u.go && u.go[0] === go; })[0];
+  }
+  function stuckHTML(p) {
+    var th = themeOf(p), n = CUT[p.id].length - 1;
+    return '<section class="hint"><h3>막혔을 때: 지금 뭘 하는지부터</h3>' +
+      '<p class="small">풀이 칸에 펜으로 이 세 줄을 먼저 써. 답이 안 보여도 괜찮아, 쓰다 보면 어디서 끊겼는지 보여.</p>' +
+      '<ol class="acts"><li><b>구하는 것</b>: 문제 끝 \'~의 값은?\'에 밑줄. 그게 무엇인지 한 단어로.</li>' +
+      '<li><b>조건마다 식 하나</b>: 조건을 하나씩 식으로 바꿔. 아직 식으로 안 바꾼 조건이 남았어?</li>' +
+      '<li><b>지금 어디까지</b>: 마지막으로 얻은 식에 ○. 그 식이 구하는 것과 어떻게 이어지지? 모르겠으면 1번으로.</li></ol>' +
+      (th ? '<p class="small">뜻이나 조건이 기억 안 나면 <a href="mbook.html#u/' + th.id + '" target="_blank">개념서 Theme ' + th.th + '. ' + esc(th.t) + '</a>를 열어 봐 (새 탭).</p>' : '') +
+      '<div class="solwin" id="solwin" hidden><img class="solimg" src="img/ma/s/' + p.id + '.png" width="' + p.sw + '" height="' + p.sh + '" alt="' + p.id + ' 해설 앞부분"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" data-a="line">해설 한 줄 보기</button><span class="help" id="linec">' + n + '줄 중 0줄. 한 줄 보고 다시 내 풀이로.</span></div></section>';
+  }
+  function lineMore() {
+    var c = CUT[cur.id], n = c.length - 1, w = $('#solwin'), img = w.firstChild;
+    hinted = true; seen = Math.min(n, seen + 1);
+    var h = 0; for (var i = 1; i <= seen; i++) h += c[i];
+    var wd = Math.min(w.parentNode.clientWidth, Math.round(cur.sw * (Math.min($('.pwrap').clientWidth - 2, 560) / 945)));
+    w.hidden = false; w.style.width = wd + 'px'; w.style.height = Math.round(h * wd / cur.sw) + 'px';
+    img.style.width = wd + 'px'; img.style.marginTop = -Math.round(c[0] * wd / cur.sw) + 'px';
+    $('#linec').textContent = n + '줄 중 ' + seen + '줄.' + (seen < n ? ' 한 줄 보고 다시 내 풀이로.' : ' 다 봤어. 답을 골라 채점해.');
+    if (seen >= n) $('[data-a=line]').hidden = true;
   }
   function hintHTML(p) {
     var D = IM.all.filter(function (g) { return g[0][0] === 'D'; })[0];

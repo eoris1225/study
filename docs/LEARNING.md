@@ -29,6 +29,7 @@
 | 20 | **두 풀이를 나란히 비교** | Rittle-Johnson & Star (2007, *Journal of Educational Psychology*): 같은 문제의 두 풀이를 나란히 비교한 학생이 따로 본 학생보다 절차 지식과 유연성이 높았다 | 수학 개념서 '두 풀이 비교': 지수로 푼 것과 근호로 푼 것, 밑변환과 뜻으로 푼 것 |
 | 21 | **틀린 풀이에서 틀린 곳 찾기** | Booth 외 (2013, *Learning and Instruction*): 맞는 예제와 틀린 예제를 같이 본 학생이 개념 이해가 더 높았다. Große & Renkl (2007, *Learning and Instruction*) | 자주 하는 실수(음수 밑에 지수법칙, 로그 진수끼리 더하기, 자릿수 하나 차이)를 넣은 풀이에서 처음 틀린 줄을 누른다 |
 | 22 | **그림은 원리가 보일 때만, 움직여 볼 수 있게** | Ainsworth (2006, *Learning and Instruction*) 여러 표현의 역할(DeFT), Rau (2017, *Educational Psychology Review*): 그림이 원리와 이어질 때만 도움이 되고 아니면 부담만 늘린다 | $y = x^n$과 $y = a$(실근 개수), $y = 2^x$와 $y = N$(로그는 지수, 진수 조건)처럼 조작하면 규칙이 보이는 곳에만 |
+| 23 | **막혔을 때는 '지금 뭘 하는지'부터, 도움은 한 줄씩** | Schoenfeld (1992, *Handbook of Research on Mathematics Teaching and Learning*): 문제를 못 푸는 학생은 지식보다 자기 풀이를 점검하지 않아서 막힌다. '지금 정확히 뭘 하고 있지? 왜? 그게 답에 어떻게 도움이 되지?'를 묻게 하자 나아졌다. Mevarech & Kramarski (1997, *American Educational Research Journal*): 이해·연결·전략·반성 질문을 스스로 묻게 한 반의 수학 성적이 더 높았다 | 기출 [막혔어]: 구하는 것, 조건마다 식 하나, 지금 어디까지를 펜으로 쓰게 하고, 그래도 막히면 해설을 한 줄씩 열어 보고 다시 내 풀이로. 도움을 본 문제는 맞아도 복습이 일찍 |
 
 ## 한 과목의 모양
 
@@ -89,6 +90,8 @@
 - Shiotsu, T., & Weir, C. J. (2007). The relative significance of syntactic knowledge and vocabulary breadth in the prediction of reading comprehension test performance. *Language Testing*, 24(1).
 - Silverman, J., & Barasch, A. (2023). On or off track: How (broken) streaks affect consumer decisions. *Journal of Consumer Research*, 49(6).
 - Spada, N., & Tomita, Y. (2010). Interactions between type of instruction and type of language feature: A meta-analysis. *Language Learning*, 60(2).
+- Mevarech, Z. R., & Kramarski, B. (1997). IMPROVE: A multidimensional method for teaching mathematics in heterogeneous classrooms. *American Educational Research Journal*, 34(2).
+- Schoenfeld, A. H. (1992). Learning to think mathematically: Problem solving, metacognition, and sense making in mathematics. In D. Grouws (Ed.), *Handbook of Research on Mathematics Teaching and Learning*.
 - Sundararajan, N., & Adesope, O. (2020). Keep it coherent: A meta-analysis of the seductive details effect. *Educational Psychology Review*, 32.
 - Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1).
 - Tyler, A., Mueller, C., & Ho, V. (2010). Applying cognitive linguistics to learning the semantics of English to, for and at. *AILA Review*, 23.
