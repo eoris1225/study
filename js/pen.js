@@ -4,7 +4,8 @@
    - 펜이 닿아 있는 동안과 뗀 뒤 0.3초는 손바닥 터치를 무시한다.
    - 선은 '그림 픽셀' 좌표로 저장한다 → 스크롤하면 같이 움직이고, [크게 보기]로 그림이 커지면 필기도 같이 커진다.
    - S펜 옆 단추를 누른 채 그으면 지우개 (선 단위). 마우스는 왼쪽 단추로 쓴다.
-   - 저장: localStorage 'pen:<key>' = [{w, p:[x,y,...]}]. 꽉 차면 오래된 필기부터 지운다 ('pen_idx').
+   - 저장하지 않는다 (2026-12-16 사용자 요청): 필기는 페이지를 연 동안만 메모리에 있고 새로고침하면 사라진다.
+     같은 페이지 안에서 다른 문제로 갔다 돌아오면 남아 있다. 예전에 저장된 'pen:*'·'pen_idx'는 지운다 (저장 공간이 꽉 차 푼 기록이 날아가던 원인).
 
    var c = Pen.attach(종이 요소, 'ma:A001', { scale: function () { return 화면 px / 그림 px; }, change: function (n) {} });
    c.undo(); c.clear(); c.count(); c.bottom() (가장 아래 선의 y, 그림 px); c.fit(); c.detach(); */
@@ -13,6 +14,8 @@
   function SS(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function RM(k) { try { localStorage.removeItem(k); } catch (e) { } }
 
+  var MEM = {};
+  try { for (var i = localStorage.length - 1; i >= 0; i--) { var k0 = localStorage.key(i); if (/^pen:|^pen_idx$/.test(k0)) RM(k0); } } catch (e) { }
   var cur = null, drawing = null, fs = null, raf = 0, penDown = false, penUpT = 0;
   var palm = {}, ro = null;
 
@@ -26,7 +29,7 @@
   function attach(paper, key, opt) {
     detach();
     var cv = document.createElement('canvas'); cv.className = 'ink'; paper.appendChild(cv);
-    var strokes = []; try { strokes = JSON.parse(LS('pen:' + key) || '[]') || []; } catch (e) { }
+    var strokes = MEM[key] || [];
     cur = { paper: paper, key: key, opt: opt || {}, cv: cv, strokes: strokes, undo: [], W: 0, H: 0, k: 0, s: 0 };
     paper.addEventListener('pointerdown', start);
     paper.addEventListener('pointermove', move, { passive: false });
@@ -82,21 +85,7 @@
     if (a === 0) g.moveTo(q[0], q[1]); else g.moveTo((q[2 * a] + q[2 * b]) / 2, (q[2 * a + 1] + q[2 * b + 1]) / 2);
     g.quadraticCurveTo(q[2 * b], q[2 * b + 1], (q[2 * b] + q[2 * c]) / 2, (q[2 * b + 1] + q[2 * c + 1]) / 2); g.stroke();
   }
-  function store() {
-    if (!cur) return; var k = 'pen:' + cur.key, idx = {};
-    try { idx = JSON.parse(LS('pen_idx') || '{}') || {}; } catch (e) { }
-    if (!cur.strokes.length) { RM(k); delete idx[cur.key]; SS('pen_idx', JSON.stringify(idx)); if (cur.opt.change) cur.opt.change(0); return; }
-    idx[cur.key] = Date.now(); var v = JSON.stringify(cur.strokes), n = 0;
-    /* 필기는 다 합쳐 150만 글자까지만 (저장 공간을 남겨 둬야 푼 기록이 써진다). 넘으면 오래된 필기부터 */
-    var keys = Object.keys(idx).filter(function (x) { return x !== cur.key; }).sort(function (a, b) { return idx[a] - idx[b]; }), tot = v.length;
-    keys.forEach(function (x) { tot += (LS('pen:' + x) || '').length; });
-    while (tot > 1.5e6 && keys.length) { var o = keys.shift(); tot -= (LS('pen:' + o) || '').length; RM('pen:' + o); delete idx[o]; }
-    while (!SS(k, v) && n++ < 20) {   /* 저장 공간이 꽉 참: 가장 오래된 필기부터 지움 */
-      var old = Object.keys(idx).filter(function (x) { return x !== cur.key; }).sort(function (a, b) { return idx[a] - idx[b]; })[0];
-      if (!old) break; RM('pen:' + old); delete idx[old];
-    }
-    SS('pen_idx', JSON.stringify(idx)); if (cur.opt.change) cur.opt.change(cur.strokes.length);
-  }
+  function store() { if (!cur) return; if (cur.strokes.length) MEM[cur.key] = cur.strokes; else delete MEM[cur.key]; if (cur.opt.change) cur.opt.change(cur.strokes.length); }
 
   /* 입력 */
   function pt(e) { var p = cur.paper, r = p.getBoundingClientRect(), s = cur.s || 1; return [Math.round((e.clientX - r.left - p.clientLeft) / s * 10) / 10, Math.round((e.clientY - r.top - p.clientTop) / s * 10) / 10]; }
@@ -181,5 +170,5 @@
 
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (cur) redraw(); }); } catch (e) { }
 
-  window.Pen = { attach: attach, detach: detach, has: function (k) { return !!LS('pen:' + k); } };
+  window.Pen = { attach: attach, detach: detach, has: function (k) { return !!(MEM[k] && MEM[k].length); } };
 })();
